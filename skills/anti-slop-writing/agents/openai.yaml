@@ -1,0 +1,7 @@
+interface:
+  display_name: "Anti-slop Writing"
+  short_description: "Control meaning, terms, structure, and claims."
+  default_prompt: "Use $anti-slop-writing to rewrite this technical text while preserving its facts and terminology."
+
+policy:
+  allow_implicit_invocation: false

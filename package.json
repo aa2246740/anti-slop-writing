@@ -1,0 +1,43 @@
+{
+  "name": "anti-slop-writing",
+  "version": "1.0.0",
+  "description": "Explicitly invoked agent skill for controlled technical writing, meaning preservation, and anti-slop review.",
+  "license": "MIT",
+  "author": "aa2246740",
+  "type": "module",
+  "bin": {
+    "anti-slop-writing": "bin/anti-slop-writing.mjs"
+  },
+  "files": [
+    "bin",
+    "skills",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --check bin/anti-slop-writing.mjs && python3 skills/anti-slop-writing/scripts/test_all.py",
+    "prepack": "npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aa2246740/anti-slop-writing.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aa2246740/anti-slop-writing/issues"
+  },
+  "homepage": "https://github.com/aa2246740/anti-slop-writing#readme",
+  "keywords": [
+    "agent-skill",
+    "codex",
+    "controlled-english",
+    "technical-writing",
+    "anti-slop",
+    "writing"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

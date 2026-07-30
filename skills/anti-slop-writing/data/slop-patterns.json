@@ -1,0 +1,102 @@
+[
+  {
+    "id": "SLOP-THROAT-CLEARING",
+    "pattern": "\\b(it is|it's) (important|worth noting|essential) (to note|that)\\b",
+    "message": "State the fact or decision directly."
+  },
+  {
+    "id": "SLOP-RAPID-LANDSCAPE",
+    "pattern": "\\bin (today's|the) (rapidly |ever-)?(evolving|changing) (world|landscape|environment)\\b",
+    "message": "Name the relevant change, date, or condition."
+  },
+  {
+    "id": "SLOP-AT-CORE",
+    "pattern": "\\bat (its|the) core\\b",
+    "message": "Give the definition or primary function directly."
+  },
+  {
+    "id": "SLOP-DELVE",
+    "pattern": "\\bdelv(e|es|ed|ing) (into|deeper)\\b",
+    "message": "Use the direct action: examine, explain, compare, or test."
+  },
+  {
+    "id": "SLOP-TESTAMENT",
+    "pattern": "\\b(a|the) testament to\\b",
+    "message": "State the evidence and the conclusion separately."
+  },
+  {
+    "id": "SLOP-STANDS-SERVES",
+    "pattern": "\\b(stands|serves) as\\b",
+    "message": "Use is, does, or the specific function."
+  },
+  {
+    "id": "SLOP-PIVOTAL-ROLE",
+    "pattern": "\\bplays? (a )?(pivotal|crucial|vital|key) role\\b",
+    "message": "Name the action and its measurable or observable effect."
+  },
+  {
+    "id": "SLOP-GAME-CHANGER",
+    "pattern": "\\bgame[- ]changer\\b",
+    "message": "State what changed, for whom, and by how much."
+  },
+  {
+    "id": "SLOP-CUTTING-EDGE",
+    "pattern": "\\b(cutting[- ]edge|state[- ]of[- ]the[- ]art|next[- ]generation)\\b",
+    "message": "Name the capability, version, benchmark, or date."
+  },
+  {
+    "id": "SLOP-ABSTRACT-PRAISE",
+    "pattern": "\\b(robust|seamless|transformative|holistic|comprehensive|groundbreaking|revolutionary)\\b",
+    "message": "Define the property with evidence or remove the praise."
+  },
+  {
+    "id": "SLOP-VAGUE-MAGNITUDE",
+    "pattern": "\\b(significant|substantial|numerous|various|meaningful)\\b",
+    "message": "Give the quantity, list, comparison, or decision threshold."
+  },
+  {
+    "id": "SLOP-METAPHOR",
+    "pattern": "\\b(tapestry|realm|journey|ecosystem|landscape)\\b",
+    "message": "Use the literal domain term unless the metaphor carries necessary meaning."
+  },
+  {
+    "id": "SLOP-UNLOCK",
+    "pattern": "\\bunlock(s|ed|ing)? (the )?(power|potential|value|possibilities)\\b",
+    "message": "State the enabled action or outcome."
+  },
+  {
+    "id": "SLOP-NAVIGATE-COMPLEXITY",
+    "pattern": "\\bnavigat(e|es|ed|ing) (the )?(complexities|complex landscape|challenges)\\b",
+    "message": "Name the task, decision, or obstacle."
+  },
+  {
+    "id": "SLOP-LEVERAGE",
+    "pattern": "\\bleverag(e|es|ed|ing)\\b",
+    "message": "Use use, apply, combine, or the specific action."
+  },
+  {
+    "id": "SLOP-FACILITATE",
+    "pattern": "\\bfacilitat(e|es|ed|ing)\\b",
+    "message": "Name who helps or what enables the action."
+  },
+  {
+    "id": "SLOP-ELEVATE-ENHANCE",
+    "pattern": "\\b(elevat(e|es|ed|ing)|enhanc(e|es|ed|ing))\\b",
+    "message": "State the property that increases and how it is observed."
+  },
+  {
+    "id": "SLOP-CAN-POTENTIALLY",
+    "pattern": "\\b(can|may|could) potentially\\b",
+    "message": "Use one accurate expression of possibility."
+  },
+  {
+    "id": "SLOP-IN-CONCLUSION",
+    "pattern": "\\b(in conclusion|to summarize|in summary),?\\b",
+    "message": "Keep a conclusion only when it adds a decision or synthesis."
+  },
+  {
+    "id": "SLOP-WHETHER-YOU",
+    "pattern": "\\bwhether you('re| are)\\b",
+    "message": "Name the actual audience or remove the generic address."
+  }
+]
