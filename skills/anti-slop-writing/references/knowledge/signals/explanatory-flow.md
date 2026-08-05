@@ -64,6 +64,11 @@ Treat the dependency graph as a partial order: narrative tension, return,
 parallel cases, and recap can depart from a literal topological sequence when
 the spine records why.
 
+Choose the smallest connected subgraph that completes the requested reader
+outcome. Let evidence and prerequisites decide which node types appear. Keep
+parallel material explicitly parallel and let each linear bridge unlock the
+next needed node.
+
 Show a proposed spine to the user only when reordering can change the thesis,
 more than one materially different route is valid, or the intended sequence is
 unknown. Otherwise record the spine internally and continue.
@@ -87,10 +92,12 @@ alternative must be separated.
 Different examples can have different lengths and forms. Keep a shared
 analytical operation, not a matching template or a fixed number of cases.
 
-Classify each material source as `definition`, `mechanism`, `evidence`,
-`example`, `counterexample`, `boundary`, `authority`, or `context`. A quotation
-or prestigious name never carries an inference by itself; surrounding prose
-states what follows and with what confidence.
+Classify each material source by epistemic status and reader role. Status can
+be `direct evidence`, `source or actor claim`, `secondary account`, `inference`,
+or `unknown`. Role can be `definition`, `mechanism`, `evidence`, `example`,
+`counterexample`, `boundary`, `authority`, or `context`. A quotation or
+prestigious name never carries an inference by itself; surrounding prose states
+what follows and with what confidence.
 
 ## Functional pacing
 
@@ -108,22 +115,30 @@ that changes only wording has no new movement.
 ## Source sufficiency and voice
 
 Before drafting, identify the thesis, evidence, examples, claim boundaries, and
-permitted author material. Ask for a missing load-bearing fact or keep the gap
-visible. Personal experience, humor, conviction, and biographical detail come
-from the user or a qualified source; neutral prose is the fallback.
+permitted author material. Match the intended scope to distinct material units
+and the relationships they establish. If the material cannot support the
+intended turns, obtain authorized evidence, ask for a missing load-bearing
+fact, or narrow the artifact; do not turn additional inferences or paraphrases
+into apparent source material. Personal experience, humor, conviction, and
+biographical detail come from the user or a qualified source; neutral prose is
+the fallback.
+
+For Chinese or Chinese-dominant whole-document nonfiction, load
+[`signals/chinese-longform`](chinese-longform.md) for the speaking-position,
+live-question, and native-information-flow overlay.
 
 ## Terminal work
 
 Judge endings by reader work, not headings. A synthesis, application, retrieval
 recap, source list, and related-reading link can coexist when each has a
-different function. Merge terminal sections that close the same question in
-different words.
+different function. Let the final node complete the core question or its
+explicitly requested terminal job.
 
 ## Done check
 
 Every retained node has an answered spine row and every dependency is satisfied
 or deliberately delayed with a named reader benefit. Each material example and
-source has a stated inferential role and boundary. Every section changes the
-reader's state, every bridge explains why the next move occurs now, expressive
-variation performs a reader job, and terminal sections do not compete for the
-same close.
+source has a stated epistemic status, inferential role, and boundary. The scope
+does not exceed its material base. Every section changes the reader's state,
+every bridge explains why the next move occurs now, expressive variation
+performs a reader job, and the final node completes one stated terminal job.

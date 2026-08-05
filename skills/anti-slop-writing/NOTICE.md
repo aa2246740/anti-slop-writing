@@ -39,6 +39,11 @@ from:
   `2ab958093e83e0ec752e6c1c5932da465bf23e0c`, used as a workflow reference for
   dependency-aware ordering:
   <https://github.com/mattpocock/skills/blob/2ab958093e83e0ec752e6c1c5932da465bf23e0c/skills/personal/edit-article/SKILL.md>.
+- KKKKhazix's MIT-licensed `human-writing` skill at commit
+  `4fda173f3fef7fb808f3eba991eeb2528ea4b189`, used as a workflow reference for
+  material-to-scope fit, source-bounded speaking position, live reader
+  questions, and Chinese information flow:
+  <https://github.com/KKKKhazix/human-writing/tree/4fda173f3fef7fb808f3eba991eeb2528ea4b189>.
 - Farnam Street, “What is First Principles Thinking?”, used as a positive
   sample for explanatory movement, examples, and return links:
   <https://fs.blog/first-principles/>.
@@ -47,6 +52,7 @@ from:
   Discourse TreeBank for Chinese, GCDT, and ISO 24495-1. Exact citations are
   stored with the Concepts that use them.
 
-This package does not copy their articles, rule catalogs, or prose examples. It
-records provenance and defines its own positive editing targets, bilingual
-review protocol, and false-positive boundaries.
+This package does not copy their articles, rule catalogs, prose examples,
+detectors, regex catalogs, or numeric thresholds. It records provenance and
+defines its own positive editing targets, bilingual review protocol, and
+false-positive boundaries.

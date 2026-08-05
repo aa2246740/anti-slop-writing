@@ -128,9 +128,17 @@ controlled or strict English routes that activate them.
 
 Segment propositions or elementary discourse units by meaning and syntax, not
 by spaces or commas alone. Review paired or discontinuous connectives, implicit
-relations, topic shifts, and omitted subjects. Restore a subject or noun only
-when the intended referent is not uniquely recoverable. Use no universal
-English-word or Chinese-character limit.
+relations, topic shifts, and omitted subjects. When a long opening frame or
+modifier hides the grammatical trunk, bring the actor or topic and its main
+action forward, then attach time, cause, condition, source, and qualification
+where their scope stays clear. Let the next unit pick up a recently introduced
+entity, action, result, or question. Restore a subject or noun only when the
+intended referent is not uniquely recoverable. Use no universal English-word
+or Chinese-character limit.
+
+For Chinese or Chinese-dominant whole-document nonfiction, use
+[`signals/chinese-longform`](../signals/chinese-longform.md) for the fuller
+material, speaking-position, and live-question overlay.
 
 ### Mixed prose
 

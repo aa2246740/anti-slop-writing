@@ -6,7 +6,7 @@
 An explicitly invoked Agent Skill for fidelity-first writing, rewriting, and
 auditing of English or Chinese technical and explanatory prose.
 
-The skill protects six things:
+The skill protects:
 
 - facts, stance, modality, and protected tokens before wording
 - one stable term for one concept
@@ -15,6 +15,9 @@ The skill protects six things:
   performs a named function
 - a load-bearing argument spine: every retained section has distinct deletion
   loss and a justified place
+- a Chinese long-form nonfiction overlay that matches scope to material,
+  establishes a source-bounded speaking position, selects one dominant
+  movement, and lets live reader questions shape the article
 - claims through evidence, no-change, and overcorrection checks
 
 It includes native English and Chinese semantic routes, a progressive knowledge
@@ -54,6 +57,11 @@ coherence, movement, and structure protocol, then use different surface
 overlays. Strict ASD-STE100 work is English-only and still requires the complete
 official source and the project's terminology set.
 
+Chinese or Chinese-dominant whole-document nonfiction additionally loads a
+material-led long-form overlay. It stays inactive for English-only work,
+procedures, safety text, short local edits, fiction, and dialogue, so this
+branch does not turn the skill into a general creative-writing system.
+
 ## Deterministic checks
 
 Run the checker through the package:
@@ -81,8 +89,9 @@ It has two deliberately separate layers:
 - an English language layer for grammar, wording patterns, sentence counts, and
   cadence;
 - a Chinese language layer for conservative sentence-boundary, cadence, and
-  repeated-construction candidates, without English word limits, translated
-  phrase blacklists, or a universal Chinese-character cap.
+  repeated correction/reveal and insight-signpost candidates, without English
+  word limits, translated phrase blacklists, or a universal Chinese-character
+  cap.
 
 Profiles change deterministic severity:
 
@@ -132,7 +141,9 @@ forms of evidence.
 
 Routes have no arbitrary Concept-count ceiling. Progressive disclosure selects
 the smallest complete branch; mandatory Concepts are not dropped to satisfy a
-fixed count.
+fixed count. Planning Concepts are read before drafting; construction catalogs
+and the Chinese anti-template audit are loaded only after a complete first
+draft, so revision cues do not become generation prompts.
 
 You need Node.js 20 or newer and Python 3.10 or newer.
 
@@ -149,8 +160,8 @@ skills/anti-slop-writing/
 ```
 
 The package does not include the official ASD-STE100 PDF, dictionary, examples,
-or logos. It also does not ship a language model, embedding model, evaluation
-harness, or separate test skill.
+or logos. It also does not ship upstream prose samples or checkers, a language
+model, embedding model, evaluation harness, or separate test skill.
 
 ## Important notice
 

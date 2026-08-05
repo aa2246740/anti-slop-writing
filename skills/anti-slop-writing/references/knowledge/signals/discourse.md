@@ -82,7 +82,7 @@ For every section in a whole-document or multi-section task, record:
 |---|---|
 | Reader-facing job | What should the reader understand, decide, believe, or do here? |
 | Core claim or nucleus | Which central idea does this section serve? |
-| Relation | Continuation, evidence, elaboration, cause, result, contrast, condition, example, background, recap, action, or a deliberate boundary. |
+| Relation, why now, and swap loss | Continuation, evidence, elaboration, cause, result, contrast, condition, example, background, recap, action, or a deliberate boundary. Why must it occur here, and what breaks if it trades places with an adjacent non-parallel section? |
 | Unique payload | The distinct claim, evidence, constraint, decision, action, necessary example, or necessary relationship introduced here. |
 | Deletion loss | What useful and protected content disappears if the section is removed? |
 | Decision | Keep, merge, move, or delete. |
@@ -111,12 +111,23 @@ After a merge or deletion, rerun the meaning lock. A shorter document fails if
 it loses a source, number, qualification, exception, required action, or
 deliberate voice feature.
 
+Use the swap test as a dependency check, not a universal demand for linearity.
+Parallel cases, comparable options, reference cards, and procedures can have a
+deliberately exchangeable shape. In a linear explanation, several exchangeable
+topical sections often signal a survey template rather than reader-state
+movement.
+
 ## One ending per core question
 
 Prefer one terminal close for one core question or reader task. If two apparent
 endings serve different jobs, name both jobs and move each action, caveat, or
 reference to the section it supports. If they close the same nucleus, merge or
 remove one.
+
+Locate the earliest paragraph that already resolves the core question. Later
+sections stay only when new material changes that answer or the reader requested
+a separate terminal job. This catches an implicit action prompt or uplift even
+when no ending-like heading is present.
 
 A synthesis, application, retrieval recap, references, and related reading can
 coexist at the end when they perform different work. Their proximity does not
@@ -154,8 +165,8 @@ report when requested; do not append them to an ordinary article or rewrite.
 
 ## Done check
 
-Every retained section has a named job, relation, unique payload, and deletion
-loss. Every structural finding is corrected or dispositioned. Terminal sections
-have distinct jobs and do not close the same core question twice, protected
-meaning survives compression, and no checker result is presented as
-AI-authorship evidence.
+Every retained section has a named job, relation, why-now answer, swap loss,
+unique payload, and deletion loss. Every structural finding is corrected or
+dispositioned. Terminal sections have distinct jobs, the earliest sufficient
+ending is identified, protected meaning survives compression, and no checker
+result is presented as AI-authorship evidence.

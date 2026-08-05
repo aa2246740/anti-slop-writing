@@ -47,6 +47,8 @@ Choose one branch: `Write`, `Rewrite`, or `Audit`. Record:
 - audience, starting knowledge, and the understanding, decision, or action the
   text must enable;
 - source sufficiency and write boundary;
+- for Chinese long-form nonfiction, the source-bounded speaking position,
+  material units, and scope those units can justify;
 - protected facts, claims, relationships, terminology, tokens, formatting,
   author material, and unknowns.
 
@@ -56,11 +58,17 @@ when the kind, profile, language overlay, or scope is uncertain.
 
 Completion: one value is recorded for every field above; every missing
 load-bearing fact is an explicit unknown rather than an invitation to invent.
+When `signals/chinese-longform` is active, the access, owned judgment, limit,
+and justified scope are also recorded. Derive the reader outcome from the
+request and supplied genre. For an unqualified conceptual article, bind one
+precise understanding or judgment; do not silently expand it into a tutorial,
+exercise, self-test, or action plan.
 
 ### 2. Load one route
 
 Start at [`references/knowledge/index.md`](references/knowledge/index.md) and
-follow the selected branch's context pointers. Always activate
+resolve the selected branch's complete planning and post-draft route. Always
+activate
 [`quality/meaning-lock`](references/knowledge/quality/meaning-lock.md) and
 [`quality/no-change-and-overcorrection`](references/knowledge/quality/no-change-and-overcorrection.md).
 
@@ -69,36 +77,28 @@ For `strict-ste`, load
 When its source gate cannot pass, downgrade to `controlled` and label the
 downgrade.
 
-Record each active Concept ID and the decision it controls. Indexes, provenance,
-and source maps remain support unless they change a decision.
-
-After reading the selected Concept bodies, create an internal content receipt:
-
-```bash
-python3 scripts/route_receipt.py <Concept-ID> [<Concept-ID> ...]
-```
-
-The receipt hashes the exact bytes of each declared Concept and the complete
-declared set. Keep it in the run trace, not in the user's prose. A receipt proves
-the declared IDs and snapshots; it does not prove that the files were read or
-that a Concept changed the work. Read events in the run trace provide loading
-evidence. The binding and verification fields in the control sheet provide
-separate evidence of use.
+Record each active Concept ID, its phase, and the decision it controls. Read all
+planning Concepts before mapping. Keep Concepts explicitly marked post-draft
+unread until a complete first draft exists; their defect catalogs are revision
+inputs rather than drafting suggestions. Indexes, provenance, and source maps
+remain support unless they change a decision.
 
 There is no numeric Concept cap. Load the smallest complete route from the
 index. If context requires batching, preserve the route and read it in parts;
 never omit a required Concept to satisfy an arbitrary count or token target.
 
-Completion: every pointer required by the chosen route was followed, every
-loaded Concept is active or named as support, no unrelated branch was loaded,
-and the receipt contains the exhaustive active Concept set. For a whole or
-multi-section explanation, that set includes both `signals/discourse` and
+Completion: the full route is resolved, every planning pointer was followed,
+every loaded Concept is active or named as support, every post-draft Concept is
+queued for its stated phase, and no unrelated branch was loaded. For a whole or
+multi-section explanation, the route includes both `signals/discourse` and
 `signals/explanatory-flow`.
 
 ### 3. Lock and map
 
 Use [`templates/control-sheet.md`](templates/control-sheet.md) as an internal
-ledger.
+ledger. Materialize it in the run trace or a private scratch artifact before
+drafting; a mental outline is not a completed ledger. A request to return only
+the article changes the handoff, not this internal gate.
 
 - For Rewrite and Audit, bind every protected item to its source location.
 - For Write, bind every material claim to supplied evidence or an explicit
@@ -111,10 +111,27 @@ ledger.
 - Complete the argument spine and evidence-role ledger when
   [`signals/explanatory-flow`](references/knowledge/signals/explanatory-flow.md)
   is active.
+- When
+  [`signals/chinese-longform`](references/knowledge/signals/chinese-longform.md)
+  is active, add each material unit's epistemic status and reader job to that
+  ledger; record one dominant movement; add the reader's live question or
+  pressure to the argument spine; bind every planned top-level section to its
+  material IDs or one indispensable operation that unlocks named later
+  material. Collapse or narrow any planned section whose binding is blank.
 
-Completion: every required ledger row is present; each source unit has a
+A defect ID, topic label, reader question, desired takeaway, or rhetorical job
+is not a material ID. Reusing a material ID in another section satisfies the
+gate only when the row names how that section tests, transfers, challenges, or
+sets a boundary on the material. Otherwise merge the proposed section into the
+material's primary section. Mark every planned row `bound` or `unbound`; do not
+draft while any row is unbound.
+
+Completion: a concrete control-sheet record exists outside latent reasoning;
+every required row is present; each source unit has a
 keep/merge/move/split/rewrite/delete decision; all prerequisites, references,
-relations, unknowns, and deletion losses are visible before prose changes.
+relations, unknowns, and deletion losses are visible before prose changes. A
+Chinese long-form draft cannot start with a blank dominant movement or an
+unbound planned section.
 
 ### 4. Transform from spine to sentence
 
@@ -126,23 +143,51 @@ then sentences or Chinese discourse units.
 - **Audit:** attach each finding to an active Concept or project-policy gate and
   show a safe correction when the evidence permits one.
 
+For Chinese long-form nonfiction, let the evidenced speaking position,
+material relationships, selected dominant movement, and live reader questions
+determine the article shape. Keep supporting modes subordinate to that one
+material path.
+
 Keep deliberate asymmetry, repetition, long sentences, dialogue, questions,
 metaphor, humor, asides, and recap when their map records a reader function.
 Return an already-fit source unchanged. After a merge, split, move, or deletion,
 rerun the meaning lock for the affected span.
 
+Let the last material-bearing section perform the rhetorical close by default.
+Create a separate closing section only for a terminal job already authorized by
+the reader outcome and unavailable inside that section.
+
 State the positive claim directly unless a real misconception, comparison, or
-boundary makes correction necessary. Before handoff, scan the whole draft for
-repeated rhetorical construction families through
-[`signals/cadence`](references/knowledge/signals/cadence.md). Several useful
-contrasts can still sound mechanical when each one uses the same corrective
-frame.
+boundary makes correction necessary. Draft from the selected movement and
+material path; leave queued review catalogs unread until the draft is complete.
 
 Completion: every created or changed span maps to a named defect or reader job,
 every bridge and example returns to the spine, and no unsupported fact, stance,
 experience, or personality was added.
 
 ### 5. Collect surface evidence
+
+After the complete first draft, read every queued post-draft Concept and apply
+its review before running the checker. Scan the complete draft for repeated
+construction families through
+[`signals/cadence`](references/knowledge/signals/cadence.md), then create the
+internal content receipt for the exhaustive planning and post-draft set:
+
+```bash
+python3 scripts/route_receipt.py <Concept-ID> [<Concept-ID> ...]
+```
+
+The receipt hashes the exact bytes of each declared Concept and the complete
+declared set. Keep it in the run trace, not in the user's prose. A receipt proves
+the declared IDs and snapshots; it does not prove that the files were read or
+that a Concept changed the work. Read events in the run trace provide loading
+evidence. The binding and verification fields in the control sheet provide
+separate evidence of use.
+
+Update the concrete control sheet with post-draft section decisions, Concept
+bindings, warning dispositions, and the earliest sufficient ending. If those
+rows are absent, the draft has not passed the post-draft phase even when its
+route receipt and checker are clean.
 
 For a Markdown file, run:
 
@@ -156,10 +201,13 @@ separate declared language scopes; mixed or unsupported languages retain the
 cross-script document layer and report any narrower status honestly. Treat all
 thresholds and pattern matches as review candidates.
 
-Completion: document and language statuses are recorded separately; every hard
-finding is resolved; every warning is corrected or dispositioned against the
-maps; no checker result is used as a truth, quality, conformance, or authorship
-verdict.
+Completion: every post-draft pointer was followed; the receipt contains the
+exhaustive active Concept set; document and language statuses are recorded
+separately; every hard finding is resolved; every warning is corrected or
+dispositioned against the maps; no checker result is used as a truth, quality,
+conformance, or authorship verdict. When the Chinese long-form review is active,
+every section has material IDs or an indispensable operation, and the earliest
+sufficient ending is the final rhetorical close.
 
 ### 6. Close both audits
 
@@ -175,7 +223,9 @@ means OKF Use is not proven even when the file was read and hashed.
 Completion: every protected item is unchanged, equivalently restated,
 authorized, or unresolved; every active gate is pass, corrected, not applicable
 with a reason, or blocked by a named fact; no useful relation, qualification,
-voice feature, or functional irregularity was lost.
+voice feature, or functional irregularity was lost. The concrete control sheet,
+not recollection after the fact, proves the required planning and review rows
+existed during the run.
 
 ### 7. Hand off
 

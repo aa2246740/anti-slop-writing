@@ -65,7 +65,10 @@ terminal sections do not compete to close the same core question.
 ## G7 — Honest confidence
 
 Separate fact, inference, recommendation, and uncertainty. Do not use certainty
-or polished tone to hide missing evidence.
+or polished tone to hide missing evidence. When the evidence-role ledger is
+active, record whether a claim rests on direct evidence, a source or actor
+claim, a secondary account, an inference, or an unknown; the prose cannot state
+more confidence than that status permits.
 
 ## G8 — Reader outcome
 

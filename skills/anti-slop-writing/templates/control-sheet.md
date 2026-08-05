@@ -9,6 +9,9 @@
 - Reader starting state:
 - Write boundary:
 - Source sufficiency:
+- Speaking position and access:
+- Justified scope:
+- Dominant movement:
 
 ## Named defects
 
@@ -40,8 +43,13 @@
 Required when the source or output has two or more sections, the task covers a
 whole document, or organization is a named defect.
 
-| Section and source location | Reader-facing job | Core claim or nucleus | Relation to parent or previous section | Unique payload | What is lost if deleted? | Decision: keep, merge, move, or delete |
-|---|---|---|---|---|---|---|
+Only traceable material IDs count. A defect ID, topic, question, takeaway,
+rhetorical job, or tone does not. For a repeated material ID, name the new test,
+transfer, counterexample, scale change, or consequential boundary. Every row
+must be marked `bound` before drafting.
+
+| Section and source location | Traceable material IDs or exact indispensable operation | Binding gate | Reader-facing job and nucleus | Relation, why now, and adjacent swap loss | Unique payload | What is lost if deleted? | Decision: keep, merge, move, or delete |
+|---|---|---|---|---|---|---|---|
 
 ## Sentence or discourse-unit map
 
@@ -67,20 +75,20 @@ Required for a complete clear or natural draft.
 
 Required only when `signals/explanatory-flow` is active.
 
-| Node or section | Reader enters with | Claim or job | Prerequisites | Relation and evidence role | Reader leaves able to | Unlocks and bridge | Decision |
+| Node or section | Reader's live question or pressure | Claim or job | Prerequisites | Material, relation, and evidence role | Reader leaves able to | Unlocks, bridge, and adjacent swap loss | Decision |
 |---|---|---|---|---|---|---|---|
 
 ## Evidence-role ledger
 
 Required for material sources in a source-backed explanation.
 
-| Evidence ID and source | Role | Claim supported or limited | Inference and boundary | Output location |
-|---|---|---|---|---|
+| Evidence ID and source | Epistemic status | Role and reader job | Claim supported or limited | Inference and boundary | Output location |
+|---|---|---|---|---|---|
 
 ## Active concepts
 
-| Concept ID | Why active | Decision or action | Artifact target | Verification |
-|---|---|---|---|---|
+| Concept ID | Phase | Why active | Decision or action | Artifact target | Verification |
+|---|---|---|---|---|---|
 
 ## Route receipt
 

@@ -14,8 +14,13 @@ Every run loads:
 2. [`quality/meaning-lock`](quality/meaning-lock.md)
 3. [`quality/no-change-and-overcorrection`](quality/no-change-and-overcorrection.md)
 
-Add [`quality/anti-slop-gates`](quality/anti-slop-gates.md) for Audit and final
-review.
+Add [`quality/anti-slop-gates`](quality/anti-slop-gates.md) for Audit and as a
+post-draft final review for Write or Rewrite.
+
+Routes have two phases. Read planning Concepts before mapping and drafting.
+Read Concepts explicitly marked **post-draft** only after a complete first
+draft exists; their surface examples and defect cues are revision inputs, not
+generation prompts. The final route receipt includes both phases.
 
 ## Procedure or safety
 
@@ -40,12 +45,14 @@ limits stay inactive.
 
 ## Description or general technical prose
 
-Load:
+Before drafting, load:
 
 1. [`profiles/clear-natural`](profiles/clear-natural.md)
 2. [`quality/sentence-paragraph-coherence`](quality/sentence-paragraph-coherence.md)
-3. [`signals/content`](signals/content.md)
-4. [`signals/cadence`](signals/cadence.md)
+
+After a complete first draft, load
+[`signals/content`](signals/content.md) and
+[`signals/cadence`](signals/cadence.md) for post-draft review.
 
 Add [`signals/discourse`](signals/discourse.md) for a whole document, multiple
 sections, repetition, formulaic organization, weak flow, or competing endings.
@@ -61,6 +68,15 @@ conceptual guide, or educational article, the complete route must contain both
 argument spine; it does not replace document-level discourse review. A short
 local edit does not require either long-form branch unless its defect activates
 one directly.
+
+For Chinese or Chinese-dominant whole-document nonfiction, also load
+[`signals/chinese-longform`](signals/chinese-longform.md). It adds a
+material-to-scope check, source-bounded speaking position, live reader-question
+progression, dominant movement choice, and native Chinese information flow.
+After the first draft, load
+[`signals/chinese-longform-review`](signals/chinese-longform-review.md) before
+the general cadence review. Keep both overlays inactive for English-only work,
+procedures, safety text, reference entries, fiction, dialogue, and local edits.
 
 ## Author voice
 

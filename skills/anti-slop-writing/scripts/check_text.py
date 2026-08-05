@@ -124,6 +124,23 @@ CHINESE_CORRECTIVE_FAMILY_RE = re.compile(
 CHINESE_CORRECTIVE_PAIR_RE = re.compile(
     r"(?:不是|并非)[^。！？\n]{0,80}(?:而是|而在于)"
 )
+CHINESE_REVEAL_FRAME_RE = re.compile(
+    r"(?:你|人们|大家|很多人)(?:一直|常常|往往|可能)?(?:以为|觉得)"
+    r"[^。！？\n]{1,80}(?:其实|实际上|后来才发现|回头才发现)"
+    r"|(?:看似|乍看|表面上?)[^。！？\n]{1,80}(?:其实|实则|实际上|真正)"
+    r"|(?:真正的)?(?:问题|重点|关键)(?:其实|从来)?(?:并)?不(?:在于|是)"
+    r"[^。！？\n]{1,80}(?:而在于|而是|才是)"
+    r"|(?:答案|事实|真相)[^。！？\n]{0,30}(?:恰恰相反|其实(?:是|在于)|却(?:是|在于))"
+)
+CHINESE_INSIGHT_SIGNPOST_RE = re.compile(
+    r"这(?:也|就)?(?:说明|意味着|表明)"
+    r"|这就是[^。！？\n]{0,30}(?:关键|问题|区别|价值|第一性原理)"
+    r"|真正(?:的)?(?:问题|目标|答案|关键|价值|力量|转折|区别)"
+    r"|真正(?:有用|需要|想要|值得)"
+    r"|最(?:关键|重要|容易忽略|常见)(?:的)?(?:一步|动作|问题|是)"
+    r"|更(?:关键|重要|实用)(?:的)?(?:是|理解)"
+    r"|(?:简单说|换句话说|说到底|归根结底)"
+)
 ING_ALLOWLIST = {
     "during",
     "lighting",
@@ -1242,7 +1259,9 @@ def add_chinese_cadence_findings(
     prose = " ".join(value.strip() for _, value in lines if value.strip())
     family_matches = list(CHINESE_CORRECTIVE_FAMILY_RE.finditer(prose))
     pair_matches = list(CHINESE_CORRECTIVE_PAIR_RE.finditer(prose))
-    if len(family_matches) >= 3:
+    reveal_matches = list(CHINESE_REVEAL_FRAME_RE.finditer(prose))
+    construction_count = len(family_matches) + len(reveal_matches)
+    if construction_count >= 3:
         findings.append(
             Finding(
                 "warning",
@@ -1250,14 +1269,42 @@ def add_chinese_cadence_findings(
                 "signals/cadence",
                 first_pattern_line(
                     lines,
-                    (CHINESE_CORRECTIVE_PAIR_RE, CHINESE_CORRECTIVE_FAMILY_RE),
+                    (
+                        CHINESE_CORRECTIVE_PAIR_RE,
+                        CHINESE_CORRECTIVE_FAMILY_RE,
+                        CHINESE_REVEAL_FRAME_RE,
+                    ),
                 ),
                 (
-                    f"全文出现 {len(family_matches)} 个否定纠正式构式候选"
-                    f"（其中 {len(pair_matches)} 个完整对照）。"
+                    f"全文出现 {construction_count} 个纠正或揭示式构式候选"
+                    f"（{len(family_matches)} 个否定构式、"
+                    f"{len(pair_matches)} 个完整否定对照、"
+                    f"{len(reveal_matches)} 个语义变体）。"
                     "仅在每处都解决不同且真实的误解、比较或边界时保留。"
                 ),
-                excerpt(" / ".join(match.group(0) for match in family_matches[:6])),
+                excerpt(
+                    " / ".join(
+                        match.group(0)
+                        for match in (family_matches + reveal_matches)[:6]
+                    )
+                ),
+            )
+        )
+
+    signpost_matches = list(CHINESE_INSIGHT_SIGNPOST_RE.finditer(prose))
+    if len(signpost_matches) >= 4:
+        findings.append(
+            Finding(
+                "warning",
+                "CADENCE-REPEATED-INSIGHT-SIGNPOST",
+                "signals/cadence",
+                first_pattern_line(lines, (CHINESE_INSIGHT_SIGNPOST_RE,)),
+                (
+                    f"全文出现 {len(signpost_matches)} 个洞察路标候选。"
+                    "检查它们是否真的引出新材料或推理；若只给普通判断抬高语气，"
+                    "直接陈述判断。"
+                ),
+                excerpt(" / ".join(match.group(0) for match in signpost_matches[:6])),
             )
         )
     return findings

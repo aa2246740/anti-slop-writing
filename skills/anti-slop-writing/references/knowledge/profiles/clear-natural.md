@@ -45,13 +45,14 @@ logic.
   the reader a model, contrast, pause, or other named function.
 - Change no span unless a named defect affects meaning, clarity, flow, or fit.
 
-Use [`quality/sentence-paragraph-coherence`](../quality/sentence-paragraph-coherence.md),
-[`signals/content`](../signals/content.md), and
-[`signals/cadence`](../signals/cadence.md) through the selected route. The
+Use [`quality/sentence-paragraph-coherence`](../quality/sentence-paragraph-coherence.md)
+for planning and transformation. The selected route queues
+[`signals/content`](../signals/content.md) and
+[`signals/cadence`](../signals/cadence.md) until a complete draft exists. The
 knowledge index adds [`signals/discourse`](../signals/discourse.md) only for its
-stated whole-document or structural conditions. Treat isolated words and
-punctuation as false-positive candidates. Prefer clusters and observable reader
-harm.
+stated whole-document or structural conditions. In review, treat isolated words
+and punctuation as false-positive candidates; prefer clusters and observable
+reader harm.
 
 ## Done check
 
