@@ -11,6 +11,7 @@ The skill protects four things:
 - facts, stance, modality, and protected tokens before wording
 - one stable term for one concept
 - profile fit: controlled, clear, natural, author voice, or strict STE
+- load-bearing organization: every retained section has distinct deletion loss
 - claims through evidence, no-change, and overcorrection checks
 
 It includes a progressive knowledge tree, a control-sheet workflow, and a
@@ -65,7 +66,14 @@ Supported document kinds:
 - `general-technical`
 
 The checker finds review candidates. It cannot determine whether text is true,
-complete, safe, or ASD-STE100 conformant.
+complete, safe, semantically redundant, AI-authored, or ASD-STE100 conformant.
+It has two deliberately separate layers:
+
+- a script-agnostic Markdown structure layer that always runs and reports the
+  heading tree, empty sections, exact and near-surface reuse, repeated sibling
+  shapes, and explicit competing-ending candidates;
+- an English language layer for grammar, wording patterns, sentence counts, and
+  cadence.
 
 Profiles change deterministic severity:
 
@@ -73,17 +81,30 @@ Profiles change deterministic severity:
 - `controlled`: the same controls are review warnings;
 - `clear`: ordinary contractions, semicolons, passive voice, and `-ing` forms
   are allowed; longer sentences use a wider review threshold;
-- `natural`: disables mechanical STE style warnings and keeps content,
-  discourse, cadence, and ambiguity review;
+- `natural`: disables mechanical STE style warnings, keeps the cross-script
+  structure layer, and applies English content, cadence, and ambiguity review
+  when the language layer is supported;
 - `auto`: selects `controlled` for procedure/safety and `clear` otherwise.
 
-The checker masks code, frontmatter, tables, blockquotes, quoted spans, links,
-and citations. Its language gate is a Unicode-script heuristic, not a general
-language classifier. Obvious non-English scripts return exit 4 with
-`analysis_status: unsupported`; they are not reported as a pass. A zero-finding
-English result is `no-change-candidate`, not a truth or quality certification.
+The language layer masks code, frontmatter, tables, blockquotes, quoted spans,
+links, and citations. The structure layer still records their block shape while
+protecting their contents. Language detection is a Unicode-script heuristic,
+not a general classifier.
 
-You need Node.js 20 or newer and Python 3.
+For non-English or substantially mixed prose, the result reports
+`structure_analysis.status: complete`, `language_analysis.status: unsupported`,
+and `analysis_status: partial`, then returns exit 4. Structural findings remain
+visible; the result is not reported as a pass. A zero-finding English result is
+`no-change-candidate`, not a truth or quality certification.
+
+The structure layer is portable because it uses only Markdown boundaries,
+Unicode normalization, and character-level surface fingerprints. It does not
+pretend to detect paraphrases across languages or decide whether a recap is
+necessary. The skill's mandatory section-contribution map supplies that model
+or human judgment: every retained section must name the useful content lost if
+it were deleted.
+
+You need Node.js 20 or newer and Python 3.10 or newer.
 
 ## What is included
 
@@ -98,7 +119,8 @@ skills/anti-slop-writing/
 ```
 
 The package does not include the official ASD-STE100 PDF, dictionary, examples,
-or logos.
+or logos. It also does not ship a language model, embedding model, evaluation
+harness, or separate test skill.
 
 ## Important notice
 

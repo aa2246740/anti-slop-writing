@@ -1,7 +1,7 @@
 interface:
   display_name: "Anti-slop Writing"
-  short_description: "Preserve meaning, then choose controlled or natural prose."
-  default_prompt: "Use $anti-slop-writing to improve this technical text with the clear profile while preserving its facts, stance, and terminology."
+  short_description: "Preserve meaning and make technical prose clear and load-bearing."
+  default_prompt: "Use $anti-slop-writing to improve this technical text with the clear profile, make every section load-bearing, and preserve its facts, stance, and terminology."
 
 policy:
   allow_implicit_invocation: false

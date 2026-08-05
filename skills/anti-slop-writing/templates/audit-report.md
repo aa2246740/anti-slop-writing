@@ -20,6 +20,10 @@
 ## Checks
 
 - Deterministic outcome:
+- Structure analysis:
+- Language analysis:
+- Section contribution audit:
+- Sections merged, moved, or deleted:
 - Manual ambiguity review:
 - Terminology consistency:
 - No-change and overcorrection review:

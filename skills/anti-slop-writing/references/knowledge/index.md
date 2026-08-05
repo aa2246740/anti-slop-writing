@@ -15,6 +15,8 @@ paths relative to this directory without `.md`.
   through any transformation.
 - [`quality/no-change-and-overcorrection`](quality/no-change-and-overcorrection.md)
   — require a real defect and reject harmful edits.
+- [`signals/discourse`](signals/discourse.md) — make each section load-bearing;
+  mandatory for whole-document, multi-section, repetition, or weak-flow work.
 
 ## Routes
 
@@ -40,7 +42,8 @@ Use [`profiles/clear-natural`](profiles/clear-natural.md) by default. Load:
 1. [`quality/meaning-lock`](quality/meaning-lock.md)
 2. [`quality/no-change-and-overcorrection`](quality/no-change-and-overcorrection.md)
 3. [`signals/content`](signals/content.md)
-4. [`signals/discourse`](signals/discourse.md)
+4. [`signals/discourse`](signals/discourse.md) — complete the section
+   contribution map before sentence-level polish.
 5. [`signals/cadence`](signals/cadence.md)
 
 Add [`rules/words`](rules/words.md),

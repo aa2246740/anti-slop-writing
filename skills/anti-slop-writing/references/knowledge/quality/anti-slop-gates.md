@@ -4,8 +4,8 @@ title: Anti-slop quality gates
 description: Project-policy gates that make each sentence specific, useful, and supportable.
 status: draft
 generated:
-  by: openai-codex/2026-08-04
-  at: 2026-08-04T19:28:43+08:00
+  by: openai-codex/2026-08-05
+  at: 2026-08-05T10:26:12+08:00
 tags: [anti-slop, audit, quality]
 ---
 
@@ -53,8 +53,11 @@ new technical distinction increases reading cost.
 
 Give the topic directly. Let a sentence or paragraph develop closely related
 ideas when their relationship is clear. Use a list when it is easier to scan,
-not merely because three items exist. Remove ornamental openings and conclusions
-that add no relation, decision, or information.
+not merely because three items exist. For a whole or multi-section document,
+apply the contribution map and deletion test in
+[`signals/discourse`](../signals/discourse.md). This gate passes only when every
+retained section has a distinct reader-facing job and one terminal ending closes
+each core claim.
 
 ## G7 — Honest confidence
 

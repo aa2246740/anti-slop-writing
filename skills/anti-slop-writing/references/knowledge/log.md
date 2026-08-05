@@ -1,5 +1,16 @@
 # Change log
 
+## 2026-08-05
+
+- Made section contribution and deletion loss mandatory for whole-document and
+  multi-section work.
+- Added script-agnostic Markdown structure checks before the English language
+  gate, with separate structure and language-analysis statuses.
+- Added sourced boundaries from RST, entity-grid coherence, TextTiling, Unicode
+  text segmentation, and ISO 24495-1; structural evidence is not an AI score.
+- Added the one-ending-per-core-claim gate and explicit merge, move, or delete
+  decisions to the control sheet.
+
 ## 2026-08-04
 
 - Added controlled, clear-natural, and author-voice profiles.

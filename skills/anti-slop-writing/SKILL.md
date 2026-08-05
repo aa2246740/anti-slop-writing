@@ -13,6 +13,7 @@ The leading word is **fidelity**:
 
 - Lock source meaning before changing language.
 - Fit the writing profile to the reader and document.
+- Keep every section load-bearing: it must carry a distinct reader function.
 - Improve only a named defect; a good source can remain unchanged.
 - Prove preservation and quality separately.
 
@@ -28,10 +29,12 @@ Keep these claims separate:
    correct.
 2. **Fit:** the selected profile improves a named reader outcome without
    overcorrection.
-3. **STE conformance:** every applicable rule and dictionary entry was checked
+3. **Organization:** every retained section contributes a distinct claim,
+   evidence item, constraint, decision, action, or necessary relationship.
+4. **STE conformance:** every applicable rule and dictionary entry was checked
    against the official source and the project terminology set.
 
-Fidelity and fit never prove STE conformance. Make claim 3 only when the
+Fidelity, fit, and organization never prove STE conformance. Make claim 4 only when the
 user requested strict STE and the complete source-assisted check ran.
 
 ## Steps
@@ -69,6 +72,12 @@ Load only the route for the selected document kind and task branch. Always load
 [`quality/meaning-lock`](references/knowledge/quality/meaning-lock.md) and
 [`quality/no-change-and-overcorrection`](references/knowledge/quality/no-change-and-overcorrection.md).
 
+Load [`signals/discourse`](references/knowledge/signals/discourse.md) when the
+source or output has two or more sections, the task covers a whole document, or
+the user reports repetition, formulaic organization, weak flow, or multiple
+endings. This route is mandatory even for non-English text because its
+contribution audit is semantic rather than English-specific.
+
 For `strict-ste`, also load
 [`foundation/strict-source-mode`](references/knowledge/foundation/strict-source-mode.md)
 before changing text. If its source gate cannot pass, continue only in
@@ -87,10 +96,35 @@ ledger. For Rewrite and Audit, extract protected content from the source before
 editing. Represent missing facts as unknowns and ask for evidence when the text
 needs more specificity.
 
-Completion: every protected item has a source location or an explicit
-user-provided status, and every unknown remains visible.
+For a whole or multi-section document, also complete the section contribution
+map. Name the reader-facing job, core claim, relation, unique payload, deletion
+loss, and keep/merge/move/delete decision for every section. Do not infer that a
+heading or polished paragraph has a job merely because it exists.
 
-### 4. Write or transform
+Completion: every protected item has a source location or an explicit
+user-provided status, every unknown remains visible, and every source section
+has a recorded decision when the contribution map applies.
+
+### 4. Make the document load-bearing
+
+Apply [`signals/discourse`](references/knowledge/signals/discourse.md) before
+sentence-level polishing. For each section, ask what would disappear if the
+section were removed. A retained section must lose at least one distinct claim,
+evidence item, constraint, decision, reader action, necessary example, or
+necessary relationship under that deletion test.
+
+Merge or delete a section that only re-announces the topic, restates a prior
+method, repeats examples in a new format, or creates another ending for the same
+core claim. A recap can stay when the document kind or reader task needs it, but
+label it as recap and do not count repetition itself as unique payload. Prefer
+one terminal ending for one core question; move a distinct action or caveat to
+the section it serves.
+
+Completion: every retained section passes the deletion test, every merge or
+deletion preserves protected content, adjacent sections have a named relation
+or deliberate boundary, and no two terminal sections close the same core claim.
+
+### 5. Write or transform
 
 Name the defect and the reader outcome it harms. If no defect survives
 contextual review, return the source unchanged. Otherwise, make each changed
@@ -105,7 +139,7 @@ second style pass whose only purpose is to make the edit more visible.
 Completion: the text is complete for the requested audience and every active
 concept changed a checkable part of the result.
 
-### 5. Run deterministic checks
+### 6. Run deterministic checks
 
 For a file, run:
 
@@ -115,14 +149,23 @@ python3 scripts/check_text.py <file> --kind <document-kind> \
 ```
 
 Use the `natural` checker profile for `author-voice`. Exit 4 means deterministic
-language checks are unsupported, not that the text passed. Treat heuristic
-findings as review prompts. Resolve every hard finding; correct or disposition
-each warning in context.
+English language checks are unsupported, not that the document was skipped or
+passed. Read `structure_analysis` and `language_analysis` separately. The
+structure layer runs on Markdown text in any script and reports locations for
+heading-tree defects, empty sections, exact or near-surface reuse, repeated
+section shapes, and explicit multiple-ending candidates. It does not decide
+semantic redundancy or AI authorship.
 
-Completion: no unresolved hard finding remains and every heuristic finding has
-a disposition.
+Treat thresholded and heuristic findings as review prompts. Resolve every hard
+finding; correct or disposition each warning in context. Then compare the
+structure evidence with the section contribution map rather than deleting text
+automatically.
 
-### 6. Perform the meaning checksum
+Completion: `structure_analysis.status` is `complete`, the language-layer status
+is recorded honestly, no unresolved hard finding remains, and every warning has
+a contextual disposition.
+
+### 7. Perform the meaning checksum
 
 Compare the result with the control sheet:
 
@@ -139,7 +182,7 @@ and the dual audit in
 Completion: every protected item is accounted for and every applicable gate is
 pass, corrected, or explicitly excepted.
 
-### 7. Hand off
+### 8. Hand off
 
 Return the finished text first. For an audit, use
 [`templates/audit-report.md`](templates/audit-report.md).
@@ -148,8 +191,8 @@ Report:
 
 - branch, kind, language, and profile;
 - material changes;
-- deterministic outcome: `no-change-candidate`, `review`, `changes-required`,
-  or `unsupported`;
+- organization outcome and any section merged, moved, or deleted;
+- deterministic outcome plus separate structure and language-layer statuses;
 - unresolved uncertainties or exceptions;
 - the active Concept IDs;
 - `STE conformance: not claimed` unless the strict source-assisted check is
@@ -164,7 +207,11 @@ was checked, and what remains unproven.
   this style system.
 - Keep quoted text, code, commands, API names, UI labels, legal text, and
   identifiers exact unless the user authorizes a change.
-- For non-English text, apply meaning and language-independent structure only;
-  report deterministic English checks as unsupported.
+- For non-English text, run the document structure layer and the semantic
+  section-contribution audit; report only the English language layer as
+  unsupported.
+- Structural similarity is surface evidence, not proof that two sections mean
+  the same thing. Never output an AI probability or delete a section from a
+  checker score alone.
 - Use checker findings as evidence for review. Truth, sufficiency, and safety
   remain human or domain decisions.

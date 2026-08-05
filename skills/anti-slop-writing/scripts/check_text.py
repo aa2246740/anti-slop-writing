@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Profile-aware heuristic checks for fidelity-first English editing.
+"""Profile-aware checks for fidelity-first technical and explanatory writing.
 
-This tool finds review candidates. It does not certify ASD-STE100 conformance,
-decide whether a statement is true, or judge prose that it cannot identify as
-English. Exit 4 means that deterministic language checks were not supported.
+The document layer reports reproducible Markdown structure evidence across
+scripts. The language layer adds English-only grammar, pattern, and cadence
+heuristics. Neither layer certifies ASD-STE100 conformance, decides whether a
+statement is true, detects AI authorship, or judges semantic redundancy. Exit 4
+means that the document layer ran but the language layer was not supported.
 """
 
 from __future__ import annotations
@@ -13,7 +15,9 @@ import json
 import re
 import sys
 import unicodedata
-from dataclasses import asdict, dataclass
+from collections import defaultdict
+from dataclasses import asdict, dataclass, field
+from itertools import combinations
 from pathlib import Path
 from typing import Iterable
 
@@ -172,6 +176,28 @@ class Sentence:
     text: str
 
 
+@dataclass
+class DocumentBlock:
+    kind: str
+    line: int
+    end_line: int
+    text: str
+    items: int = 1
+
+
+@dataclass
+class DocumentSection:
+    index: int
+    line: int
+    end_line: int
+    level: int
+    heading: str
+    parent_index: int | None
+    explicit: bool = True
+    blocks: list[DocumentBlock] = field(default_factory=list)
+    children: list[int] = field(default_factory=list)
+
+
 @dataclass(frozen=True)
 class PatternRule:
     code: str
@@ -180,6 +206,41 @@ class PatternRule:
     message: str
     cluster: str
     profile_minimums: dict[str, int]
+
+
+HEADING_RE = re.compile(
+    r"^\s{0,3}(#{1,6})(?:[ \t]+|$)(.*?)[ \t]*#*[ \t]*$"
+)
+LIST_ITEM_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)]|[A-Za-z][.)])\s+(.+)$")
+OUTLINE_PREFIX_RE = re.compile(
+    r"^\s*(?:"
+    r"第[一二三四五六七八九十百零〇两\d]+[章节部分篇]"
+    r"|[一二三四五六七八九十百零〇两]+[、.．)]"
+    r"|\d+(?:\.\d+)*[、.．):：]?"
+    r")\s*"
+)
+ENDING_HEADING_PREFIXES = (
+    "结论",
+    "总结",
+    "小结",
+    "结语",
+    "最后",
+    "收尾",
+    "下一步",
+    "从今天开始",
+    "现在开始",
+    "行动建议",
+    "conclusion",
+    "summary",
+    "closing",
+    "finalthought",
+    "finalword",
+    "nextstep",
+    "starttoday",
+    "whatnext",
+    "takeaway",
+    "keytakeaway",
+)
 
 
 def load_slop_patterns(skill_root: Path) -> list[PatternRule]:
@@ -286,6 +347,474 @@ def visible_lines(text: str) -> list[tuple[int, str]]:
     return result
 
 
+def heading_label(text: str) -> str:
+    """Normalize a heading for script-agnostic structural comparison."""
+    label = unicodedata.normalize("NFKC", text)
+    label = re.sub(r"`([^`]*)`", r"\1", label)
+    label = re.sub(r"!?(?:\[([^\]]*)\])\([^)]+\)", r"\1", label)
+    label = OUTLINE_PREFIX_RE.sub("", label)
+    label = re.sub(r"\s+", " ", label).strip().casefold()
+    return label
+
+
+def heading_key(text: str) -> str:
+    return "".join(char for char in heading_label(text) if char.isalnum())
+
+
+def surface_key(text: str) -> str:
+    """Return a Unicode-compatible surface fingerprint, not a semantic key."""
+    normalized = unicodedata.normalize("NFKC", text).casefold()
+    normalized = normalized.replace("protected_token", "")
+    return "".join(char for char in normalized if char.isalnum())
+
+
+def append_document_block(
+    section: DocumentSection,
+    kind: str,
+    line: int,
+    text: str,
+    *,
+    items: int = 1,
+    merge_with_previous: bool,
+) -> None:
+    if (
+        merge_with_previous
+        and section.blocks
+        and section.blocks[-1].kind == kind
+        and section.blocks[-1].end_line == line - 1
+    ):
+        block = section.blocks[-1]
+        block.end_line = line
+        block.text = f"{block.text}\n{text}" if text else block.text
+        block.items += items
+        return
+    section.blocks.append(DocumentBlock(kind, line, line, text, items))
+
+
+def parse_document_structure(text: str) -> tuple[list[DocumentSection], dict[str, int]]:
+    """Parse conservative Markdown blocks without tokenizing the prose language."""
+    raw_lines = text.splitlines()
+    total_lines = len(raw_lines)
+    sections = [
+        DocumentSection(
+            index=0,
+            line=1,
+            end_line=total_lines,
+            level=0,
+            heading="",
+            parent_index=None,
+            explicit=False,
+        )
+    ]
+    current_index = 0
+    heading_stack: list[int] = []
+    in_frontmatter = False
+    frontmatter_done = False
+    in_fence = False
+    fence_marker = ""
+    in_comment = False
+    previous_was_blank = True
+
+    for number, raw in enumerate(raw_lines, start=1):
+        stripped = raw.strip()
+
+        if number == 1 and stripped == "---":
+            in_frontmatter = True
+            previous_was_blank = True
+            continue
+        if in_frontmatter:
+            if stripped == "---":
+                in_frontmatter = False
+                frontmatter_done = True
+            previous_was_blank = True
+            continue
+        if not frontmatter_done and number > 1:
+            frontmatter_done = True
+
+        if in_comment:
+            if "-->" in raw:
+                in_comment = False
+            previous_was_blank = True
+            continue
+        if "<!--" in raw:
+            if "-->" not in raw:
+                in_comment = True
+            previous_was_blank = True
+            continue
+
+        fence_match = re.match(r"^\s{0,3}(`{3,}|~{3,})", raw)
+        if fence_match:
+            marker = fence_match.group(1)
+            if not in_fence:
+                in_fence = True
+                fence_marker = marker[0]
+                append_document_block(
+                    sections[current_index],
+                    "code",
+                    number,
+                    "",
+                    merge_with_previous=False,
+                )
+            elif marker[0] == fence_marker:
+                in_fence = False
+                fence_marker = ""
+            previous_was_blank = True
+            continue
+        if in_fence:
+            previous_was_blank = True
+            continue
+
+        heading_match = HEADING_RE.match(raw)
+        if heading_match:
+            level = len(heading_match.group(1))
+            title = heading_match.group(2).strip()
+            while heading_stack and sections[heading_stack[-1]].level >= level:
+                closed = heading_stack.pop()
+                sections[closed].end_line = number - 1
+            parent_index = heading_stack[-1] if heading_stack else None
+            section_index = len(sections)
+            sections.append(
+                DocumentSection(
+                    index=section_index,
+                    line=number,
+                    end_line=total_lines,
+                    level=level,
+                    heading=title,
+                    parent_index=parent_index,
+                )
+            )
+            if parent_index is not None:
+                sections[parent_index].children.append(section_index)
+            heading_stack.append(section_index)
+            current_index = section_index
+            previous_was_blank = True
+            continue
+
+        if not stripped:
+            previous_was_blank = True
+            continue
+        if re.match(r"^\s*\[[^\]]+\]:\s+", raw):
+            previous_was_blank = True
+            continue
+        if re.fullmatch(r"\s{0,3}(?:-{3,}|\*{3,}|_{3,})\s*", raw):
+            previous_was_blank = True
+            continue
+
+        section = sections[current_index]
+        list_match = LIST_ITEM_RE.match(raw)
+        if list_match:
+            append_document_block(
+                section,
+                "list",
+                number,
+                mask_protected_spans(list_match.group(1)),
+                merge_with_previous=not previous_was_blank,
+            )
+        elif stripped.startswith(">"):
+            append_document_block(
+                section,
+                "quote",
+                number,
+                "",
+                merge_with_previous=not previous_was_blank,
+            )
+        elif stripped.startswith("|") and stripped.endswith("|"):
+            append_document_block(
+                section,
+                "table",
+                number,
+                mask_protected_spans(stripped),
+                merge_with_previous=not previous_was_blank,
+            )
+        else:
+            append_document_block(
+                section,
+                "paragraph",
+                number,
+                mask_protected_spans(raw),
+                merge_with_previous=not previous_was_blank,
+            )
+        previous_was_blank = False
+
+    while heading_stack:
+        sections[heading_stack.pop()].end_line = total_lines
+
+    stats = {
+        "headings_checked": len(sections) - 1,
+        "sections_checked": len(sections) - 1,
+        "blocks_checked": sum(len(section.blocks) for section in sections),
+    }
+    return sections, stats
+
+
+def section_blocks(
+    section: DocumentSection, sections: list[DocumentSection]
+) -> list[DocumentBlock]:
+    blocks = list(section.blocks)
+    for candidate in sections[1:]:
+        if section.line < candidate.line <= section.end_line:
+            blocks.extend(candidate.blocks)
+    return sorted(blocks, key=lambda block: (block.line, block.end_line))
+
+
+def section_surface_text(
+    section: DocumentSection, sections: list[DocumentSection]
+) -> str:
+    parts: list[tuple[int, str]] = []
+    for candidate in sections[1:]:
+        if section.line < candidate.line <= section.end_line:
+            parts.append((candidate.line, candidate.heading))
+    for block in section_blocks(section, sections):
+        if block.kind != "code":
+            parts.append((block.line, block.text))
+    return "\n".join(value for _, value in sorted(parts) if value)
+
+
+def character_ngrams(text: str, size: int = 4) -> set[str]:
+    if len(text) < size:
+        return {text} if text else set()
+    return {text[index : index + size] for index in range(len(text) - size + 1)}
+
+
+def section_shape(section: DocumentSection) -> tuple[tuple[str, int], ...]:
+    shape = tuple((block.kind, block.items) for block in section.blocks)
+    if section.children:
+        shape += (("child-section", len(section.children)),)
+    return shape
+
+
+def shape_complexity(section: DocumentSection) -> int:
+    return (
+        len(section.blocks)
+        + len(section.children)
+        + sum(
+            max(0, block.items - 1)
+            for block in section.blocks
+            if block.kind in {"list", "table"}
+        )
+    )
+
+
+def is_ending_heading(heading: str) -> bool:
+    key = heading_key(heading)
+    return any(key.startswith(prefix) for prefix in ENDING_HEADING_PREFIXES)
+
+
+def add_document_structure_findings(
+    text: str,
+) -> tuple[list[Finding], dict[str, int]]:
+    """Find structure evidence without claiming semantic or authorship judgment."""
+    sections, stats = parse_document_structure(text)
+    explicit_sections = sections[1:]
+    findings: list[Finding] = []
+    concept_id = "signals/discourse"
+    exact_section_pairs: set[frozenset[int]] = set()
+
+    previous: DocumentSection | None = None
+    for section in explicit_sections:
+        if not heading_label(section.heading):
+            findings.append(
+                Finding(
+                    "warning",
+                    "DOC-EMPTY-HEADING",
+                    concept_id,
+                    section.line,
+                    "Give this heading a reader-facing label or remove it.",
+                    excerpt(section.heading or "#" * section.level),
+                )
+            )
+        if previous is not None and section.level > previous.level + 1:
+            findings.append(
+                Finding(
+                    "warning",
+                    "DOC-HEADING-LEVEL-JUMP",
+                    concept_id,
+                    section.line,
+                    (
+                        f"Heading level jumps from H{previous.level} to "
+                        f"H{section.level}; confirm the hierarchy."
+                    ),
+                    excerpt(section.heading),
+                )
+            )
+        previous = section
+        if not section.blocks and not section.children:
+            findings.append(
+                Finding(
+                    "warning",
+                    "DOC-EMPTY-SECTION",
+                    concept_id,
+                    section.line,
+                    "This leaf section has no content; complete it or remove the heading.",
+                    excerpt(section.heading),
+                )
+            )
+
+    siblings: dict[int | None, list[DocumentSection]] = defaultdict(list)
+    for section in explicit_sections:
+        siblings[section.parent_index].append(section)
+
+    for sibling_group in siblings.values():
+        headings: dict[str, list[DocumentSection]] = defaultdict(list)
+        for section in sibling_group:
+            key = heading_key(section.heading)
+            if key:
+                headings[key].append(section)
+        for duplicates in headings.values():
+            for duplicate in duplicates[1:]:
+                first = duplicates[0]
+                findings.append(
+                    Finding(
+                        "warning",
+                        "DOC-DUPLICATE-HEADING",
+                        concept_id,
+                        duplicate.line,
+                        (
+                            f"This sibling heading repeats line {first.line}; "
+                            "confirm that the sections have distinct jobs."
+                        ),
+                        excerpt(duplicate.heading),
+                    )
+                )
+
+        payloads = {
+            section.index: surface_key(section_surface_text(section, sections))
+            for section in sibling_group
+        }
+        ngram_cache = {
+            section.index: character_ngrams(payloads[section.index])
+            for section in sibling_group
+            if len(payloads[section.index]) >= 100
+        }
+        for left, right in combinations(sibling_group, 2):
+            left_text = payloads[left.index]
+            right_text = payloads[right.index]
+            if min(len(left_text), len(right_text)) < 60:
+                continue
+            if left_text == right_text:
+                exact_section_pairs.add(frozenset((left.index, right.index)))
+                findings.append(
+                    Finding(
+                        "warning",
+                        "DOC-EXACT-DUPLICATE-SECTION",
+                        concept_id,
+                        right.line,
+                        (
+                            "This section has the same normalized surface text as "
+                            f"the sibling at line {left.line}."
+                        ),
+                        excerpt(right.heading),
+                    )
+                )
+                continue
+            length_ratio = min(len(left_text), len(right_text)) / max(
+                len(left_text), len(right_text)
+            )
+            if min(len(left_text), len(right_text)) < 100 or length_ratio < 0.65:
+                continue
+            left_ngrams = ngram_cache[left.index]
+            right_ngrams = ngram_cache[right.index]
+            union = left_ngrams | right_ngrams
+            shared = left_ngrams & right_ngrams
+            jaccard = len(shared) / len(union) if union else 0.0
+            overlap = len(shared) / min(len(left_ngrams), len(right_ngrams))
+            if jaccard < 0.72 and overlap < 0.90:
+                continue
+            findings.append(
+                Finding(
+                    "warning",
+                    "DOC-NEAR-SURFACE-SECTION",
+                    concept_id,
+                    right.line,
+                    (
+                        f"This section closely reuses the surface text at line {left.line} "
+                        f"(4-gram Jaccard {jaccard:.2f}, overlap {overlap:.2f}); review the pair."
+                    ),
+                    excerpt(right.heading),
+                )
+            )
+
+        shapes: dict[tuple[tuple[str, int], ...], list[DocumentSection]] = defaultdict(
+            list
+        )
+        for section in sibling_group:
+            if shape_complexity(section) >= 4:
+                shapes[section_shape(section)].append(section)
+        for repeated in shapes.values():
+            if len(repeated) < 3:
+                continue
+            locations = ", ".join(str(section.line) for section in repeated)
+            findings.append(
+                Finding(
+                    "warning",
+                    "DOC-REPEATED-SECTION-SHAPE",
+                    concept_id,
+                    repeated[0].line,
+                    (
+                        f"Sibling sections at lines {locations} share the same "
+                        "nontrivial block shape; confirm that the symmetry helps "
+                        "comparison."
+                    ),
+                    excerpt(" | ".join(section.heading for section in repeated)),
+                )
+            )
+
+        trailing_start = max(0, len(sibling_group) - 3)
+        endings = [
+            section
+            for position, section in enumerate(sibling_group)
+            if position >= trailing_start and is_ending_heading(section.heading)
+        ]
+        if len(endings) >= 2:
+            locations = ", ".join(
+                f"line {section.line} ({section.heading})" for section in endings
+            )
+            findings.append(
+                Finding(
+                    "warning",
+                    "DOC-MULTIPLE-ENDING-CANDIDATES",
+                    concept_id,
+                    endings[0].line,
+                    (
+                        "Several ending-like sibling headings appear in the "
+                        "final section group: " + locations
+                    ),
+                    excerpt(" | ".join(section.heading for section in endings)),
+                )
+            )
+
+    blocks_by_key: dict[
+        str, list[tuple[DocumentSection, DocumentBlock]]
+    ] = defaultdict(list)
+    for section in sections:
+        for block in section.blocks:
+            if block.kind not in {"paragraph", "list", "table"}:
+                continue
+            key = surface_key(block.text)
+            if len(key) >= 60:
+                blocks_by_key[key].append((section, block))
+    for duplicates in blocks_by_key.values():
+        first_section, first = duplicates[0]
+        for duplicate_section, duplicate in duplicates[1:]:
+            if frozenset(
+                (first_section.index, duplicate_section.index)
+            ) in exact_section_pairs:
+                continue
+            findings.append(
+                Finding(
+                    "warning",
+                    "DOC-EXACT-DUPLICATE-BLOCK",
+                    concept_id,
+                    duplicate.line,
+                    f"This block repeats the normalized surface text at line {first.line}.",
+                    excerpt(duplicate.text),
+                )
+            )
+
+    findings.sort(key=lambda item: (item.line, item.code))
+    return findings, stats
+
+
 def iter_paragraphs(lines: Iterable[tuple[int, str]]) -> Iterable[list[tuple[int, str]]]:
     paragraph: list[tuple[int, str]] = []
     for item in lines:
@@ -347,6 +876,8 @@ def detect_language(lines: list[tuple[int, str]]) -> str:
         else:
             non_latin += 1
     if non_latin and latin:
+        if latin >= 20 and latin >= non_latin * 4:
+            return "en-mixed"
         return "mixed-unsupported"
     if non_latin:
         return "unsupported"
@@ -535,7 +1066,7 @@ def add_cadence_findings(
     return findings
 
 
-def add_structure_findings(
+def add_english_structure_findings(
     lines: list[tuple[int, str]], kind: str, profile: str
 ) -> tuple[list[Finding], list[Sentence]]:
     findings: list[Finding] = []
@@ -633,10 +1164,16 @@ def emit(payload: dict[str, object], output_format: str) -> None:
     if output_format == "json":
         print(json.dumps(payload, indent=2, ensure_ascii=False))
         return
+    structure_analysis = payload["structure_analysis"]
+    language_analysis = payload["language_analysis"]
+    assert isinstance(structure_analysis, dict)
+    assert isinstance(language_analysis, dict)
     print(
         f"checked={payload['path']} kind={payload['kind']} "
         f"profile={payload['profile']} language={payload['language']} "
         f"status={payload['analysis_status']} outcome={payload['outcome']} "
+        f"structure={structure_analysis['status']} "
+        f"language_checks={language_analysis['status']} "
         f"hard={payload['summary']['hard']} warning={payload['summary']['warning']}"
     )
     for raw in payload["findings"]:
@@ -667,47 +1204,90 @@ def main(argv: list[str] | None = None) -> int:
     detected_language = detect_language(lines)
     language = "en" if args.language == "en" else detected_language
 
-    if args.language == "auto" and detected_language in {
-        "unsupported",
-        "mixed-unsupported",
-    }:
-        payload: dict[str, object] = {
-            "path": str(args.path),
-            "kind": args.kind,
-            "profile_requested": args.profile,
-            "profile": profile,
-            "strict": profile == "strict-ste",
-            "language_requested": args.language,
-            "language": detected_language,
-            "language_detection": "unicode-script-heuristic",
-            "analysis_status": "unsupported",
-            "outcome": "unsupported",
-            "counts_are_heuristic": True,
-            "sentences_checked": 0,
-            "summary": {"hard": 0, "warning": 0},
-            "active_concepts": [],
-            "findings": [],
-            "note": "Deterministic grammar and pattern checks currently support English only.",
-        }
-        emit(payload, args.format)
-        return 4
+    document_findings, document_stats = add_document_structure_findings(text)
+    language_supported = args.language == "en" or detected_language in {
+        "en",
+        "en-mixed",
+    }
+    language_findings: list[Finding] = []
+    sentences: list[Sentence] = []
+    if language_supported:
+        skill_root = Path(__file__).resolve().parents[1]
+        rules = load_slop_patterns(skill_root)
+        language_findings.extend(add_line_findings(lines, rules, profile))
+        english_structure_findings, sentences = add_english_structure_findings(
+            lines, args.kind, profile
+        )
+        language_findings.extend(english_structure_findings)
 
-    skill_root = Path(__file__).resolve().parents[1]
-    rules = load_slop_patterns(skill_root)
-    findings = add_line_findings(lines, rules, profile)
-    structure_findings, sentences = add_structure_findings(lines, args.kind, profile)
-    findings.extend(structure_findings)
+    findings = document_findings + language_findings
     findings.sort(key=lambda item: (item.line, item.severity != "hard", item.code))
 
     hard_count = sum(item.severity == "hard" for item in findings)
     warning_count = sum(item.severity == "warning" for item in findings)
+    structure_hard = sum(item.severity == "hard" for item in document_findings)
+    structure_warning = sum(
+        item.severity == "warning" for item in document_findings
+    )
+    language_hard = sum(item.severity == "hard" for item in language_findings)
+    language_warning = sum(
+        item.severity == "warning" for item in language_findings
+    )
     if hard_count:
         outcome = "changes-required"
     elif warning_count:
         outcome = "review"
+    elif not language_supported and detected_language != "unknown":
+        outcome = "unsupported"
     else:
         outcome = "no-change-candidate"
-    analysis_status = "no-prose" if detected_language == "unknown" else "complete"
+
+    if language_supported:
+        analysis_status = "complete"
+        language_status = "complete"
+    elif detected_language == "unknown":
+        analysis_status = "no-prose"
+        language_status = "no-prose"
+    else:
+        analysis_status = "partial"
+        language_status = "unsupported"
+
+    structure_analysis = {
+        "status": "complete",
+        **document_stats,
+        "summary": {"hard": structure_hard, "warning": structure_warning},
+        "scope": (
+            "Markdown heading tree, empty sections, exact and near-surface "
+            "reuse, repeated block shape, and explicit ending-heading candidates"
+        ),
+    }
+    language_analysis = {
+        "status": language_status,
+        "language": language,
+        "mode": "forced" if args.language == "en" else "auto",
+        "sentences_checked": len(sentences),
+        "summary": {"hard": language_hard, "warning": language_warning},
+        "scope": "English grammar, wording patterns, sentence counts, and cadence",
+    }
+
+    if language_status == "unsupported":
+        note = (
+            "Document structure checks completed. English grammar, wording, "
+            "sentence-count, and cadence checks were skipped; semantic section "
+            "contribution still requires model or manual review."
+        )
+    elif language_status == "no-prose":
+        note = (
+            "Document structure checks completed, but no editable alphabetic prose "
+            "was available for language checks."
+        )
+    else:
+        note = (
+            "Structure evidence is deterministic or thresholded surface evidence; "
+            "grammar, counts, cadence, and wording patterns are heuristic. Manual "
+            "meaning and section-contribution review remains required."
+        )
+
     payload = {
         "path": str(args.path),
         "kind": args.kind,
@@ -722,17 +1302,18 @@ def main(argv: list[str] | None = None) -> int:
         "counts_are_heuristic": True,
         "sentences_checked": len(sentences),
         "summary": {"hard": hard_count, "warning": warning_count},
+        "structure_analysis": structure_analysis,
+        "language_analysis": language_analysis,
         "active_concepts": sorted({item.concept_id for item in findings}),
         "findings": [asdict(item) for item in findings],
-        "note": (
-            "Counts, grammar, cadence, and pattern findings are heuristic; "
-            "manual meaning review remains required."
-        ),
+        "note": note,
     }
     emit(payload, args.format)
 
     if hard_count:
         return 2
+    if analysis_status == "partial":
+        return 4
     if warning_count and args.fail_on_warning:
         return 3
     return 0
