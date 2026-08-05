@@ -54,10 +54,13 @@ ambiguity issue is active.
 
 ## Explanation or educational article
 
-Load the Description route. Add
-[`signals/explanatory-flow`](signals/explanatory-flow.md) for a whole or
-multi-section explanation, conceptual guide, or educational article. This is
-the argument-spine branch; it is not required for a short local edit.
+Load the Description route. For a whole or multi-section explanation,
+conceptual guide, or educational article, the complete route must contain both
+[`signals/discourse`](signals/discourse.md) and
+[`signals/explanatory-flow`](signals/explanatory-flow.md). The latter adds the
+argument spine; it does not replace document-level discourse review. A short
+local edit does not require either long-form branch unless its defect activates
+one directly.
 
 ## Author voice
 
