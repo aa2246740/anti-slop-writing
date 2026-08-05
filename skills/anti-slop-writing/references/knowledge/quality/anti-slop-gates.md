@@ -18,8 +18,9 @@ are not additional ASD-STE100 rules.
 
 Each sentence supplies a fact, action, condition, limit, decision, reason,
 consequence, necessary example, or accurate relationship. Remove or integrate a
-sentence that only announces, praises, or repeats. Keep a transition when it
-names a relation the reader needs.
+sentence that only announces, praises, or repeats. Keep a transition or
+repetition when it names a needed relation or performs retrieval, safety,
+emphasis, pacing, or another recorded reader job.
 
 ## G2 — Observable claims
 
@@ -51,13 +52,15 @@ new technical distinction increases reading cost.
 
 ## G6 — Structural economy
 
-Give the topic directly. Let a sentence or paragraph develop closely related
-ideas when their relationship is clear. Use a list when it is easier to scan,
-not merely because three items exist. For a whole or multi-section document,
-apply the contribution map and deletion test in
-[`signals/discourse`](../signals/discourse.md). This gate passes only when every
-retained section has a distinct reader-facing job and one terminal ending closes
-each core claim.
+Give the reader a stable center, then let a sentence or paragraph develop
+closely related ideas when their hierarchy is clear. Use a list when it is
+easier to scan, not merely because three items exist. Apply the sentence and
+paragraph map in
+[`quality/sentence-paragraph-coherence`](sentence-paragraph-coherence.md). For a
+whole or multi-section document, also apply the contribution map and deletion
+test in [`signals/discourse`](../signals/discourse.md). This gate passes only
+when every retained unit has a distinct job or a named functional repeat, and
+terminal sections do not compete to close the same core question.
 
 ## G7 — Honest confidence
 
@@ -67,9 +70,10 @@ or polished tone to hide missing evidence.
 ## G8 — Reader outcome
 
 A procedure enables the correct action. A description enables an accurate
-mental model. A safety instruction identifies the action or condition, the
-risk, and the consequence. If the reader outcome is unclear, the text is not
-done.
+mental model. An explanation enables the reader to state the model, distinguish
+it from a plausible alternative, apply it to a new case, and name its important
+boundary. A safety instruction identifies the action or condition, the risk,
+and the consequence. If the reader outcome is unclear, the text is not done.
 
 ## Done check
 

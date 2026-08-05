@@ -31,17 +31,24 @@ language, and comparable document kind. Otherwise, use
 
 Record observable habits only:
 
-- sentence-length distribution and paragraph openings;
+- sentence-length distribution, paragraph boundaries, and openings;
 - preferred vocabulary outside protected terminology;
 - punctuation, transitions, contractions, and degree of explicitness;
-- recurring rhetorical structures and deliberate irregularities.
+- recurring rhetorical structures, abstraction-to-scene shifts, and deliberate
+  irregularities;
+- permissions the sample actually demonstrates, such as questions, metaphor,
+  humor, direct address, fragments, or a withheld conclusion.
 
 Let a qualified sample override generic style signals. Do not infer or add the
 author's beliefs, emotions, experiences, demographic identity, or factual
-knowledge. A different genre is support material, not a voice template.
+knowledge. Do not manufacture a personal anecdote, opinion, or quirk to make
+neutral source material sound human. A different genre is support material,
+not a voice template.
 
 ## Done check
 
-The sample is qualified, each matched habit is observable in that sample, and
-the rewrite adds no unsupported stance or biographical detail. If qualification
-fails, the run explicitly falls back to `clear-natural`.
+The sample is qualified, every transferred habit and rhetorical permission is
+observable in that sample, and every personal claim remains traceable to the
+user or source. The rewrite adds no unsupported stance, experience, or
+biographical detail. If qualification fails, the run explicitly falls back to
+`clear-natural`.

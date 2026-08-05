@@ -1,217 +1,172 @@
 ---
 name: anti-slop-writing
-description: "Fidelity-first workflow for writing, rewriting, or auditing clear technical and explanatory prose."
+description: "Fidelity-first writing and editing for clear English or Chinese technical and explanatory prose."
 disable-model-invocation: true
 ---
 
 # Anti-slop writing
 
 Run this skill only after the user explicitly invokes `$anti-slop-writing`.
-The supported scope is technical and explanatory prose.
+The supported scope is technical, operational, and explanatory prose. The root
+word is **fidelity**: protect what the text means before improving how it moves.
+The positive target is **movement**: each retained sentence, paragraph, and
+section changes the reader's model or performs a named reader function.
 
-The leading word is **fidelity**:
-
-- Lock source meaning before changing language.
-- Fit the writing profile to the reader and document.
-- Keep every section load-bearing: it must carry a distinct reader function.
-- Improve only a named defect; a good source can remain unchanged.
-- Prove preservation and quality separately.
-
-This skill is an original operational adaptation of principles in
-ASD-STE100 Simplified Technical English, Issue 9. It is not an official
-ASD-STE100 implementation, checker, training course, or certification.
+This skill is an original operational adaptation of principles in ASD-STE100
+Simplified Technical English, Issue 9. It is not an official ASD-STE100
+implementation, checker, training course, or certification.
 
 ## Outcome contract
 
-Keep these claims separate:
+Keep five claims separate:
 
-1. **Fidelity:** protected facts, constraints, numbers, names, stance, and intent remain
-   correct.
-2. **Fit:** the selected profile improves a named reader outcome without
-   overcorrection.
-3. **Organization:** every retained section contributes a distinct claim,
-   evidence item, constraint, decision, action, or necessary relationship.
-4. **STE conformance:** every applicable rule and dictionary entry was checked
-   against the official source and the project terminology set.
+1. **Fidelity** — protected facts, constraints, numbers, actors, stance, and
+   intent remain correct.
+2. **Coherence** — propositions, references, relations, and boundaries let the
+   reader follow the text without repairing it.
+3. **Movement** — every retained unit adds information or performs a named
+   function such as retrieval, safety, emphasis, or deliberate pacing.
+4. **Fit** — the language, profile, evidence, organization, and voice serve a
+   stated reader outcome.
+5. **STE conformance** — every applicable rule and dictionary entry was checked
+   against the complete official source and project terminology.
 
-Fidelity, fit, and organization never prove STE conformance. Make claim 4 only when the
-user requested strict STE and the complete source-assisted check ran.
+Claims 1–4 never prove claim 5. Make claim 5 only after an explicitly requested
+strict English source-assisted review.
 
 ## Steps
 
-### 1. Classify the run
+### 1. Bind the run
 
-Choose exactly one task branch:
+Choose one branch: `Write`, `Rewrite`, or `Audit`. Record:
 
-- **Write** — create text from facts, requirements, or a brief.
-- **Rewrite** — transform supplied text while preserving its meaning.
-- **Audit** — identify problems and propose or apply corrections.
-
-Also identify:
-
-- document kind: `procedure`, `description`, `safety`, or `general-technical`;
-- language: English, non-English, or mixed;
-- profile: `controlled` for procedures and safety; `clear` for descriptions and
-  general technical text; `natural` when flow is the priority; `author-voice`
-  with a qualified sample; or `strict-ste` only when explicitly requested;
-- audience and the action they must take;
-- protected content: facts, numbers, names, identifiers, quotations, code,
-  links, required terminology, and required formatting.
+- kind: `procedure`, `description`, `explanation`, `safety`, or
+  `general-technical`;
+- language: English, Chinese, mixed, or another named language;
+- profile: `controlled`, `clear`, `natural`, `author-voice`, or `strict-ste`;
+- audience, starting knowledge, and the understanding, decision, or action the
+  text must enable;
+- source sufficiency and write boundary;
+- protected facts, claims, relationships, terminology, tokens, formatting,
+  author material, and unknowns.
 
 Read
 [`foundation/fit-and-modes`](references/knowledge/foundation/fit-and-modes.md)
-when scope or profile is uncertain.
+when the kind, profile, language overlay, or scope is uncertain.
 
-Completion: branch, kind, language, profile, audience, protected content, and
-write boundary are explicit.
+Completion: one value is recorded for every field above; every missing
+load-bearing fact is an explicit unknown rather than an invitation to invent.
 
-### 2. Route through the knowledge index
+### 2. Load one route
 
-Start at [`references/knowledge/index.md`](references/knowledge/index.md).
-Load only the route for the selected document kind and task branch. Always load
+Start at [`references/knowledge/index.md`](references/knowledge/index.md) and
+follow the selected branch's context pointers. Always activate
 [`quality/meaning-lock`](references/knowledge/quality/meaning-lock.md) and
 [`quality/no-change-and-overcorrection`](references/knowledge/quality/no-change-and-overcorrection.md).
 
-Load [`signals/discourse`](references/knowledge/signals/discourse.md) when the
-source or output has two or more sections, the task covers a whole document, or
-the user reports repetition, formulaic organization, weak flow, or multiple
-endings. This route is mandatory even for non-English text because its
-contribution audit is semantic rather than English-specific.
+For `strict-ste`, load
+[`foundation/strict-source-mode`](references/knowledge/foundation/strict-source-mode.md).
+When its source gate cannot pass, downgrade to `controlled` and label the
+downgrade.
 
-For `strict-ste`, also load
-[`foundation/strict-source-mode`](references/knowledge/foundation/strict-source-mode.md)
-before changing text. If its source gate cannot pass, continue only in
-`controlled` and label the downgrade.
+Record each active Concept ID and the decision it controls. Indexes, provenance,
+and source maps remain support unless they change a decision.
 
-Record each active Concept ID and why it changes the current text. An index or
-source map is support material unless it directly changes a decision.
+Completion: every pointer required by the chosen route was followed, every
+loaded Concept is active or named as support, and no unrelated branch was
+loaded.
 
-Completion: every loaded concept is active or named as support; unrelated
-concept bodies remain unloaded.
-
-### 3. Build the control sheet
+### 3. Lock and map
 
 Use [`templates/control-sheet.md`](templates/control-sheet.md) as an internal
-ledger. For Rewrite and Audit, extract protected content from the source before
-editing. Represent missing facts as unknowns and ask for evidence when the text
-needs more specificity.
+ledger.
 
-For a whole or multi-section document, also complete the section contribution
-map. Name the reader-facing job, core claim, relation, unique payload, deletion
-loss, and keep/merge/move/delete decision for every section. Do not infer that a
-heading or polished paragraph has a job merely because it exists.
+- For Rewrite and Audit, bind every protected item to its source location.
+- For Write, bind every material claim to supplied evidence or an explicit
+  unknown.
+- Apply the sentence and paragraph map at the scale required by
+  [`quality/sentence-paragraph-coherence`](references/knowledge/quality/sentence-paragraph-coherence.md)
+  whenever that Concept is active.
+- Complete the section contribution map for a whole document, multiple
+  sections, or an organization defect.
+- Complete the argument spine and evidence-role ledger when
+  [`signals/explanatory-flow`](references/knowledge/signals/explanatory-flow.md)
+  is active.
 
-Completion: every protected item has a source location or an explicit
-user-provided status, every unknown remains visible, and every source section
-has a recorded decision when the contribution map applies.
+Completion: every required ledger row is present; each source unit has a
+keep/merge/move/split/rewrite/delete decision; all prerequisites, references,
+relations, unknowns, and deletion losses are visible before prose changes.
 
-### 4. Make the document load-bearing
+### 4. Transform from spine to sentence
 
-Apply [`signals/discourse`](references/knowledge/signals/discourse.md) before
-sentence-level polishing. For each section, ask what would disappear if the
-section were removed. A retained section must lose at least one distinct claim,
-evidence item, constraint, decision, reader action, necessary example, or
-necessary relationship under that deletion test.
+Resolve organization before local polish: argument spine, sections, paragraphs,
+then sentences or Chinese discourse units.
 
-Merge or delete a section that only re-announces the topic, restates a prior
-method, repeats examples in a new format, or creates another ending for the same
-core claim. A recap can stay when the document kind or reader task needs it, but
-label it as recap and do not count repetition itself as unique payload. Prefer
-one terminal ending for one core question; move a distinct action or caveat to
-the section it serves.
+- **Write:** draft only from the bound evidence and maps.
+- **Rewrite:** change the smallest span that resolves a named defect.
+- **Audit:** attach each finding to an active Concept or project-policy gate and
+  show a safe correction when the evidence permits one.
 
-Completion: every retained section passes the deletion test, every merge or
-deletion preserves protected content, adjacent sections have a named relation
-or deliberate boundary, and no two terminal sections close the same core claim.
+Keep deliberate asymmetry, repetition, long sentences, dialogue, questions,
+metaphor, humor, asides, and recap when their map records a reader function.
+Return an already-fit source unchanged. After a merge, split, move, or deletion,
+rerun the meaning lock for the affected span.
 
-### 5. Write or transform
+Completion: every created or changed span maps to a named defect or reader job,
+every bridge and example returns to the spine, and no unsupported fact, stance,
+experience, or personality was added.
 
-Name the defect and the reader outcome it harms. If no defect survives
-contextual review, return the source unchanged. Otherwise, make each changed
-span deliver a fact, action, condition, limit, decision, reason, consequence,
-or necessary example. Use the selected Concepts as the single source of truth.
+### 5. Collect surface evidence
 
-For Rewrite, change the smallest span that removes the problem. For Audit,
-attach each finding to a rule or project-policy gate and show a correction when
-the correction is safe. Produce one minimal rewrite, then audit it; avoid a
-second style pass whose only purpose is to make the edit more visible.
-
-Completion: the text is complete for the requested audience and every active
-concept changed a checkable part of the result.
-
-### 6. Run deterministic checks
-
-For a file, run:
+For a Markdown file, run:
 
 ```bash
 python3 scripts/check_text.py <file> --kind <document-kind> \
   --profile <controlled|clear|natural|strict-ste> --language auto
 ```
 
-Use the `natural` checker profile for `author-voice`. Exit 4 means deterministic
-English language checks are unsupported, not that the document was skipped or
-passed. Read `structure_analysis` and `language_analysis` separately. The
-structure layer runs on Markdown text in any script and reports locations for
-heading-tree defects, empty sections, exact or near-surface reuse, repeated
-section shapes, and explicit multiple-ending candidates. It does not decide
-semantic redundancy or AI authorship.
+Use the `natural` checker profile for `author-voice`. English and Chinese have
+separate declared language scopes; mixed or unsupported languages retain the
+cross-script document layer and report any narrower status honestly. Treat all
+thresholds and pattern matches as review candidates.
 
-Treat thresholded and heuristic findings as review prompts. Resolve every hard
-finding; correct or disposition each warning in context. Then compare the
-structure evidence with the section contribution map rather than deleting text
-automatically.
+Completion: document and language statuses are recorded separately; every hard
+finding is resolved; every warning is corrected or dispositioned against the
+maps; no checker result is used as a truth, quality, conformance, or authorship
+verdict.
 
-Completion: `structure_analysis.status` is `complete`, the language-layer status
-is recorded honestly, no unresolved hard finding remains, and every warning has
-a contextual disposition.
+### 6. Close both audits
 
-### 7. Perform the meaning checksum
-
-Compare the result with the control sheet:
-
-- all protected facts and numbers remain correct;
-- the actor, action, object, condition, and consequence remain connected;
-- no term silently changes meaning;
-- no new claim appears without support;
-- quotations, code, identifiers, and required labels remain exact.
-
-Then apply [`quality/anti-slop-gates`](references/knowledge/quality/anti-slop-gates.md)
-and the dual audit in
+Run the meaning checksum, then apply
+[`quality/anti-slop-gates`](references/knowledge/quality/anti-slop-gates.md) and
+the residue/overcorrection audit in
 [`quality/no-change-and-overcorrection`](references/knowledge/quality/no-change-and-overcorrection.md).
+Recheck every active Concept's completion criterion.
 
-Completion: every protected item is accounted for and every applicable gate is
-pass, corrected, or explicitly excepted.
+Completion: every protected item is unchanged, equivalently restated,
+authorized, or unresolved; every active gate is pass, corrected, not applicable
+with a reason, or blocked by a named fact; no useful relation, qualification,
+voice feature, or functional irregularity was lost.
 
-### 8. Hand off
+### 7. Hand off
 
 Return the finished text first. For an audit, use
-[`templates/audit-report.md`](templates/audit-report.md).
+[`templates/audit-report.md`](templates/audit-report.md). Report the branch,
+kind, language, profile, material structural decisions, checker scopes,
+unresolved items, active Concept IDs, and the narrowest supported claim.
 
-Report:
+Completion: the user can distinguish the delivered text, preserved meaning,
+semantic judgments, surface evidence, exceptions, and anything still unproven.
 
-- branch, kind, language, and profile;
-- material changes;
-- organization outcome and any section merged, moved, or deleted;
-- deterministic outcome plus separate structure and language-layer statuses;
-- unresolved uncertainties or exceptions;
-- the active Concept IDs;
-- `STE conformance: not claimed` unless the strict source-assisted check is
-  complete.
+## Hard boundaries
 
-Completion: the user can distinguish what is clear, what is preserved, what
-was checked, and what remains unproven.
-
-## Boundaries
-
-- User facts, project policy, safety analysis, and required terminology outrank
-  this style system.
-- Keep quoted text, code, commands, API names, UI labels, legal text, and
-  identifiers exact unless the user authorizes a change.
-- For non-English text, run the document structure layer and the semantic
-  section-contribution audit; report only the English language layer as
-  unsupported.
-- Structural similarity is surface evidence, not proof that two sections mean
-  the same thing. Never output an AI probability or delete a section from a
-  checker score alone.
-- Use checker findings as evidence for review. Truth, sufficiency, and safety
-  remain human or domain decisions.
+- User facts, project policy, domain safety, and required terminology outrank
+  this writing system.
+- Quoted text, code, commands, API names, UI labels, legal wording, and
+  identifiers remain exact without explicit authority to change them.
+- Semantic similarity and surface detectors recall evidence; model or human
+  review decides meaning, necessity, truth, and safety.
+- Author voice uses observable, source-bounded habits. Supplied experience can
+  be preserved; absent experience remains absent.
+- Strict ASD-STE100 work is English-only and requires the complete official
+  source and approved project terminology.

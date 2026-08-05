@@ -61,11 +61,12 @@ Keep three layers separate:
    exact reuse, character-level near reuse, repeated block shapes, and explicit
    ending-like headings. These are reproducible review candidates, not an AI
    score.
-2. **Language diagnostics** need language-aware sentence, word, entity, or
-   syntax handling. Unicode supplies default text boundaries but explicitly
-   allows tailoring; methods such as TextTiling and entity grids depend on
-   tokenization or linguistic resources. Do not run English assumptions under
-   an all-language label.
+2. **Language diagnostics** need language-aware sentence, discourse-unit,
+   entity, or syntax handling. Unicode supplies default text boundaries but
+   explicitly allows tailoring; methods such as TextTiling and entity grids
+   depend on tokenization or linguistic resources. The checker declares
+   separate English and Chinese scopes. It does not run English word limits or
+   opening rules under an all-language label.
 3. **Contribution and coherence decisions** require model or human reasoning.
    Rhetorical Structure Theory is used here as a functional review vocabulary,
    not as an automatic parser or quality score.
@@ -87,7 +88,10 @@ For every section in a whole-document or multi-section task, record:
 | Decision | Keep, merge, move, or delete. |
 
 A transition word does not establish a relation by itself. Name the real
-relation first; add a connector only when the reader needs it stated.
+relation first; add a connector only when the reader needs it stated. Use the
+sentence and paragraph map in
+[`quality/sentence-paragraph-coherence`](../quality/sentence-paragraph-coherence.md)
+to verify local handoffs before accepting the section order.
 
 ## Deletion test
 
@@ -109,10 +113,14 @@ deliberate voice feature.
 
 ## One ending per core question
 
-Prefer one terminal section for one core claim or reader task. If two apparent
+Prefer one terminal close for one core question or reader task. If two apparent
 endings serve different jobs, name both jobs and move each action, caveat, or
 reference to the section it supports. If they close the same nucleus, merge or
 remove one.
+
+A synthesis, application, retrieval recap, references, and related reading can
+coexist at the end when they perform different work. Their proximity does not
+make them duplicate conclusions.
 
 Conclusion-like heading cues are locale hints only. They can recall candidates
 such as `总结`, `从今天开始`, `最后`, `Conclusion`, and `Next steps`; they cannot
@@ -143,6 +151,7 @@ examples whose purpose is to describe a change.
 ## Done check
 
 Every retained section has a named job, relation, unique payload, and deletion
-loss. Every structural finding is corrected or dispositioned. The document has
-one terminal ending per core claim, protected meaning survives compression, and
-no checker result is presented as AI-authorship evidence.
+loss. Every structural finding is corrected or dispositioned. Terminal sections
+have distinct jobs and do not close the same core question twice, protected
+meaning survives compression, and no checker result is presented as
+AI-authorship evidence.

@@ -19,10 +19,13 @@ Usage:
   anti-slop-writing help
 
 Kinds:
-  procedure | description | safety | general-technical
+  procedure | description | explanation | safety | general-technical
 
 Checker profiles:
   auto | controlled | clear | natural | strict-ste
+
+Checker languages:
+  auto | en | zh
 `;
 }
 

@@ -19,8 +19,13 @@ tags: [description, paragraph, information-flow]
 
 # Descriptive writing
 
-Descriptions give information rather than commands. In strict STE, do not use
-the imperative form in descriptive text.
+These numbered controls adapt ASD-STE100 descriptive-writing rules. Their hard
+word and sentence limits apply only to strict English STE. The controlled
+profile treats them as English review thresholds. Clear, natural, and Chinese
+routes use the semantic progression tests without inheriting the numeric caps.
+
+Descriptions give information rather than commands. In strict English STE, do
+not use the imperative form in descriptive text.
 
 ### 6.1
 
@@ -36,34 +41,49 @@ synonyms for stylistic variety when they name the same concept.
 
 ### 6.3
 
-In strict STE, each descriptive sentence has at most 25 words. In the controlled profile,
-use 25 words as the review threshold and keep a longer sentence only when it
-remains easier to understand than the split version.
+In strict English STE, each descriptive sentence has at most 25 words. In the
+controlled English profile, use 25 words as a review threshold and keep a longer
+sentence only when it remains easier to understand than the split version. Do
+not convert this word limit into a Chinese-character limit.
 
 ### 6.4
 
-Group related information in paragraphs. Start with a topic sentence, then add
-only information that explains or develops that topic.
+Group related information in paragraphs. Use an explicit topic sentence when
+the document kind and reader need one; otherwise let a clear opening scene,
+question, contrast, or continuation establish the paragraph's center. Add only
+information that explains, qualifies, supports, or deliberately advances that
+center.
 
 ### 6.5
 
-Keep one topic in each paragraph. Reading only the first sentence of every
-paragraph should produce an accurate outline of the document.
+Keep one coherent center in each paragraph. In strict or controlled technical
+descriptions, reading the first sentence of each paragraph should usually
+produce an accurate outline. In natural explanations, use the paragraph map:
+the center can emerge through a deliberate setup when its function and handoff
+are clear.
 
 ### 6.6
 
-Use no more than six sentences in a paragraph. Split a longer paragraph at the
-next real topic or stage, not at an arbitrary sentence count.
+In strict English STE, use no more than six sentences in a paragraph. In
+controlled English, six sentences is a review threshold. In clear, natural,
+and Chinese prose, split only at a real topic, stage, relation, or mode change;
+a count can recall a dense paragraph but cannot decide its boundary.
 
 ## Runtime checks
 
-- Write the topic beside every sentence and paragraph.
-- Read topic sentences as an outline.
+- Write the center and movement beside every sentence or discourse unit and
+  paragraph.
+- Read topic sentences as an outline when the selected route requires explicit
+  topic sentences.
 - Check that key terminology persists across adjacent sentences.
-- Count words and paragraph sentences.
-- Remove an imperative that accidentally turns description into instruction.
+- Count English words and paragraph sentences only when their selected profile
+  activates those thresholds.
+- In strict English STE, remove an imperative that accidentally turns
+  description into instruction.
 
 ## Done check
 
-The description develops one topic at a time, its topic-sentence outline is
-accurate, and no paragraph exceeds six focused sentences.
+Every paragraph has a recoverable center; each sentence or discourse unit
+supports, qualifies, or advances it; and each boundary occurs at a real change.
+Every active strict limit passes, every controlled threshold is corrected or
+dispositioned, and no English numeric rule is applied to Chinese prose.

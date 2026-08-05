@@ -21,11 +21,13 @@ tags: [procedure, instruction, notes]
 
 ### 5.1
 
-In strict STE, each procedural sentence, including a safety sentence, has at
-most 20 words. A note can use the descriptive limit of 25 words.
+In strict English STE, each procedural sentence, including a safety sentence,
+has at most 20 words. A note can use the descriptive limit of 25 words.
 
-In the controlled profile, treat these limits as strong review thresholds unless a project
-rule makes them mandatory.
+In the controlled English profile, treat these limits as strong review
+thresholds unless a project rule makes them mandatory. Chinese procedures use
+action, condition, sequence, and ambiguity checks without converting the word
+limits into character limits.
 
 ### 5.2
 
@@ -38,14 +40,17 @@ work step.
 
 ### 5.3
 
-Start an instruction with the imperative verb. Use `must` only when it carries
-real safety or mandatory-condition meaning; do not add it to make an ordinary
-command sound stronger.
+In English, start an instruction with the imperative verb. In Chinese, put the
+required action in a direct command and name the actor when context does not
+make it unique. Use `must` or `必须` only when it carries real safety or
+mandatory-condition meaning; do not add it to make an ordinary command sound
+stronger.
 
 ### 5.4
 
-When the reader must know a condition before acting, put the condition first,
-then a comma, then the command.
+When the reader must know a condition before acting, put the condition before
+the command. In controlled English, put a comma between the initial condition
+and command.
 
 ```text
 When <condition>, <command>.
@@ -66,8 +71,8 @@ step or safety instruction.
 
 ## Runtime checks
 
-- Count every procedure and safety sentence.
-- Identify the imperative verb for every work step.
+- Count English words only when the selected profile activates a word limit.
+- Identify the direct action for every work step.
 - Split sequential commands; justify any shared command sentence.
 - Move prerequisite conditions before commands.
 - Run the note-removal test.
@@ -75,4 +80,6 @@ step or safety instruction.
 ## Done check
 
 The reader can perform the task in the correct order without inferring an
-action, condition, limit, or safety requirement from a note.
+actor, action, condition, limit, or safety requirement from a note. Every
+active English limit passes or is dispositioned, and no English word threshold
+is applied to Chinese prose.

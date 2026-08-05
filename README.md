@@ -4,18 +4,21 @@
 [![license](https://img.shields.io/badge/license-MIT-111827.svg)](LICENSE)
 
 An explicitly invoked Agent Skill for fidelity-first writing, rewriting, and
-auditing of technical and explanatory prose.
+auditing of English or Chinese technical and explanatory prose.
 
-The skill protects four things:
+The skill protects six things:
 
 - facts, stance, modality, and protected tokens before wording
 - one stable term for one concept
 - profile fit: controlled, clear, natural, author voice, or strict STE
-- load-bearing organization: every retained section has distinct deletion loss
+- sentence and paragraph movement: every retained unit advances the reader or
+  performs a named function
+- a load-bearing argument spine: every retained section has distinct deletion
+  loss and a justified place
 - claims through evidence, no-change, and overcorrection checks
 
-It includes a progressive knowledge tree, a control-sheet workflow, and a
-deterministic review tool.
+It includes native English and Chinese semantic routes, a progressive knowledge
+tree, a control-sheet workflow, and a conservative surface-review tool.
 
 ## Install
 
@@ -44,10 +47,12 @@ Preserve all numbers, identifiers, and required terminology.
 ```
 
 The default profile is `controlled` for procedures and safety text, and `clear`
-for descriptions and general technical text. Use `natural` for looser flow and
-`author-voice` only with a qualified same-author, same-language, comparable
-sample. Strict ASD-STE100 work still requires the complete official source and
-the project's terminology set.
+for descriptions, explanations, and general technical text. Use `natural` for
+wider rhetorical range and `author-voice` only with a qualified same-author,
+same-language, comparable sample. English and Chinese share the fidelity,
+coherence, movement, and structure protocol, then use different surface
+overlays. Strict ASD-STE100 work is English-only and still requires the complete
+official source and the project's terminology set.
 
 ## Deterministic checks
 
@@ -62,6 +67,7 @@ Supported document kinds:
 
 - `procedure`
 - `description`
+- `explanation`
 - `safety`
 - `general-technical`
 
@@ -73,7 +79,10 @@ It has two deliberately separate layers:
   heading tree, empty sections, exact and near-surface reuse, repeated sibling
   shapes, and explicit competing-ending candidates;
 - an English language layer for grammar, wording patterns, sentence counts, and
-  cadence.
+  cadence;
+- a Chinese language layer for conservative sentence-boundary counts and
+  cadence candidates, without English word limits, translated phrase
+  blacklists, or a universal Chinese-character cap.
 
 Profiles change deterministic severity:
 
@@ -82,8 +91,7 @@ Profiles change deterministic severity:
 - `clear`: ordinary contractions, semicolons, passive voice, and `-ing` forms
   are allowed; longer sentences use a wider review threshold;
 - `natural`: disables mechanical STE style warnings, keeps the cross-script
-  structure layer, and applies English content, cadence, and ambiguity review
-  when the language layer is supported;
+  structure layer, and applies the declared English or Chinese surface review;
 - `auto`: selects `controlled` for procedure/safety and `clear` otherwise.
 
 The language layer masks code, frontmatter, tables, blockquotes, quoted spans,
@@ -91,18 +99,20 @@ links, and citations. The structure layer still records their block shape while
 protecting their contents. Language detection is a Unicode-script heuristic,
 not a general classifier.
 
-For non-English or substantially mixed prose, the result reports
+Chinese and Chinese-dominant mixed prose report a complete, deliberately narrow
+Chinese language layer. Languages outside the declared English and Chinese
+scopes, or unsupported script mixtures, report
 `structure_analysis.status: complete`, `language_analysis.status: unsupported`,
-and `analysis_status: partial`, then returns exit 4. Structural findings remain
-visible; the result is not reported as a pass. A zero-finding English result is
+and `analysis_status: partial`, then return exit 4. Structural findings remain
+visible; the result is not reported as a pass. A zero-finding result is a
 `no-change-candidate`, not a truth or quality certification.
 
 The structure layer is portable because it uses only Markdown boundaries,
 Unicode normalization, and character-level surface fingerprints. It does not
 pretend to detect paraphrases across languages or decide whether a recap is
-necessary. The skill's mandatory section-contribution map supplies that model
-or human judgment: every retained section must name the useful content lost if
-it were deleted.
+necessary. The skill supplies the semantic judgment through sentence/paragraph
+maps and, for long explanations, a dependency-aware argument spine. Every
+retained unit must add movement or perform a named reader job.
 
 You need Node.js 20 or newer and Python 3.10 or newer.
 

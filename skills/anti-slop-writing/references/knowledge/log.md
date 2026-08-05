@@ -2,6 +2,15 @@
 
 ## 2026-08-05
 
+- Added native English and Chinese semantic routes for proposition, reference,
+  discourse relation, movement, paragraph handoff, and boundary review.
+- Added a long-form explanatory branch with a dependency-aware argument spine,
+  reader-state transitions, evidence roles, example return links, and
+  functional pacing.
+- Replaced universal topic-sentence, paragraph-size, and English-to-Chinese
+  threshold assumptions with profile- and language-conditional rules.
+- Added a bounded Chinese surface-check scope without English phrase catalogs,
+  word limits, character caps, or authorship scoring.
 - Made section contribution and deletion loss mandatory for whole-document and
   multi-section work.
 - Added script-agnostic Markdown structure checks before the English language

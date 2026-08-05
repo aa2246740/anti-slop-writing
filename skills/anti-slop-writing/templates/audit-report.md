@@ -23,6 +23,9 @@
 - Structure analysis:
 - Language analysis:
 - Section contribution audit:
+- Sentence and paragraph coherence audit:
+- Argument spine and reader-state audit:
+- Example return and evidence-role audit:
 - Sections merged, moved, or deleted:
 - Manual ambiguity review:
 - Terminology consistency:

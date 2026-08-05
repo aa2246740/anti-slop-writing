@@ -20,26 +20,27 @@ tags: [scope, profile, fidelity-first]
 
 ## Fit
 
-Use controlled writing for text whose reader must understand or act correctly:
+Use this skill for text whose reader must understand or act correctly:
 
 - procedures, runbooks, maintenance or operating instructions;
 - product, system, API, architecture, or policy descriptions;
 - safety instructions and operational constraints;
 - explanations for international or mixed-fluency audiences;
+- educational articles and conceptual guides with a source-bounded thesis;
 - audits or rewrites where ambiguity and inflated prose are defects.
 
-Use a different writing method for fiction, poetry, dialogue, brand voice,
-persuasive rhetoric, or intentionally expressive prose. Apply only protected
-spans when a document mixes technical and expressive content.
+Use a different writing method for fiction, poetry, brand campaigns, or work
+whose primary goal is artistic or persuasive invention. Apply only the
+technical or explanatory branch when a document mixes purposes.
 
 ## Profiles
 
 ### Clear natural
 
-This is the default for descriptions and general technical text. Load
+This is the default for descriptions, explanations, and general technical text. Load
 [`../profiles/clear-natural`](../profiles/clear-natural.md). Preserve technical
-meaning and terminology while allowing ordinary contractions, punctuation,
-sentence-length variation, and context-appropriate passive voice.
+meaning and terminology while allowing language-appropriate syntax,
+punctuation, sentence-length variation, and functional rhythm.
 
 ### Controlled
 
@@ -50,10 +51,10 @@ strict conformance claim.
 
 ### Natural
 
-Use this when the user prioritizes conversational or explanatory flow within
-the supported technical and explanatory scope. Use the `clear-natural` Concept
-with a looser deterministic checker profile. Meaning lock, protected spans, and
-the no-change gate remain unchanged.
+Use this when the user prioritizes conversational or explanatory flow. Use the
+`clear-natural` Concept with a looser deterministic checker profile. For a
+whole explanation, also load `signals/explanatory-flow`. Meaning lock,
+protected spans, and the no-change gate remain unchanged.
 
 ### Author voice
 
@@ -70,17 +71,16 @@ mandatory.
 
 ## Language scope
 
-For non-English text, use:
+English and Chinese share the semantic contract in
+[`../quality/sentence-paragraph-coherence`](../quality/sentence-paragraph-coherence.md):
+stable concepts, recoverable actors and references, explicit or inferable real
+relations, gradual information flow, and source-bounded claims.
 
-- one stable term per concept;
-- one topic per sentence and paragraph;
-- named actors and direct actions;
-- conditions before dependent actions;
-- specific, supported claims;
-- gradual information flow.
-
-English-specific parts of speech, verb forms, spelling, and dictionary status
-do not transfer automatically.
+English activates its grammar and controlled-word overlays. Chinese activates
+proposition or discourse-unit segmentation, paired or implicit relation review,
+and zero-subject recovery. English word limits do not become Chinese character
+limits. For another language, apply the shared semantic contract and report the
+surface layer's narrower evidence honestly.
 
 ### Mixed content
 
@@ -93,8 +93,8 @@ explanation.
 Use the narrowest supported claim:
 
 1. `fidelity-first edit completed`;
-2. `selected profile and deterministic checks completed`;
-3. `structure and terminology checked`;
+2. `selected profile and declared English or Chinese surface checks completed`;
+3. `sentence, paragraph, structure, and terminology checked`;
 4. `strict STE source-assisted review completed`;
 5. `ASD-STE100 conformant`.
 

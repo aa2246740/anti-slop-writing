@@ -6,7 +6,9 @@
 - Profile:
 - Audience:
 - Reader outcome:
+- Reader starting state:
 - Write boundary:
+- Source sufficiency:
 
 ## Named defects
 
@@ -40,6 +42,33 @@ whole document, or organization is a named defect.
 
 | Section and source location | Reader-facing job | Core claim or nucleus | Relation to parent or previous section | Unique payload | What is lost if deleted? | Decision: keep, merge, move, or delete |
 |---|---|---|---|---|---|---|
+
+## Sentence or discourse-unit map
+
+Required by `quality/sentence-paragraph-coherence` at the scale specified by
+that Concept.
+
+| Span | Job and main proposition | Entities and references | Relation to context | Movement or functional repeat | Load | Decision |
+|---|---|---|---|---|---|---|
+
+## Paragraph map
+
+| Paragraph | Reader job and nucleus | Relation coverage and entity chain | Progression | Handoff and boundary | Deletion loss | Decision |
+|---|---|---|---|---|---|---|
+
+## Argument spine
+
+Required only when `signals/explanatory-flow` is active.
+
+| Node or section | Reader enters with | Claim or job | Prerequisites | Relation and evidence role | Reader leaves able to | Unlocks and bridge | Decision |
+|---|---|---|---|---|---|---|---|
+
+## Evidence-role ledger
+
+Required for material sources in a source-backed explanation.
+
+| Evidence ID and source | Role | Claim supported or limited | Inference and boundary | Output location |
+|---|---|---|---|---|
 
 ## Active concepts
 

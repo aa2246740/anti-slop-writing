@@ -59,7 +59,20 @@ uncertain. Do not turn `experts say` into a fabricated expert or citation.
 False positives include a nearby citation that clearly supplies the actor and a
 deliberately anonymized source whose anonymity is material and explained.
 
+## Metaphor and concrete models
+
+Keep a metaphor when it exposes structure, tension, scale, causality, or a
+choice that the reader can reason with. Replace it when it only supplies mood,
+prestige, or ornamental motion, or when it conflicts with the literal model.
+The test is not whether the phrase is figurative; it is whether removing the
+figure makes the explanation equally usable.
+
+When a metaphor carries load, establish the relevant correspondence and its
+boundary. Do not flatten a useful model into literal wording merely because a
+word also appears in a review pattern.
+
 ## Done check
 
-Every changed claim remains source-bounded, each removed emphasis lacked a
-supported function, and each attribution is named or honestly qualified.
+Every changed claim remains source-bounded, each removed emphasis or metaphor
+lacked a supported function, each retained figure has a usable correspondence,
+and each attribution is named or honestly qualified.

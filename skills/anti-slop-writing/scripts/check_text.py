@@ -2,10 +2,13 @@
 """Profile-aware checks for fidelity-first technical and explanatory writing.
 
 The document layer reports reproducible Markdown structure evidence across
-scripts. The language layer adds English-only grammar, pattern, and cadence
-heuristics. Neither layer certifies ASD-STE100 conformance, decides whether a
-statement is true, detects AI authorship, or judges semantic redundancy. Exit 4
-means that the document layer ran but the language layer was not supported.
+scripts. The language layer has declared English and Chinese scopes: English
+adds grammar, pattern, count, and cadence heuristics; Chinese adds conservative
+sentence-boundary and cadence candidates without importing English word limits
+or phrase catalogs. Neither layer certifies ASD-STE100 conformance, decides
+whether a statement is true, detects AI authorship, or judges semantic
+redundancy. Exit 4 means that the document layer ran but the language layer was
+not supported.
 """
 
 from __future__ import annotations
@@ -22,25 +25,28 @@ from pathlib import Path
 from typing import Iterable
 
 
-KINDS = ("procedure", "description", "safety", "general-technical")
+KINDS = ("procedure", "description", "explanation", "safety", "general-technical")
 PROFILES = ("auto", "controlled", "clear", "natural", "strict-ste")
-LANGUAGES = ("auto", "en")
+LANGUAGES = ("auto", "en", "zh")
 AUTO_PROFILE = {
     "procedure": "controlled",
     "safety": "controlled",
     "description": "clear",
+    "explanation": "clear",
     "general-technical": "clear",
 }
 CONTROLLED_LIMITS = {
     "procedure": 20,
     "safety": 20,
     "description": 25,
+    "explanation": 25,
     "general-technical": 25,
 }
 CLEAR_LIMITS = {
     "procedure": 30,
     "safety": 25,
     "description": 35,
+    "explanation": 35,
     "general-technical": 35,
 }
 PROFILE_POLICY: dict[str, dict[str, str | None]] = {
@@ -828,12 +834,30 @@ def iter_paragraphs(lines: Iterable[tuple[int, str]]) -> Iterable[list[tuple[int
         yield paragraph
 
 
-def split_sentences(lines: list[tuple[int, str]]) -> list[Sentence]:
+def split_english_sentences(lines: list[tuple[int, str]]) -> list[Sentence]:
     sentences: list[Sentence] = []
     for paragraph in iter_paragraphs(lines):
         start_line = paragraph[0][0]
         joined = " ".join(value.strip() for _, value in paragraph)
         parts = re.split(r"(?<=[.!?])\s+|:\s+", joined)
+        for part in parts:
+            cleaned = part.strip()
+            if cleaned:
+                sentences.append(Sentence(start_line, cleaned))
+    return sentences
+
+
+def split_chinese_sentences(lines: list[tuple[int, str]]) -> list[Sentence]:
+    """Split Chinese prose conservatively at full sentence punctuation.
+
+    This is surface evidence only. Chinese discourse-unit boundaries can occur
+    inside or across these spans and still require model or human review.
+    """
+    sentences: list[Sentence] = []
+    for paragraph in iter_paragraphs(lines):
+        start_line = paragraph[0][0]
+        joined = " ".join(value.strip() for _, value in paragraph)
+        parts = re.findall(r".+?(?:[。！？!?]+[”’」』）》】]*|$)", joined)
         for part in parts:
             cleaned = part.strip()
             if cleaned:
@@ -863,23 +887,45 @@ def excerpt(text: str, limit: int = 120) -> str:
     return flat if len(flat) <= limit else flat[: limit - 1] + "…"
 
 
+def is_han_character(char: str) -> bool:
+    codepoint = ord(char)
+    return (
+        0x3400 <= codepoint <= 0x4DBF
+        or 0x4E00 <= codepoint <= 0x9FFF
+        or 0xF900 <= codepoint <= 0xFAFF
+        or 0x20000 <= codepoint <= 0x323AF
+    )
+
+
 def detect_language(lines: list[tuple[int, str]]) -> str:
     prose = " ".join(value for _, value in lines)
     latin = 0
-    non_latin = 0
+    han = 0
+    other_alphabetic = 0
     for char in prose:
+        if is_han_character(char):
+            han += 1
+            continue
         if not char.isalpha():
             continue
         name = unicodedata.name(char, "")
         if "LATIN" in name:
             latin += 1
         else:
-            non_latin += 1
-    if non_latin and latin:
-        if latin >= 20 and latin >= non_latin * 4:
+            other_alphabetic += 1
+    if han:
+        if other_alphabetic:
+            return "mixed-unsupported"
+        if latin:
+            if latin >= 20 and latin >= han * 4:
+                return "en-mixed"
+            return "zh-mixed"
+        return "zh"
+    if other_alphabetic and latin:
+        if latin >= 20 and latin >= other_alphabetic * 4:
             return "en-mixed"
         return "mixed-unsupported"
-    if non_latin:
+    if other_alphabetic:
         return "unsupported"
     if latin:
         return "en"
@@ -1010,15 +1056,15 @@ def add_line_findings(
     return findings
 
 
-def opening_key(text: str) -> tuple[str, ...]:
+def english_opening_key(text: str) -> tuple[str, ...]:
     tokens = re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", text.lower())
     return tuple(tokens[:2])
 
 
-def add_cadence_findings(
+def add_english_cadence_findings(
     lines: list[tuple[int, str]], kind: str, profile: str
 ) -> list[Finding]:
-    if kind not in {"description", "general-technical"} or profile not in {
+    if kind not in {"description", "explanation", "general-technical"} or profile not in {
         "clear",
         "natural",
     }:
@@ -1026,7 +1072,7 @@ def add_cadence_findings(
 
     findings: list[Finding] = []
     for paragraph in iter_paragraphs(lines):
-        sentences = split_sentences(paragraph)
+        sentences = split_english_sentences(paragraph)
         short_run: list[Sentence] = []
         for sentence in sentences + [Sentence(paragraph[0][0], "")]:
             if sentence.text and ste_word_count(sentence.text) <= 5:
@@ -1045,7 +1091,7 @@ def add_cadence_findings(
                 )
             short_run = []
 
-        keys = [opening_key(sentence.text) for sentence in sentences]
+        keys = [english_opening_key(sentence.text) for sentence in sentences]
         start = 0
         while start < len(keys):
             end = start + 1
@@ -1066,11 +1112,81 @@ def add_cadence_findings(
     return findings
 
 
+def chinese_surface_length(text: str) -> int:
+    """Return a cadence-only surface size, never a writing limit."""
+    han_count = sum(is_han_character(char) for char in text)
+    non_han = "".join(" " if is_han_character(char) else char for char in text)
+    token_count = len(re.findall(r"[A-Za-z0-9]+", non_han))
+    return han_count + token_count
+
+
+def chinese_opening_key(text: str) -> str:
+    normalized = unicodedata.normalize("NFKC", text)
+    match = re.search(r"[\u3400-\u4DBF\u4E00-\u9FFF]+|[A-Za-z]+", normalized)
+    if not match:
+        return ""
+    token = match.group(0)
+    if is_han_character(token[0]):
+        return token[:3] if len(token) >= 2 else ""
+    return token.casefold() if len(token) >= 2 else ""
+
+
+def add_chinese_cadence_findings(
+    lines: list[tuple[int, str]], kind: str, profile: str
+) -> list[Finding]:
+    if kind not in {"description", "explanation", "general-technical"} or profile not in {
+        "clear",
+        "natural",
+    }:
+        return []
+
+    findings: list[Finding] = []
+    for paragraph in iter_paragraphs(lines):
+        sentences = split_chinese_sentences(paragraph)
+        short_run: list[Sentence] = []
+        for sentence in sentences + [Sentence(paragraph[0][0], "")]:
+            if sentence.text and chinese_surface_length(sentence.text) <= 6:
+                short_run.append(sentence)
+                continue
+            if len(short_run) >= 3:
+                findings.append(
+                    Finding(
+                        "warning",
+                        "CADENCE-STACCATO-RUN",
+                        "signals/cadence",
+                        short_run[0].line,
+                        "Review this run of compact Chinese units; keep it when the separate beats carry a reader function.",
+                        excerpt("".join(item.text for item in short_run)),
+                    )
+                )
+            short_run = []
+
+        keys = [chinese_opening_key(sentence.text) for sentence in sentences]
+        start = 0
+        while start < len(keys):
+            end = start + 1
+            while end < len(keys) and keys[end] and keys[end] == keys[start]:
+                end += 1
+            if keys[start] and end - start >= 3:
+                findings.append(
+                    Finding(
+                        "warning",
+                        "CADENCE-REPEATED-OPENING",
+                        "signals/cadence",
+                        sentences[start].line,
+                        "Review the repeated Chinese surface opening; preserve it when it carries topic continuity or deliberate emphasis.",
+                        excerpt("".join(item.text for item in sentences[start:end])),
+                    )
+                )
+            start = end
+    return findings
+
+
 def add_english_structure_findings(
     lines: list[tuple[int, str]], kind: str, profile: str
 ) -> tuple[list[Finding], list[Sentence]]:
     findings: list[Finding] = []
-    sentences = split_sentences(lines)
+    sentences = split_english_sentences(lines)
     policy = PROFILE_POLICY[profile]
     limit = CLEAR_LIMITS[kind] if profile == "clear" else CONTROLLED_LIMITS[kind]
     length_severity = policy["sentence_length"]
@@ -1078,6 +1194,7 @@ def add_english_structure_findings(
         "procedure": "rules/procedures",
         "safety": "rules/safety",
         "description": "rules/descriptions",
+        "explanation": "rules/descriptions",
         "general-technical": "rules/descriptions",
     }[kind]
 
@@ -1120,10 +1237,10 @@ def add_english_structure_findings(
                 )
 
     paragraph_severity = policy["paragraph_length"]
-    if kind in {"description", "general-technical"} and paragraph_severity:
+    if kind in {"description", "explanation", "general-technical"} and paragraph_severity:
         paragraph_limit = 10 if profile == "clear" else 6
         for paragraph in iter_paragraphs(lines):
-            paragraph_sentences = split_sentences(paragraph)
+            paragraph_sentences = split_english_sentences(paragraph)
             if len(paragraph_sentences) > paragraph_limit:
                 findings.append(
                     Finding(
@@ -1136,7 +1253,15 @@ def add_english_structure_findings(
                     )
                 )
 
-    findings.extend(add_cadence_findings(lines, kind, profile))
+    findings.extend(add_english_cadence_findings(lines, kind, profile))
+    return findings, sentences
+
+
+def add_chinese_structure_findings(
+    lines: list[tuple[int, str]], kind: str, profile: str
+) -> tuple[list[Finding], list[Sentence]]:
+    sentences = split_chinese_sentences(lines)
+    findings = add_chinese_cadence_findings(lines, kind, profile)
     return findings, sentences
 
 
@@ -1202,16 +1327,29 @@ def main(argv: list[str] | None = None) -> int:
     text = args.path.read_text(encoding="utf-8")
     lines = visible_lines(text)
     detected_language = detect_language(lines)
-    language = "en" if args.language == "en" else detected_language
+    language = args.language if args.language != "auto" else detected_language
+    if profile == "strict-ste" and language not in {"en", "en-mixed", "unknown"}:
+        print(
+            "error: strict-ste is English-only; use controlled for Chinese or another language",
+            file=sys.stderr,
+        )
+        return 2
 
     document_findings, document_stats = add_document_structure_findings(text)
-    language_supported = args.language == "en" or detected_language in {
-        "en",
-        "en-mixed",
-    }
+    if args.language == "en":
+        language_family = "en"
+    elif args.language == "zh":
+        language_family = "zh"
+    elif detected_language in {"en", "en-mixed"}:
+        language_family = "en"
+    elif detected_language in {"zh", "zh-mixed"}:
+        language_family = "zh"
+    else:
+        language_family = None
+    language_supported = language_family is not None
     language_findings: list[Finding] = []
     sentences: list[Sentence] = []
-    if language_supported:
+    if language_family == "en":
         skill_root = Path(__file__).resolve().parents[1]
         rules = load_slop_patterns(skill_root)
         language_findings.extend(add_line_findings(lines, rules, profile))
@@ -1219,6 +1357,11 @@ def main(argv: list[str] | None = None) -> int:
             lines, args.kind, profile
         )
         language_findings.extend(english_structure_findings)
+    elif language_family == "zh":
+        chinese_structure_findings, sentences = add_chinese_structure_findings(
+            lines, args.kind, profile
+        )
+        language_findings.extend(chinese_structure_findings)
 
     findings = document_findings + language_findings
     findings.sort(key=lambda item: (item.line, item.severity != "hard", item.code))
@@ -1264,22 +1407,37 @@ def main(argv: list[str] | None = None) -> int:
     language_analysis = {
         "status": language_status,
         "language": language,
-        "mode": "forced" if args.language == "en" else "auto",
+        "mode": "forced" if args.language != "auto" else "auto",
         "sentences_checked": len(sentences),
         "summary": {"hard": language_hard, "warning": language_warning},
-        "scope": "English grammar, wording patterns, sentence counts, and cadence",
+        "scope": (
+            "English grammar, wording patterns, sentence counts, and cadence"
+            if language_family == "en"
+            else (
+                "Chinese sentence-boundary counts and conservative cadence candidates; no English word limits or phrase catalog"
+                if language_family == "zh"
+                else "No supported English or Chinese language layer"
+            )
+        ),
     }
 
     if language_status == "unsupported":
         note = (
-            "Document structure checks completed. English grammar, wording, "
-            "sentence-count, and cadence checks were skipped; semantic section "
-            "contribution still requires model or manual review."
+            "Document structure checks completed. English and Chinese language "
+            "checks were skipped; semantic contribution and coherence still "
+            "require model or manual review."
         )
     elif language_status == "no-prose":
         note = (
             "Document structure checks completed, but no editable alphabetic prose "
             "was available for language checks."
+        )
+    elif language_family == "zh":
+        note = (
+            "Chinese boundaries and cadence findings are conservative surface "
+            "candidates, not character limits or quality decisions. Proposition "
+            "relations, zero subjects, movement, and paragraph handoffs still "
+            "require model or manual review."
         )
     else:
         note = (
@@ -1296,6 +1454,7 @@ def main(argv: list[str] | None = None) -> int:
         "strict": profile == "strict-ste",
         "language_requested": args.language,
         "language": language,
+        "language_family": language_family,
         "language_detection": "unicode-script-heuristic",
         "analysis_status": analysis_status,
         "outcome": outcome,

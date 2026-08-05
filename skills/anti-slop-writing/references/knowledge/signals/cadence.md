@@ -29,18 +29,25 @@ tags: [naturalness, cadence, rhythm]
 
 # Cadence naturalness signals
 
+The positive target is **functional rhythm**. Sentence and paragraph shape can
+change when reader work changes. No fixed alternation, word count, or Chinese
+character count defines natural prose.
+
 ## Staccato run
 
-Review three or more adjacent very short sentences in descriptive or general
-technical prose. Connect or vary them when the clipped rhythm manufactures
-urgency or emphasis. Preserve deliberate punchlines, UI text, headings, poetry,
-and short operational steps.
+Review three or more adjacent very short sentences or discourse units in
+descriptive, explanatory, or general technical prose. Connect or vary them when
+the clipped rhythm manufactures urgency or emphasis. Preserve deliberate
+punchlines, UI text, headings, short operational steps, and a sequence whose
+separate beats make the logic easier to follow.
 
 ## Repeated sentence openings
 
-Review three or more adjacent sentences with the same opening. Vary structure
-when repetition is accidental. Preserve anaphora and controlled repetition that
-keeps a technical actor or action unmistakable.
+Review three or more adjacent units with the same grammatical or lexical
+opening. Vary structure when repetition is accidental. Preserve anaphora and
+controlled repetition that keeps a technical actor, topic, contrast, or action
+unmistakable. In Chinese, compare meaningful opening phrases rather than the
+first character or punctuation-delimited fragment.
 
 ## Forced triads and false ranges
 
@@ -51,7 +58,14 @@ three-part models, exhaustive lists, and bounded ranges.
 This signal is semantic-only in the first release because a deterministic
 comma or `from ... to ...` rule would create too many false positives.
 
+For a long explanation, use the mode changes and reader jobs in
+[`signals/explanatory-flow`](explanatory-flow.md) to judge pacing. A scene,
+definition, list, example, qualification, and recap need not share a paragraph
+shape.
+
 ## Done check
 
-Cadence varies for a reason, deliberate repetition survives, and no edit trades
-technical clarity for cosmetic variety.
+Every material rhythm change corresponds to a reader job or repairs an
+identified obstruction. Deliberate repetition and useful unevenness survive;
+no edit trades technical clarity for cosmetic variety or satisfies a numeric
+pattern for its own sake.

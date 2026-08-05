@@ -1,7 +1,7 @@
 ---
 type: Writing Profile
 title: Clear natural prose
-description: Preserve technical precision while allowing ordinary English rhythm and syntax.
+description: Preserve technical precision while allowing ordinary English or Chinese rhythm and syntax.
 status: draft
 stale_after: 2027-08-04
 generated:
@@ -18,33 +18,45 @@ sources:
     title: Humanizer skill v2.9.1
     author: blader/humanizer contributors
     last_modified: 2026-07-22
-tags: [profile, natural-prose, english]
+tags: [profile, natural-prose, bilingual]
 ---
 
 # Clear natural prose
 
-Use this profile by default for descriptions and general technical text. Its
-target is accurate prose that reads naturally, not prose that merely avoids a
-catalog of alleged AI markers.
+Use this profile by default for descriptions, explanations, and general
+technical text. Its positive target is **movement**: accurate prose whose ideas
+arrive in an intelligible order, not prose that merely avoids a catalog of
+alleged AI markers.
+
+Use `clear` when explicitness and easy retrieval matter most. Use `natural`
+when the document benefits from wider syntactic range, expressive pacing, or a
+less standardized surface. Neither profile licenses invented detail or vague
+logic.
 
 ## Target behavior
 
 - Preserve every protected claim, token, modality, and unknown.
-- Allow ordinary contractions, non-ambiguous semicolons, passive voice, and
+- Allow language-appropriate syntax, punctuation, reference omission, and
   varied sentence length when they suit the audience.
 - Vary syntax without rotating technical terms.
 - Connect adjacent ideas with a real relation rather than a decorative
   transition.
-- Keep deliberate emphasis, asides, and uneven rhythm when they help the text.
+- Keep deliberate emphasis, asides, metaphor, and uneven rhythm when they give
+  the reader a model, contrast, pause, or other named function.
 - Change no span unless a named defect affects meaning, clarity, flow, or fit.
 
-Load [`signals/content`](../signals/content.md),
-[`signals/discourse`](../signals/discourse.md), and
-[`signals/cadence`](../signals/cadence.md). Treat isolated words and punctuation
-as false-positive candidates. Prefer clusters and observable reader harm.
+Use [`quality/sentence-paragraph-coherence`](../quality/sentence-paragraph-coherence.md),
+[`signals/content`](../signals/content.md), and
+[`signals/cadence`](../signals/cadence.md) through the selected route. The
+knowledge index adds [`signals/discourse`](../signals/discourse.md) only for its
+stated whole-document or structural conditions. Treat isolated words and
+punctuation as false-positive candidates. Prefer clusters and observable reader
+harm.
 
 ## Done check
 
-The result preserves fidelity, improves a named defect, and passes the
-no-change and overcorrection review. If no defect survives review, return the
-source unchanged.
+Every changed span resolves a named fidelity, coherence, movement, or fit
+defect. Every retained sentence and paragraph passes the active coherence map,
+and every irregular feature has a reader function or remains untouched. The
+result passes the no-change and overcorrection review; if no defect survives,
+return the source unchanged.

@@ -101,7 +101,7 @@
     "cluster": "content-inflation",
     "profiles": {"strict-ste": 1, "controlled": 1, "clear": 2, "natural": 2},
     "pattern": "\\b(tapestry|realm|journey|ecosystem|landscape)\\b",
-    "message": "Use the literal domain term unless the metaphor carries necessary meaning."
+    "message": "Keep it if the metaphor supplies a usable model; otherwise name the literal relation."
   },
   {
     "id": "SLOP-UNLOCK",

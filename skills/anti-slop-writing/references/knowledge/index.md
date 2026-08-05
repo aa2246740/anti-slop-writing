@@ -2,83 +2,78 @@
 okf_version: "0.2"
 ---
 
-# Controlled-writing knowledge
+# Fidelity-first writing knowledge
 
-This bundle routes reusable fidelity-first editing knowledge. Concept IDs are
-paths relative to this directory without `.md`.
+Concept IDs are paths relative to this directory without `.md`.
 
-## Start
+## Core route
 
-- [`foundation/fit-and-modes`](foundation/fit-and-modes.md) — decide whether
-  and how controlled writing applies.
-- [`quality/meaning-lock`](quality/meaning-lock.md) — preserve facts and intent
-  through any transformation.
-- [`quality/no-change-and-overcorrection`](quality/no-change-and-overcorrection.md)
-  — require a real defect and reject harmful edits.
-- [`signals/discourse`](signals/discourse.md) — make each section load-bearing;
-  mandatory for whole-document, multi-section, repetition, or weak-flow work.
+Every run loads:
 
-## Routes
+1. [`foundation/fit-and-modes`](foundation/fit-and-modes.md)
+2. [`quality/meaning-lock`](quality/meaning-lock.md)
+3. [`quality/no-change-and-overcorrection`](quality/no-change-and-overcorrection.md)
 
-### Procedure
+Add [`quality/anti-slop-gates`](quality/anti-slop-gates.md) for Audit and final
+review.
 
-Load [`profiles/controlled`](profiles/controlled.md), then:
+## Procedure or safety
+
+Load [`profiles/controlled`](profiles/controlled.md) and
+[`rules/procedures`](rules/procedures.md). Add [`rules/safety`](rules/safety.md)
+when injury, death, damage, or another declared risk is in scope.
+
+For English controlled or strict work, also load:
 
 1. [`rules/words`](rules/words.md)
 2. [`rules/multi-word-nouns`](rules/multi-word-nouns.md)
 3. [`rules/verbs`](rules/verbs.md)
 4. [`rules/sentences`](rules/sentences.md)
-5. [`rules/procedures`](rules/procedures.md)
-6. [`rules/punctuation-and-count`](rules/punctuation-and-count.md)
-7. [`rules/writing-practices`](rules/writing-practices.md)
+5. [`rules/punctuation-and-count`](rules/punctuation-and-count.md)
+6. [`rules/writing-practices`](rules/writing-practices.md)
 
-Add [`rules/safety`](rules/safety.md) when injury, death, damage, or another
-declared risk is in scope.
+For Chinese, load
+[`quality/sentence-paragraph-coherence`](quality/sentence-paragraph-coherence.md)
+and use the language-neutral action, condition, sequence, terminology, and
+safety semantics from the rule Concepts. English grammar, dictionary, and word
+limits stay inactive.
 
-### Description or general technical text
+## Description or general technical prose
 
-Use [`profiles/clear-natural`](profiles/clear-natural.md) by default. Load:
+Load:
 
-1. [`quality/meaning-lock`](quality/meaning-lock.md)
-2. [`quality/no-change-and-overcorrection`](quality/no-change-and-overcorrection.md)
+1. [`profiles/clear-natural`](profiles/clear-natural.md)
+2. [`quality/sentence-paragraph-coherence`](quality/sentence-paragraph-coherence.md)
 3. [`signals/content`](signals/content.md)
-4. [`signals/discourse`](signals/discourse.md) — complete the section
-   contribution map before sentence-level polish.
-5. [`signals/cadence`](signals/cadence.md)
+4. [`signals/cadence`](signals/cadence.md)
 
-Add [`rules/words`](rules/words.md),
-[`rules/multi-word-nouns`](rules/multi-word-nouns.md), or
-[`rules/writing-practices`](rules/writing-practices.md) only when terminology or
-a named ambiguity requires them. Do not load the complete controlled route by
-default.
+Add [`signals/discourse`](signals/discourse.md) for a whole document, multiple
+sections, repetition, formulaic organization, weak flow, or competing endings.
+Load an English controlled rule Concept only when its named terminology or
+ambiguity issue is active.
 
-### Author voice
+## Explanation or educational article
 
-Load the Description route plus
-[`profiles/author-voice`](profiles/author-voice.md) only when a same-author,
-same-language, comparable-genre sample is available. Otherwise stay in
-`clear-natural`.
+Load the Description route. Add
+[`signals/explanatory-flow`](signals/explanatory-flow.md) for a whole or
+multi-section explanation, conceptual guide, or educational article. This is
+the argument-spine branch; it is not required for a short local edit.
 
-### Safety text
+## Author voice
 
-Load the Procedure route and [`rules/safety`](rules/safety.md). Keep
-`controlled` or `strict-ste`; domain risk analysis remains authoritative.
+Load the applicable Description or Explanation route plus
+[`profiles/author-voice`](profiles/author-voice.md) only with a same-author,
+same-language, comparable-genre sample. Otherwise stay in `clear-natural`.
 
-### Strict STE
+## Strict STE
 
-Load the applicable route plus
+Load the applicable English controlled route plus
 [`foundation/strict-source-mode`](foundation/strict-source-mode.md). The
-official dictionary is external and mandatory for a conformance claim.
-
-### Audit
-
-Load the applicable content route plus
-[`quality/anti-slop-gates`](quality/anti-slop-gates.md). Use
-[`governance/source-coverage`](governance/source-coverage.md) only to inspect
-rule completeness or provenance.
+official dictionary and approved project terminology are external and
+mandatory for a conformance claim.
 
 ## Maintenance
 
-- [`governance/source-coverage`](governance/source-coverage.md) — source
+- [`governance/source-coverage`](governance/source-coverage.md) — ASD-STE100
   inventory and rule mapping.
 - [`log.md`](log.md) — newest-first bundle changes.

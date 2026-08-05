@@ -1,7 +1,7 @@
 ---
 type: Writing Profile
-title: Controlled English
-description: Apply low-ambiguity terminology and structure without claiming strict STE.
+title: Controlled writing
+description: Apply low-ambiguity terminology and structure in English or Chinese without claiming strict STE.
 status: draft
 stale_after: 2028-01-15
 generated:
@@ -13,10 +13,10 @@ sources:
     title: ASD-STE100 Simplified Technical English, Issue 9
     author: ASD STEMG
     last_modified: 2025-01-15
-tags: [profile, controlled-writing, english]
+tags: [profile, controlled-writing, bilingual]
 ---
 
-# Controlled English
+# Controlled writing
 
 Use this profile by default for procedures and safety text. It is also useful
 for international readers, tightly governed terminology, and operational text
@@ -28,11 +28,13 @@ where repeatability matters more than stylistic variation.
 - Name actors when responsibility or execution depends on them.
 - Put conditions before the actions they control.
 - Prefer complete sentences, explicit relations, and direct actions.
-- Treat contractions, semicolons, sentence length, passive voice, and `-ing`
-  forms as review prompts in this profile.
+- In English, treat contractions, semicolons, sentence length, passive voice,
+  and `-ing` forms as review prompts.
+- In Chinese, review proposition boundaries, omitted actors, paired or implicit
+  relations, and instruction order without importing English word limits.
 
-Only `strict-ste` turns applicable source rules and thresholds into hard
-findings. This profile does not claim ASD-STE100 conformance.
+Only English `strict-ste` turns applicable source rules and thresholds into
+hard findings. This profile does not claim ASD-STE100 conformance.
 
 ## Done check
 

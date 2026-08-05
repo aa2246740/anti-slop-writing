@@ -1,7 +1,7 @@
 {
   "name": "anti-slop-writing",
-  "version": "1.1.0",
-  "description": "Explicitly invoked fidelity-first skill for clear, natural, or controlled technical writing.",
+  "version": "1.2.0",
+  "description": "Fidelity-first Agent Skill for clear English or Chinese technical and explanatory writing.",
   "license": "MIT",
   "author": "aa2246740",
   "type": "module",
@@ -36,6 +36,8 @@
     "agent-skill",
     "codex",
     "controlled-english",
+    "chinese-writing",
+    "bilingual-writing",
     "technical-writing",
     "natural-writing",
     "fidelity-first",
