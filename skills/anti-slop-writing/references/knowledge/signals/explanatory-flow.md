@@ -6,7 +6,7 @@ status: draft
 stale_after: 2027-08-05
 generated:
   by: openai-codex/2026-08-05
-  at: 2026-08-05T18:30:00+08:00
+  at: 2026-08-05T14:56:22+08:00
 sources:
   - id: matt-edit-article-2ab9580
     resource: https://github.com/mattpocock/skills/blob/2ab958093e83e0ec752e6c1c5932da465bf23e0c/skills/personal/edit-article/SKILL.md
@@ -72,11 +72,17 @@ unknown. Otherwise record the spine internally and continue.
 
 A material example must expose a needed facet of the model. Record:
 
-1. the conventional framing or abstract claim;
+1. the facet or claim that the example must make usable;
 2. the concrete scene, variable, or observation;
 3. the inference the example supports;
 4. the boundary it does not establish; and
 5. the return link to the main principle.
+
+Do not manufacture a mistaken conventional view merely to create a reveal.
+Use contrast when the user, source, or reader task supplies a plausible
+confusion that matters. After correcting it once, develop later claims through
+definition, mechanism, example, consequence, or application unless a distinct
+alternative must be separated.
 
 Different examples can have different lengths and forms. Keep a shared
 analytical operation, not a matching template or a fixed number of cases.

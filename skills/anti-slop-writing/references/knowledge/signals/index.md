@@ -6,4 +6,5 @@
 - [`explanatory-flow`](explanatory-flow.md) — dependency-aware argument spine,
   reader-state transitions, evidence roles, and functional pacing for long
   explanations.
-- [`cadence`](cadence.md) — clipped runs, repeated openings, and forced symmetry.
+- [`cadence`](cadence.md) — clipped runs, repeated openings, repeated
+  corrective frames, and forced symmetry.

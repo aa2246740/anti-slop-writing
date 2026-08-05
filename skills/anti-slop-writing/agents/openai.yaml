@@ -1,7 +1,7 @@
 interface:
   display_name: "Anti-slop Writing"
   short_description: "Preserve meaning and make English or Chinese prose move."
-  default_prompt: "Use $anti-slop-writing to improve this English or Chinese technical or explanatory text. Preserve its facts, stance, terminology, and useful voice; make every sentence, paragraph, and section earn its place."
+  default_prompt: "Use $anti-slop-writing to improve this English or Chinese technical or explanatory text. Preserve its facts, stance, terminology, and useful voice; make every sentence, paragraph, and section earn its place; return only the requested artifact unless I ask for an audit."
 
 policy:
   allow_implicit_invocation: false

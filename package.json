@@ -1,6 +1,6 @@
 {
   "name": "anti-slop-writing",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Fidelity-first Agent Skill for clear English or Chinese technical and explanatory writing.",
   "license": "MIT",
   "author": "aa2246740",
@@ -16,6 +16,7 @@
     "skills/anti-slop-writing/data/slop-patterns.json",
     "skills/anti-slop-writing/references",
     "skills/anti-slop-writing/scripts/check_text.py",
+    "skills/anti-slop-writing/scripts/route_receipt.py",
     "skills/anti-slop-writing/scripts/source_lookup.py",
     "skills/anti-slop-writing/templates",
     "LICENSE",

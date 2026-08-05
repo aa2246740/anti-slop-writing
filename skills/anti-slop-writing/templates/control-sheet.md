@@ -56,6 +56,13 @@ that Concept.
 | Paragraph | Reader job and nucleus | Relation coverage and entity chain | Progression | Handoff and boundary | Deletion loss | Decision |
 |---|---|---|---|---|---|---|
 
+## Construction-family scan
+
+Required for a complete clear or natural draft.
+
+| Construction family | Locations | Distinct reader jobs | Mechanical recurrence? | Decision |
+|---|---|---|---|---|
+
 ## Argument spine
 
 Required only when `signals/explanatory-flow` is active.
@@ -74,3 +81,11 @@ Required for material sources in a source-backed explanation.
 
 | Concept ID | Why active | Decision or action | Artifact target | Verification |
 |---|---|---|---|---|
+
+## Route receipt
+
+| Concept ID | Content SHA-256 |
+|---|---|
+
+- Route SHA-256:
+- Receipt status:

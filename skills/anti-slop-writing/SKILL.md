@@ -72,9 +72,28 @@ downgrade.
 Record each active Concept ID and the decision it controls. Indexes, provenance,
 and source maps remain support unless they change a decision.
 
+After reading the selected Concept bodies, create an internal content receipt:
+
+```bash
+python3 scripts/route_receipt.py <Concept-ID> [<Concept-ID> ...]
+```
+
+The receipt hashes the exact bytes of each declared Concept and the complete
+declared set. Keep it in the run trace, not in the user's prose. A receipt proves
+the declared IDs and snapshots; it does not prove that the files were read or
+that a Concept changed the work. Read events in the run trace provide loading
+evidence. The binding and verification fields in the control sheet provide
+separate evidence of use.
+
+There is no numeric Concept cap. Load the smallest complete route from the
+index. If context requires batching, preserve the route and read it in parts;
+never omit a required Concept to satisfy an arbitrary count or token target.
+
 Completion: every pointer required by the chosen route was followed, every
-loaded Concept is active or named as support, and no unrelated branch was
-loaded.
+loaded Concept is active or named as support, no unrelated branch was loaded,
+and the receipt contains the exhaustive active Concept set. For a whole or
+multi-section explanation, that set includes both `signals/discourse` and
+`signals/explanatory-flow`.
 
 ### 3. Lock and map
 
@@ -112,6 +131,13 @@ metaphor, humor, asides, and recap when their map records a reader function.
 Return an already-fit source unchanged. After a merge, split, move, or deletion,
 rerun the meaning lock for the affected span.
 
+State the positive claim directly unless a real misconception, comparison, or
+boundary makes correction necessary. Before handoff, scan the whole draft for
+repeated rhetorical construction families through
+[`signals/cadence`](references/knowledge/signals/cadence.md). Several useful
+contrasts can still sound mechanical when each one uses the same corrective
+frame.
+
 Completion: every created or changed span maps to a named defect or reader job,
 every bridge and example returns to the spine, and no unsupported fact, stance,
 experience, or personality was added.
@@ -143,6 +169,9 @@ the residue/overcorrection audit in
 [`quality/no-change-and-overcorrection`](references/knowledge/quality/no-change-and-overcorrection.md).
 Recheck every active Concept's completion criterion.
 
+Compare the route receipt with the active-concept bindings. A missing binding
+means OKF Use is not proven even when the file was read and hashed.
+
 Completion: every protected item is unchanged, equivalently restated,
 authorized, or unresolved; every active gate is pass, corrected, not applicable
 with a reason, or blocked by a named fact; no useful relation, qualification,
@@ -150,13 +179,19 @@ voice feature, or functional irregularity was lost.
 
 ### 7. Hand off
 
-Return the finished text first. For an audit, use
-[`templates/audit-report.md`](templates/audit-report.md). Report the branch,
-kind, language, profile, material structural decisions, checker scopes,
-unresolved items, active Concept IDs, and the narrowest supported claim.
+For Write and Rewrite, return only the requested artifact by default. Do not
+append the branch, profile, checker status, Concept IDs, route hash, conformance
+disclaimer, or other process metadata unless the user asked for an audit or
+provenance. Put a necessary safety limitation or unresolved load-bearing fact
+outside the artifact only when omitting it would mislead the user.
 
-Completion: the user can distinguish the delivered text, preserved meaning,
-semantic judgments, surface evidence, exceptions, and anything still unproven.
+For Audit, use [`templates/audit-report.md`](templates/audit-report.md) and
+report the requested evidence, including Format, Route, and Use separately when
+OKF proof is in scope.
+
+Completion: the artifact contains no internal process residue. Any accompanying
+note answers the user's request or discloses a material limitation; routine
+execution metadata remains in the run trace.
 
 ## Hard boundaries
 

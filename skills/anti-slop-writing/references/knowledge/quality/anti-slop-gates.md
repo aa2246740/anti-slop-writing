@@ -5,7 +5,7 @@ description: Project-policy gates that make each sentence specific, useful, and 
 status: draft
 generated:
   by: openai-codex/2026-08-05
-  at: 2026-08-05T10:26:12+08:00
+  at: 2026-08-05T14:56:22+08:00
 tags: [anti-slop, audit, quality]
 ---
 
@@ -70,10 +70,12 @@ or polished tone to hide missing evidence.
 ## G8 — Reader outcome
 
 A procedure enables the correct action. A description enables an accurate
-mental model. An explanation enables the reader to state the model, distinguish
-it from a plausible alternative, apply it to a new case, and name its important
-boundary. A safety instruction identifies the action or condition, the risk,
-and the consequence. If the reader outcome is unclear, the text is not done.
+mental model. An explanation enables the reader to state the model, apply it to
+a new case, and name its important boundary. It distinguishes a plausible
+alternative only when that confusion affects the reader's task; it does not
+invent a misconception to manufacture contrast. A safety instruction identifies
+the action or condition, the risk, and the consequence. If the reader outcome
+is unclear, the text is not done.
 
 ## Done check
 

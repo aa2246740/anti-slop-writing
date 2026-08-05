@@ -6,7 +6,7 @@ status: draft
 stale_after: 2027-08-05
 generated:
   by: openai-codex/2026-08-05
-  at: 2026-08-05T10:26:12+08:00
+  at: 2026-08-05T14:56:22+08:00
 sources:
   - id: wiki-ai-signs
     resource: https://en.wikipedia.org/w/index.php?title=Wikipedia:Signs_of_AI_writing&oldid=1367630835
@@ -42,7 +42,7 @@ sources:
     title: ISO 24495-1:2023 Plain language - Part 1 - Governing principles and guidelines
     author: International Organization for Standardization
     last_modified: 2023
-implementation_ids: [DOC-EMPTY-HEADING, DOC-HEADING-LEVEL-JUMP, DOC-EMPTY-SECTION, DOC-DUPLICATE-HEADING, DOC-EXACT-DUPLICATE-BLOCK, DOC-EXACT-DUPLICATE-SECTION, DOC-NEAR-SURFACE-SECTION, DOC-REPEATED-SECTION-SHAPE, DOC-MULTIPLE-ENDING-CANDIDATES, SLOP-IN-CONCLUSION, SLOP-WHETHER-YOU, SLOP-CHATBOT-ARTIFACT, SLOP-DIFF-ANCHORED]
+implementation_ids: [DOC-EMPTY-HEADING, DOC-HEADING-LEVEL-JUMP, DOC-EMPTY-SECTION, DOC-DUPLICATE-HEADING, DOC-EXACT-DUPLICATE-BLOCK, DOC-EXACT-DUPLICATE-SECTION, DOC-NEAR-SURFACE-SECTION, DOC-REPEATED-SECTION-SHAPE, DOC-MULTIPLE-ENDING-CANDIDATES, DOC-INTERNAL-PROCESS-RESIDUE, SLOP-IN-CONCLUSION, SLOP-WHETHER-YOU, SLOP-CHATBOT-ARTIFACT, SLOP-DIFF-ANCHORED]
 tags: [naturalness, discourse, organization, cohesion]
 ---
 
@@ -147,6 +147,10 @@ satisfy the checker.
 Remove assistant-to-user language and revision commentary from a finished
 document. Preserve it in changelogs, migration guides, reviews, or quoted
 examples whose purpose is to describe a change.
+
+Keep route names, profiles, Concept IDs, hashes, checker status, and conformance
+boundaries in the internal run trace. Include them in an audit or provenance
+report when requested; do not append them to an ordinary article or rewrite.
 
 ## Done check
 

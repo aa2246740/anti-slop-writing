@@ -15,6 +15,7 @@ function help() {
 Usage:
   anti-slop-writing install [--target <path>] [--force]
   anti-slop-writing check <file> --kind <kind> [checker options]
+  anti-slop-writing receipt <concept-id> [concept-id ...]
   anti-slop-writing lookup --pdf <official.pdf> <word> [word ...]
   anti-slop-writing help
 
@@ -116,6 +117,10 @@ async function main() {
   }
   if (command === "check") {
     await runPythonScript("check_text.py", args);
+    return;
+  }
+  if (command === "receipt") {
+    await runPythonScript("route_receipt.py", args);
     return;
   }
   if (command === "lookup") {

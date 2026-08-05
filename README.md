@@ -80,9 +80,9 @@ It has two deliberately separate layers:
   shapes, and explicit competing-ending candidates;
 - an English language layer for grammar, wording patterns, sentence counts, and
   cadence;
-- a Chinese language layer for conservative sentence-boundary counts and
-  cadence candidates, without English word limits, translated phrase
-  blacklists, or a universal Chinese-character cap.
+- a Chinese language layer for conservative sentence-boundary, cadence, and
+  repeated-construction candidates, without English word limits, translated
+  phrase blacklists, or a universal Chinese-character cap.
 
 Profiles change deterministic severity:
 
@@ -113,6 +113,26 @@ pretend to detect paraphrases across languages or decide whether a recap is
 necessary. The skill supplies the semantic judgment through sentence/paragraph
 maps and, for long explanations, a dependency-aware argument spine. Every
 retained unit must add movement or perform a named reader job.
+
+## Route receipts
+
+The skill records its selected OKF Concepts internally with SHA-256 hashes:
+
+```bash
+npx anti-slop-writing receipt \
+  foundation/fit-and-modes quality/meaning-lock signals/cadence
+```
+
+The receipt identifies the exact Concept set declared for the route and hashes
+its file contents. It is runtime evidence, not article content, and is not
+appended to a normal Write or Rewrite response. A hash does not prove that a
+file was read or that a model used it; read events and a binding from each
+Concept to a decision, artifact target, and verification provide those separate
+forms of evidence.
+
+Routes have no arbitrary Concept-count ceiling. Progressive disclosure selects
+the smallest complete branch; mandatory Concepts are not dropped to satisfy a
+fixed count.
 
 You need Node.js 20 or newer and Python 3.10 or newer.
 

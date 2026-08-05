@@ -113,6 +113,17 @@ BARE_THIS_RE = re.compile(
     r"should)\b",
     re.IGNORECASE,
 )
+ENGLISH_CORRECTIVE_PAIR_RE = re.compile(
+    r"\b(?:not(?:\s+(?:just|merely|only))?|isn't|aren't|wasn't|weren't)\b"
+    r"[^.!?\n]{1,100}\b(?:but|rather)\b",
+    re.IGNORECASE,
+)
+CHINESE_CORRECTIVE_FAMILY_RE = re.compile(
+    r"而不是|不等于|并非|(?:并|也|都|就|绝)?不是"
+)
+CHINESE_CORRECTIVE_PAIR_RE = re.compile(
+    r"(?:不是|并非)[^。！？\n]{0,80}(?:而是|而在于)"
+)
 ING_ALLOWLIST = {
     "during",
     "lighting",
@@ -246,6 +257,14 @@ ENDING_HEADING_PREFIXES = (
     "whatnext",
     "takeaway",
     "keytakeaway",
+)
+PROCESS_NOTE_PREFIX_RE = re.compile(
+    r"^\s*(?:(?:写作|改写|编辑|处理)说明|(?:writing|editing|rewrite) notes?)[：:]",
+    re.IGNORECASE,
+)
+PROCESS_NOTE_INTERNAL_RE = re.compile(
+    r"\b(?:write|rewrite|audit|checker|profile|concept|asd-ste100)\b|路径完成|合规",
+    re.IGNORECASE,
 )
 
 
@@ -615,6 +634,20 @@ def add_document_structure_findings(
     findings: list[Finding] = []
     concept_id = "signals/discourse"
     exact_section_pairs: set[frozenset[int]] = set()
+
+    editable = [(line_no, line) for line_no, line in visible_lines(text) if line.strip()]
+    for line_no, line in editable[-3:]:
+        if PROCESS_NOTE_PREFIX_RE.search(line) and PROCESS_NOTE_INTERNAL_RE.search(line):
+            findings.append(
+                Finding(
+                    "warning",
+                    "DOC-INTERNAL-PROCESS-RESIDUE",
+                    concept_id,
+                    line_no,
+                    "Remove internal route, profile, checker, or conformance metadata from the finished artifact.",
+                    excerpt(line),
+                )
+            )
 
     previous: DocumentSection | None = None
     for section in explicit_sections:
@@ -1061,6 +1094,15 @@ def english_opening_key(text: str) -> tuple[str, ...]:
     return tuple(tokens[:2])
 
 
+def first_pattern_line(
+    lines: list[tuple[int, str]], patterns: tuple[re.Pattern[str], ...]
+) -> int:
+    for line_no, line in lines:
+        if any(pattern.search(line) for pattern in patterns):
+            return line_no
+    return lines[0][0] if lines else 1
+
+
 def add_english_cadence_findings(
     lines: list[tuple[int, str]], kind: str, profile: str
 ) -> list[Finding]:
@@ -1109,6 +1151,23 @@ def add_english_cadence_findings(
                     )
                 )
             start = end
+
+    prose = " ".join(value.strip() for _, value in lines if value.strip())
+    corrective_pairs = list(ENGLISH_CORRECTIVE_PAIR_RE.finditer(prose))
+    if len(corrective_pairs) >= 3:
+        findings.append(
+            Finding(
+                "warning",
+                "CADENCE-REPEATED-CORRECTIVE-FRAME",
+                "signals/cadence",
+                first_pattern_line(lines, (ENGLISH_CORRECTIVE_PAIR_RE,)),
+                (
+                    f"The draft uses {len(corrective_pairs)} corrective-negation "
+                    "frames. Keep each only when it resolves a distinct, real contrast."
+                ),
+                excerpt(" | ".join(match.group(0) for match in corrective_pairs[:3])),
+            )
+        )
     return findings
 
 
@@ -1179,6 +1238,28 @@ def add_chinese_cadence_findings(
                     )
                 )
             start = end
+
+    prose = " ".join(value.strip() for _, value in lines if value.strip())
+    family_matches = list(CHINESE_CORRECTIVE_FAMILY_RE.finditer(prose))
+    pair_matches = list(CHINESE_CORRECTIVE_PAIR_RE.finditer(prose))
+    if len(family_matches) >= 3:
+        findings.append(
+            Finding(
+                "warning",
+                "CADENCE-REPEATED-CORRECTIVE-FRAME",
+                "signals/cadence",
+                first_pattern_line(
+                    lines,
+                    (CHINESE_CORRECTIVE_PAIR_RE, CHINESE_CORRECTIVE_FAMILY_RE),
+                ),
+                (
+                    f"全文出现 {len(family_matches)} 个否定纠正式构式候选"
+                    f"（其中 {len(pair_matches)} 个完整对照）。"
+                    "仅在每处都解决不同且真实的误解、比较或边界时保留。"
+                ),
+                excerpt(" / ".join(match.group(0) for match in family_matches[:6])),
+            )
+        )
     return findings
 
 
@@ -1414,7 +1495,7 @@ def main(argv: list[str] | None = None) -> int:
             "English grammar, wording patterns, sentence counts, and cadence"
             if language_family == "en"
             else (
-                "Chinese sentence-boundary counts and conservative cadence candidates; no English word limits or phrase catalog"
+                "Chinese sentence-boundary counts and conservative cadence or repeated-construction candidates; no English word limits or phrase catalog"
                 if language_family == "zh"
                 else "No supported English or Chinese language layer"
             )
