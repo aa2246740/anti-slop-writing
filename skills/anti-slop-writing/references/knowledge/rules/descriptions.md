@@ -6,8 +6,8 @@ status: draft
 stale_after: 2028-01-15
 source_rule_ids: [6.1, 6.2, 6.3, 6.4, 6.5, 6.6]
 generated:
-  by: openai-codex/2026-07-30
-  at: 2026-07-30T09:55:00+08:00
+  by: openai-codex/2026-08-04
+  at: 2026-08-04T19:28:43+08:00
 sources:
   - id: ste-i9
     resource: https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf
@@ -36,7 +36,7 @@ synonyms for stylistic variety when they name the same concept.
 
 ### 6.3
 
-In strict STE, each descriptive sentence has at most 25 words. In adapted mode,
+In strict STE, each descriptive sentence has at most 25 words. In the controlled profile,
 use 25 words as the review threshold and keep a longer sentence only when it
 remains easier to understand than the split version.
 

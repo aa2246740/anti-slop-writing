@@ -3,18 +3,18 @@
 [![npm version](https://img.shields.io/npm/v/anti-slop-writing.svg)](https://www.npmjs.com/package/anti-slop-writing)
 [![license](https://img.shields.io/badge/license-MIT-111827.svg)](LICENSE)
 
-An explicitly invoked Agent Skill for writing, rewriting, and auditing clear
-technical prose.
+An explicitly invoked Agent Skill for fidelity-first writing, rewriting, and
+auditing of technical and explanatory prose.
 
-The skill controls four things:
+The skill protects four things:
 
-- meaning before wording
+- facts, stance, modality, and protected tokens before wording
 - one stable term for one concept
-- sentence structure and information density
-- claims through evidence and checks
+- profile fit: controlled, clear, natural, author voice, or strict STE
+- claims through evidence, no-change, and overcorrection checks
 
-It includes a progressive knowledge tree, a control-sheet workflow, test
-fixtures, and a deterministic review tool.
+It includes a progressive knowledge tree, a control-sheet workflow, and a
+deterministic review tool.
 
 ## Install
 
@@ -42,16 +42,19 @@ $anti-slop-writing Rewrite this technical explanation.
 Preserve all numbers, identifiers, and required terminology.
 ```
 
-The default mode is an adapted controlled-writing workflow. Strict
-ASD-STE100 work requires the complete official source and the project's
-terminology set.
+The default profile is `controlled` for procedures and safety text, and `clear`
+for descriptions and general technical text. Use `natural` for looser flow and
+`author-voice` only with a qualified same-author, same-language, comparable
+sample. Strict ASD-STE100 work still requires the complete official source and
+the project's terminology set.
 
 ## Deterministic checks
 
 Run the checker through the package:
 
 ```bash
-npx anti-slop-writing check docs/procedure.md --kind procedure
+npx anti-slop-writing check docs/procedure.md \
+  --kind procedure --profile controlled
 ```
 
 Supported document kinds:
@@ -64,11 +67,21 @@ Supported document kinds:
 The checker finds review candidates. It cannot determine whether text is true,
 complete, safe, or ASD-STE100 conformant.
 
-Run the bundled tests:
+Profiles change deterministic severity:
 
-```bash
-npx anti-slop-writing test
-```
+- `strict-ste`: source-derived punctuation and sentence controls can be hard;
+- `controlled`: the same controls are review warnings;
+- `clear`: ordinary contractions, semicolons, passive voice, and `-ing` forms
+  are allowed; longer sentences use a wider review threshold;
+- `natural`: disables mechanical STE style warnings and keeps content,
+  discourse, cadence, and ambiguity review;
+- `auto`: selects `controlled` for procedure/safety and `clear` otherwise.
+
+The checker masks code, frontmatter, tables, blockquotes, quoted spans, links,
+and citations. Its language gate is a Unicode-script heuristic, not a general
+language classifier. Obvious non-English scripts return exit 4 with
+`analysis_status: unsupported`; they are not reported as a pass. A zero-finding
+English result is `no-change-candidate`, not a truth or quality certification.
 
 You need Node.js 20 or newer and Python 3.
 
@@ -79,7 +92,6 @@ skills/anti-slop-writing/
 ├── SKILL.md
 ├── agents/openai.yaml
 ├── data/
-├── fixtures/
 ├── references/
 ├── scripts/
 └── templates/

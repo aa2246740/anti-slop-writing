@@ -6,8 +6,8 @@ status: draft
 stale_after: 2028-01-15
 source_rule_ids: [3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7]
 generated:
-  by: openai-codex/2026-07-30
-  at: 2026-07-30T09:50:00+08:00
+  by: openai-codex/2026-08-04
+  at: 2026-08-04T19:28:43+08:00
 sources:
   - id: ste-i9
     resource: https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf
@@ -35,7 +35,7 @@ Strict STE permits these forms:
 - simple future with `will`;
 - past participle used as an adjective.
 
-Do not build perfect, progressive, or other complex tenses. In adapted mode,
+Do not build perfect, progressive, or other complex tenses. In the controlled profile,
 prefer the simplest tense that preserves the time relation.
 
 ### 3.3

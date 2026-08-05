@@ -6,8 +6,8 @@ status: draft
 stale_after: 2028-01-15
 source_rule_ids: [5.1, 5.2, 5.3, 5.4, 5.5]
 generated:
-  by: openai-codex/2026-07-30
-  at: 2026-07-30T09:55:00+08:00
+  by: openai-codex/2026-08-04
+  at: 2026-08-04T19:28:43+08:00
 sources:
   - id: ste-i9
     resource: https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf
@@ -24,7 +24,7 @@ tags: [procedure, instruction, notes]
 In strict STE, each procedural sentence, including a safety sentence, has at
 most 20 words. A note can use the descriptive limit of 25 words.
 
-In adapted mode, treat these limits as hard review thresholds unless a project
+In the controlled profile, treat these limits as strong review thresholds unless a project
 rule makes them mandatory.
 
 ### 5.2

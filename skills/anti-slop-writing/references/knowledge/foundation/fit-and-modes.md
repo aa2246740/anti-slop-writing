@@ -1,22 +1,22 @@
 ---
 type: Decision Guide
-title: Controlled-writing fit and modes
-description: Decide where controlled writing helps and which claims are valid.
+title: Fidelity-first fit and profiles
+description: Decide whether editing helps, select a writing profile, and bound the resulting claim.
 status: draft
 stale_after: 2028-01-15
 generated:
-  by: openai-codex/2026-07-30
-  at: 2026-07-30T09:45:00+08:00
+  by: openai-codex/2026-08-04
+  at: 2026-08-04T19:28:43+08:00
 sources:
   - id: ste-i9
     resource: https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf
     title: ASD-STE100 Simplified Technical English, Issue 9
     author: ASD STEMG
     last_modified: 2025-01-15
-tags: [scope, mode, controlled-writing]
+tags: [scope, profile, fidelity-first]
 ---
 
-# Controlled-writing fit and modes
+# Fidelity-first fit and profiles
 
 ## Fit
 
@@ -32,14 +32,43 @@ Use a different writing method for fiction, poetry, dialogue, brand voice,
 persuasive rhetoric, or intentionally expressive prose. Apply only protected
 spans when a document mixes technical and expressive content.
 
-## Modes
+## Profiles
 
-### Adapted
+### Clear natural
 
-This is the default. Apply the structural and terminology controls that improve
-clarity, then retain natural wording suitable for the audience. Sentence limits
-are strong review signals. They are hard limits only when the user or project
-requires them.
+This is the default for descriptions and general technical text. Load
+[`../profiles/clear-natural`](../profiles/clear-natural.md). Preserve technical
+meaning and terminology while allowing ordinary contractions, punctuation,
+sentence-length variation, and context-appropriate passive voice.
+
+### Controlled
+
+This is the default for procedures and safety text. Load
+[`../profiles/controlled`](../profiles/controlled.md) and the applicable rule
+route. Source-derived language and structure rules are review controls, not a
+strict conformance claim.
+
+### Natural
+
+Use this when the user prioritizes conversational or explanatory flow within
+the supported technical and explanatory scope. Use the `clear-natural` Concept
+with a looser deterministic checker profile. Meaning lock, protected spans, and
+the no-change gate remain unchanged.
+
+### Author voice
+
+Use only with a qualified same-author, same-language, comparable-genre sample.
+Load [`../profiles/author-voice`](../profiles/author-voice.md). Fall back to
+`clear-natural` when the sample cannot support calibration.
+
+### Strict STE
+
+Use only when the user explicitly requests ASD-STE100 conformance. Follow
+[`strict-source-mode`](strict-source-mode.md). All applicable rules, the
+official controlled dictionary, and the approved project terminology set are
+mandatory.
+
+## Language scope
 
 For non-English text, use:
 
@@ -53,14 +82,7 @@ For non-English text, use:
 English-specific parts of speech, verb forms, spelling, and dictionary status
 do not transfer automatically.
 
-### Strict STE
-
-Use only when the user explicitly requests ASD-STE100 conformance. Follow
-[`strict-source-mode`](strict-source-mode.md). All applicable rules, the
-official controlled dictionary, and the approved project terminology set are
-mandatory.
-
-### Mixed
+### Mixed content
 
 Protect code, commands, filenames, product names, UI labels, quoted text,
 identifiers, and legal wording. Apply controlled writing to the surrounding
@@ -70,15 +92,16 @@ explanation.
 
 Use the narrowest supported claim:
 
-1. `controlled-writing adapted`;
-2. `structure and terminology checked`;
-3. `strict STE source-assisted review completed`;
-4. `ASD-STE100 conformant`.
+1. `fidelity-first edit completed`;
+2. `selected profile and deterministic checks completed`;
+3. `structure and terminology checked`;
+4. `strict STE source-assisted review completed`;
+5. `ASD-STE100 conformant`.
 
-Claim 4 requires evidence for the complete rule and dictionary check. This skill
+Claim 5 requires evidence for the complete rule and dictionary check. This skill
 does not provide official certification.
 
 ## Done check
 
-Fit is decided when the run has one mode, one document kind, a language scope,
+Fit is decided when the run has one profile, one document kind, a language scope,
 protected spans, and a claim no stronger than its evidence.

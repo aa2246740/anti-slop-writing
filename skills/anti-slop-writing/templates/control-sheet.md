@@ -3,10 +3,15 @@
 - Branch:
 - Document kind:
 - Language:
-- Mode:
+- Profile:
 - Audience:
 - Reader outcome:
 - Write boundary:
+
+## Named defects
+
+| ID | Source location | Reader harm | Concept ID | Change required? |
+|---|---|---|---|---|
 
 ## Protected facts and claims
 

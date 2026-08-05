@@ -6,8 +6,8 @@ status: draft
 stale_after: 2028-01-15
 source_rule_ids: [1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 1.12, 1.13, 1.14]
 generated:
-  by: openai-codex/2026-07-30
-  at: 2026-07-30T09:50:00+08:00
+  by: openai-codex/2026-08-04
+  at: 2026-08-04T19:28:43+08:00
 sources:
   - id: ste-i9
     resource: https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf
@@ -20,7 +20,7 @@ tags: [words, terminology, spelling]
 # Words and technical terms
 
 In strict mode, the official dictionary and the approved project terminology
-set control words. In adapted mode, keep the same decisions but use an
+set control words. In the controlled profile, keep the same decisions but use an
 audience-appropriate vocabulary.
 
 ### 1.1
@@ -31,7 +31,7 @@ Use only:
 - an approved technical noun;
 - an approved technical verb.
 
-In adapted mode, this becomes: prefer familiar general words, plus defined
+In the controlled profile, this becomes: prefer familiar general words, plus defined
 project terms that are necessary for accuracy.
 
 ### 1.2

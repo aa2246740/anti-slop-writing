@@ -1,7 +1,7 @@
 ---
 type: Research Synthesis
 title: ASD-STE100 Issue 9 source coverage
-description: Records the complete source review and maps every rule to one runtime concept.
+description: Records the complete source review and the route for every rule section.
 status: draft
 stale_after: 2028-01-15
 generated:
@@ -58,7 +58,7 @@ Promoted:
 - sentence and paragraph limits;
 - safety-message structure;
 - ambiguity checks;
-- complete rule-to-concept coverage metadata.
+- a complete rule-section route.
 
 Kept outside runtime OKF:
 
@@ -68,10 +68,9 @@ Kept outside runtime OKF:
   technical verbs;
 - task facts, source text, and per-run findings.
 
-## Single-source mapping
+## Rule-section route
 
-`data/rule-coverage.json` is the machine-readable map. Every source rule and
-recommendation appears exactly once and points to one authoritative concept.
+Each source section points to one authoritative runtime concept.
 
 | Source section | Concept ID |
 |---|---|
@@ -85,16 +84,6 @@ recommendation appears exactly once and points to one authoritative concept.
 | 8 | `rules/punctuation-and-count` |
 | 9 and GR | `rules/writing-practices` |
 
-Run:
-
-```bash
-python3 scripts/validate_coverage.py
-```
-
-The validator proves ID completeness, uniqueness, target existence, and target
-anchors. It does not prove that a paraphrase is linguistically equivalent to
-the source.
-
 ## Refresh trigger
 
 Refresh this synthesis when:
@@ -106,6 +95,6 @@ Refresh this synthesis when:
 
 ## Done check
 
-Coverage is healthy when the source identity is current, all 61 IDs map once,
-all target concepts validate, and strict-mode users can reach the complete
-official dictionary without treating this synthesis as a substitute.
+Coverage is healthy when the source identity is current, each source section
+has one route, and strict-mode users can reach the complete official dictionary
+without treating this synthesis as a substitute.

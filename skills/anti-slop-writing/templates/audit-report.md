@@ -1,10 +1,10 @@
-# Controlled-writing audit
+# Fidelity-first writing audit
 
 - Document:
 - Branch:
 - Kind:
 - Language:
-- Mode:
+- Profile:
 - STE conformance:
 
 ## Findings
@@ -19,9 +19,10 @@
 
 ## Checks
 
-- Deterministic linter:
+- Deterministic outcome:
 - Manual ambiguity review:
 - Terminology consistency:
+- No-change and overcorrection review:
 - Source-assisted dictionary review:
 
 ## Exceptions and unknowns

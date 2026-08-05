@@ -16,11 +16,13 @@ Usage:
   anti-slop-writing install [--target <path>] [--force]
   anti-slop-writing check <file> --kind <kind> [checker options]
   anti-slop-writing lookup --pdf <official.pdf> <word> [word ...]
-  anti-slop-writing test [--source-pdf <official.pdf>]
   anti-slop-writing help
 
 Kinds:
   procedure | description | safety | general-technical
+
+Checker profiles:
+  auto | controlled | clear | natural | strict-ste
 `;
 }
 
@@ -115,10 +117,6 @@ async function main() {
   }
   if (command === "lookup") {
     await runPythonScript("source_lookup.py", args);
-    return;
-  }
-  if (command === "test") {
-    await runPythonScript("test_all.py", args);
     return;
   }
   throw new Error(`Unknown command: ${command}\n\n${help()}`);

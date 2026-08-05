@@ -1,19 +1,20 @@
 ---
 name: anti-slop-writing
-description: "Controlled-English workflow for writing, rewriting, or auditing technical and explanatory prose."
+description: "Fidelity-first workflow for writing, rewriting, or auditing clear technical and explanatory prose."
+disable-model-invocation: true
 ---
 
 # Anti-slop writing
 
 Run this skill only after the user explicitly invokes `$anti-slop-writing`.
-Controlled writing is not suitable for every text.
+The supported scope is technical and explanatory prose.
 
-The leading word is **control**:
+The leading word is **fidelity**:
 
-- Control meaning before changing language.
-- Control terminology so one concept has one stable name.
-- Control structure so each sentence earns its place.
-- Control claims through checks, not confidence.
+- Lock source meaning before changing language.
+- Fit the writing profile to the reader and document.
+- Improve only a named defect; a good source can remain unchanged.
+- Prove preservation and quality separately.
 
 This skill is an original operational adaptation of principles in
 ASD-STE100 Simplified Technical English, Issue 9. It is not an official
@@ -23,13 +24,14 @@ ASD-STE100 implementation, checker, training course, or certification.
 
 Keep these claims separate:
 
-1. **Meaning:** protected facts, constraints, numbers, names, and intent remain
+1. **Fidelity:** protected facts, constraints, numbers, names, stance, and intent remain
    correct.
-2. **Clarity:** the selected controlled-writing rules and anti-slop gates pass.
+2. **Fit:** the selected profile improves a named reader outcome without
+   overcorrection.
 3. **STE conformance:** every applicable rule and dictionary entry was checked
    against the official source and the project terminology set.
 
-Meaning and clarity never prove STE conformance. Do not make claim 3 unless the
+Fidelity and fit never prove STE conformance. Make claim 3 only when the
 user requested strict STE and the complete source-assisted check ran.
 
 ## Steps
@@ -46,32 +48,34 @@ Also identify:
 
 - document kind: `procedure`, `description`, `safety`, or `general-technical`;
 - language: English, non-English, or mixed;
-- mode: `adapted` by default, or `strict-ste` only when explicitly requested;
+- profile: `controlled` for procedures and safety; `clear` for descriptions and
+  general technical text; `natural` when flow is the priority; `author-voice`
+  with a qualified sample; or `strict-ste` only when explicitly requested;
 - audience and the action they must take;
 - protected content: facts, numbers, names, identifiers, quotations, code,
   links, required terminology, and required formatting.
 
 Read
 [`foundation/fit-and-modes`](references/knowledge/foundation/fit-and-modes.md)
-when scope or mode is uncertain.
+when scope or profile is uncertain.
 
-Completion: branch, kind, language, mode, audience, protected content, and
+Completion: branch, kind, language, profile, audience, protected content, and
 write boundary are explicit.
 
 ### 2. Route through the knowledge index
 
 Start at [`references/knowledge/index.md`](references/knowledge/index.md).
 Load only the route for the selected document kind and task branch. Always load
-[`quality/meaning-lock`](references/knowledge/quality/meaning-lock.md).
+[`quality/meaning-lock`](references/knowledge/quality/meaning-lock.md) and
+[`quality/no-change-and-overcorrection`](references/knowledge/quality/no-change-and-overcorrection.md).
 
 For `strict-ste`, also load
 [`foundation/strict-source-mode`](references/knowledge/foundation/strict-source-mode.md)
 before changing text. If its source gate cannot pass, continue only in
-`adapted` mode and label the downgrade.
+`controlled` and label the downgrade.
 
-Record each active Concept ID and why it changes the current text. An index,
-source map, or validator is support material unless it directly changes a
-decision.
+Record each active Concept ID and why it changes the current text. An index or
+source map is support material unless it directly changes a decision.
 
 Completion: every loaded concept is active or named as support; unrelated
 concept bodies remain unloaded.
@@ -80,21 +84,23 @@ concept bodies remain unloaded.
 
 Use [`templates/control-sheet.md`](templates/control-sheet.md) as an internal
 ledger. For Rewrite and Audit, extract protected content from the source before
-editing. Mark uncertainty as uncertainty; do not repair missing facts with
-plausible details.
+editing. Represent missing facts as unknowns and ask for evidence when the text
+needs more specificity.
 
 Completion: every protected item has a source location or an explicit
 user-provided status, and every unknown remains visible.
 
 ### 4. Write or transform
 
-Make each sentence deliver at least one useful unit: a fact, action, condition,
-limit, decision, reason, consequence, or necessary example. Use the selected
-rule concepts as the single source of truth for wording and structure.
+Name the defect and the reader outcome it harms. If no defect survives
+contextual review, return the source unchanged. Otherwise, make each changed
+span deliver a fact, action, condition, limit, decision, reason, consequence,
+or necessary example. Use the selected Concepts as the single source of truth.
 
 For Rewrite, change the smallest span that removes the problem. For Audit,
 attach each finding to a rule or project-policy gate and show a correction when
-the correction is safe.
+the correction is safe. Produce one minimal rewrite, then audit it; avoid a
+second style pass whose only purpose is to make the edit more visible.
 
 Completion: the text is complete for the requested audience and every active
 concept changed a checkable part of the result.
@@ -104,12 +110,14 @@ concept changed a checkable part of the result.
 For a file, run:
 
 ```bash
-python3 scripts/check_text.py <file> --kind <document-kind>
+python3 scripts/check_text.py <file> --kind <document-kind> \
+  --profile <controlled|clear|natural|strict-ste> --language auto
 ```
 
-Treat heuristic findings as review prompts, not proof. Resolve every hard
-finding. For each heuristic finding, either correct it or record why it is
-acceptable in context.
+Use the `natural` checker profile for `author-voice`. Exit 4 means deterministic
+language checks are unsupported, not that the text passed. Treat heuristic
+findings as review prompts. Resolve every hard finding; correct or disposition
+each warning in context.
 
 Completion: no unresolved hard finding remains and every heuristic finding has
 a disposition.
@@ -124,8 +132,9 @@ Compare the result with the control sheet:
 - no new claim appears without support;
 - quotations, code, identifiers, and required labels remain exact.
 
-Then apply
-[`quality/anti-slop-gates`](references/knowledge/quality/anti-slop-gates.md).
+Then apply [`quality/anti-slop-gates`](references/knowledge/quality/anti-slop-gates.md)
+and the dual audit in
+[`quality/no-change-and-overcorrection`](references/knowledge/quality/no-change-and-overcorrection.md).
 
 Completion: every protected item is accounted for and every applicable gate is
 pass, corrected, or explicitly excepted.
@@ -137,9 +146,10 @@ Return the finished text first. For an audit, use
 
 Report:
 
-- branch, kind, language, and mode;
+- branch, kind, language, and profile;
 - material changes;
-- deterministic check result;
+- deterministic outcome: `no-change-candidate`, `review`, `changes-required`,
+  or `unsupported`;
 - unresolved uncertainties or exceptions;
 - the active Concept IDs;
 - `STE conformance: not claimed` unless the strict source-assisted check is
@@ -152,9 +162,9 @@ was checked, and what remains unproven.
 
 - User facts, project policy, safety analysis, and required terminology outrank
   this style system.
-- Preserve quoted text, code, commands, API names, UI labels, legal text, and
-  identifiers unless the user authorizes changes to them.
-- For non-English text, apply the language-independent structure and meaning
-  controls only; do not present English grammar or dictionary checks as valid.
-- A checker can flag patterns but cannot decide whether text is true,
-  sufficient, or safe.
+- Keep quoted text, code, commands, API names, UI labels, legal text, and
+  identifiers exact unless the user authorizes a change.
+- For non-English text, apply meaning and language-independent structure only;
+  report deterministic English checks as unsupported.
+- Use checker findings as evidence for review. Truth, sufficiency, and safety
+  remain human or domain decisions.

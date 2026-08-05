@@ -4,8 +4,8 @@ title: Anti-slop quality gates
 description: Project-policy gates that make each sentence specific, useful, and supportable.
 status: draft
 generated:
-  by: openai-codex/2026-07-30
-  at: 2026-07-30T09:45:00+08:00
+  by: openai-codex/2026-08-04
+  at: 2026-08-04T19:28:43+08:00
 tags: [anti-slop, audit, quality]
 ---
 
@@ -17,8 +17,9 @@ are not additional ASD-STE100 rules.
 ## G1 — Information yield
 
 Each sentence supplies a fact, action, condition, limit, decision, reason,
-consequence, or necessary example. Remove a sentence that only announces,
-praises, transitions, or repeats.
+consequence, necessary example, or accurate relationship. Remove or integrate a
+sentence that only announces, praises, or repeats. Keep a transition when it
+names a relation the reader needs.
 
 ## G2 — Observable claims
 
@@ -32,9 +33,10 @@ Examples of claims that need evidence or a defined meaning include `robust`,
 
 ## G3 — Direct actors and actions
 
-Name who or what acts. Prefer a direct verb over an abstract action noun. A
-reader should not have to infer who decides, changes, checks, sends, or owns the
-result.
+Name who or what acts when responsibility, sequence, permission, or execution
+depends on the actor. Prefer a direct verb when an abstract action noun hides
+the action. Passive voice remains valid when the actor is unknown, irrelevant,
+already established, or intentionally backgrounded.
 
 ## G4 — Bounded scope
 
@@ -43,14 +45,16 @@ Avoid universal claims when the evidence covers only one case.
 
 ## G5 — Stable terminology
 
-Use one name for one concept and one wording for a repeated action. A synonym
-that adds no distinction increases reading cost.
+Use one technical name for one concept. Allow pronouns and syntactic variation
+when the referent remains unmistakable. A synonym that appears to introduce a
+new technical distinction increases reading cost.
 
 ## G6 — Structural economy
 
-Give the topic directly. Keep one topic in each sentence and paragraph. Use a
-list when parallel items or steps are easier to scan. Remove ornamental openings
-and conclusions that add no decision or information.
+Give the topic directly. Let a sentence or paragraph develop closely related
+ideas when their relationship is clear. Use a list when it is easier to scan,
+not merely because three items exist. Remove ornamental openings and conclusions
+that add no relation, decision, or information.
 
 ## G7 — Honest confidence
 
@@ -66,5 +70,6 @@ done.
 
 ## Done check
 
-Every gate is pass, corrected, not applicable with a reason, or blocked by a
-named missing fact. A linter warning is evidence for review, not the decision.
+Apply each gate through the selected profile. Every gate is pass, corrected,
+not applicable with a reason, or blocked by a named missing fact. A linter
+warning is evidence for review, not the decision.

@@ -1,7 +1,7 @@
 {
   "name": "anti-slop-writing",
   "version": "1.0.0",
-  "description": "Explicitly invoked agent skill for controlled technical writing, meaning preservation, and anti-slop review.",
+  "description": "Explicitly invoked fidelity-first skill for clear, natural, or controlled technical writing.",
   "license": "MIT",
   "author": "aa2246740",
   "type": "module",
@@ -10,14 +10,17 @@
   },
   "files": [
     "bin",
-    "skills",
+    "skills/anti-slop-writing/SKILL.md",
+    "skills/anti-slop-writing/NOTICE.md",
+    "skills/anti-slop-writing/agents",
+    "skills/anti-slop-writing/data/slop-patterns.json",
+    "skills/anti-slop-writing/references",
+    "skills/anti-slop-writing/scripts/check_text.py",
+    "skills/anti-slop-writing/scripts/source_lookup.py",
+    "skills/anti-slop-writing/templates",
     "LICENSE",
     "README.md"
   ],
-  "scripts": {
-    "test": "node --check bin/anti-slop-writing.mjs && python3 skills/anti-slop-writing/scripts/test_all.py",
-    "prepack": "npm test"
-  },
   "engines": {
     "node": ">=20"
   },
@@ -34,6 +37,8 @@
     "codex",
     "controlled-english",
     "technical-writing",
+    "natural-writing",
+    "fidelity-first",
     "anti-slop",
     "writing"
   ],

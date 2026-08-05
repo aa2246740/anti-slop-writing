@@ -5,8 +5,8 @@ description: Gates a strict ASD-STE100 review on the complete official source an
 status: draft
 stale_after: 2028-01-15
 generated:
-  by: openai-codex/2026-07-30
-  at: 2026-07-30T09:45:00+08:00
+  by: openai-codex/2026-08-04
+  at: 2026-08-04T19:28:43+08:00
 sources:
   - id: ste-i9
     resource: https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf
@@ -80,5 +80,5 @@ Retain:
 ## Done check
 
 Strict mode is complete only when every content word and every applicable rule
-has evidence. Otherwise report `adapted controlled writing` or
+has evidence. Otherwise report `controlled profile` or
 `strict STE review incomplete`; do not claim conformance.

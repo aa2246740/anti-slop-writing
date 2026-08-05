@@ -4,8 +4,8 @@ okf_version: "0.2"
 
 # Controlled-writing knowledge
 
-This bundle routes reusable writing controls. Concept IDs are paths relative to
-this directory without `.md`.
+This bundle routes reusable fidelity-first editing knowledge. Concept IDs are
+paths relative to this directory without `.md`.
 
 ## Start
 
@@ -13,12 +13,14 @@ this directory without `.md`.
   and how controlled writing applies.
 - [`quality/meaning-lock`](quality/meaning-lock.md) — preserve facts and intent
   through any transformation.
+- [`quality/no-change-and-overcorrection`](quality/no-change-and-overcorrection.md)
+  — require a real defect and reject harmful edits.
 
 ## Routes
 
 ### Procedure
 
-Load:
+Load [`profiles/controlled`](profiles/controlled.md), then:
 
 1. [`rules/words`](rules/words.md)
 2. [`rules/multi-word-nouns`](rules/multi-word-nouns.md)
@@ -33,22 +35,31 @@ declared risk is in scope.
 
 ### Description or general technical text
 
-Load:
+Use [`profiles/clear-natural`](profiles/clear-natural.md) by default. Load:
 
-1. [`rules/words`](rules/words.md)
-2. [`rules/multi-word-nouns`](rules/multi-word-nouns.md)
-3. [`rules/verbs`](rules/verbs.md)
-4. [`rules/sentences`](rules/sentences.md)
-5. [`rules/descriptions`](rules/descriptions.md)
-6. [`rules/writing-practices`](rules/writing-practices.md)
+1. [`quality/meaning-lock`](quality/meaning-lock.md)
+2. [`quality/no-change-and-overcorrection`](quality/no-change-and-overcorrection.md)
+3. [`signals/content`](signals/content.md)
+4. [`signals/discourse`](signals/discourse.md)
+5. [`signals/cadence`](signals/cadence.md)
 
-Load [`rules/punctuation-and-count`](rules/punctuation-and-count.md) when
-sentence limits, lists, punctuation, or strict STE are in scope.
+Add [`rules/words`](rules/words.md),
+[`rules/multi-word-nouns`](rules/multi-word-nouns.md), or
+[`rules/writing-practices`](rules/writing-practices.md) only when terminology or
+a named ambiguity requires them. Do not load the complete controlled route by
+default.
+
+### Author voice
+
+Load the Description route plus
+[`profiles/author-voice`](profiles/author-voice.md) only when a same-author,
+same-language, comparable-genre sample is available. Otherwise stay in
+`clear-natural`.
 
 ### Safety text
 
-Load the Procedure route and [`rules/safety`](rules/safety.md). Domain risk
-analysis remains authoritative.
+Load the Procedure route and [`rules/safety`](rules/safety.md). Keep
+`controlled` or `strict-ste`; domain risk analysis remains authoritative.
 
 ### Strict STE
 
@@ -66,5 +77,5 @@ rule completeness or provenance.
 ## Maintenance
 
 - [`governance/source-coverage`](governance/source-coverage.md) — source
-  inventory, rule mapping, and validation contract.
+  inventory and rule mapping.
 - [`log.md`](log.md) — newest-first bundle changes.
