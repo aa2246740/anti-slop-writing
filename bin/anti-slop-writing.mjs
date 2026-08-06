@@ -27,6 +27,12 @@ Checker profiles:
 
 Checker languages:
   auto | en | zh
+
+Checker workflows:
+  auto | controlled-document | standard-explanation | chinese-editorial
+
+Author voice:
+  add --author-voice with --profile natural when a qualified sample governs
 `;
 }
 

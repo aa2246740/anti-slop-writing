@@ -123,9 +123,10 @@ into apparent source material. Personal experience, humor, conviction, and
 biographical detail come from the user or a qualified source; neutral prose is
 the fallback.
 
-For Chinese or Chinese-dominant whole-document nonfiction, load
-[`signals/chinese-longform`](chinese-longform.md) for the speaking-position,
-live-question, and native-information-flow overlay.
+If the run has already selected the `chinese-editorial` workflow, use
+[`signals/chinese-longform`](chinese-longform.md) instead of this pre-draft
+spine. Do not activate it merely because a standard whole-document explanation
+is Chinese.
 
 ## Terminal work
 

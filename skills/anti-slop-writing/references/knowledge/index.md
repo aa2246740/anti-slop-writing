@@ -61,22 +61,37 @@ ambiguity issue is active.
 
 ## Explanation or educational article
 
-Load the Description route. For a whole or multi-section explanation,
-conceptual guide, or educational article, the complete route must contain both
-[`signals/discourse`](signals/discourse.md) and
-[`signals/explanatory-flow`](signals/explanatory-flow.md). The latter adds the
-argument spine; it does not replace document-level discourse review. A short
-local edit does not require either long-form branch unless its defect activates
-one directly.
+Load the Description route. Then choose one long-form planning branch.
 
-For Chinese or Chinese-dominant whole-document nonfiction, also load
-[`signals/chinese-longform`](signals/chinese-longform.md). It adds a
-material-to-scope check, source-bounded speaking position, live reader-question
-progression, dominant movement choice, and native Chinese information flow.
-After the first draft, load
-[`signals/chinese-longform-review`](signals/chinese-longform-review.md) before
-the general cadence review. Keep both overlays inactive for English-only work,
-procedures, safety text, reference entries, fiction, dialogue, and local edits.
+For English, controlled documents, and standard technical explanations, load
+both [`signals/discourse`](signals/discourse.md) and
+[`signals/explanatory-flow`](signals/explanatory-flow.md) before drafting. The
+latter adds the argument spine; it does not replace document-level discourse
+review.
+
+For Chinese or Chinese-dominant editorial nonfiction, load
+[`signals/chinese-longform`](signals/chinese-longform.md) as the primary
+planning engine. This branch covers conceptual articles, educational essays,
+blog or public-account articles, forum-style long answers, and readable
+industry or technology interpretation. It replaces the pre-draft argument
+spine and section-contribution map with a material gate, evidenced speaking
+position, opening pressure, rolling local questions, and a stop condition.
+Queue [`signals/discourse`](signals/discourse.md),
+[`signals/chinese-longform-review`](signals/chinese-longform-review.md), and
+[`signals/cadence`](signals/cadence.md) until a complete prose-first draft
+exists.
+
+When a Chinese technology or educational request matches both branches, route
+by use rather than topic. Retrieval, stable reference, training, specification,
+or implementation uses the standard branch. Interpretation, argument, a
+situated account, or a sustained reading experience uses the editorial branch.
+An explicit user outline or protected source organization overrides the
+default.
+
+A short local edit does not require either long-form branch unless its defect
+activates one directly. Keep the Chinese editorial branch inactive for
+English-only work, procedures, safety text, reference entries, fiction,
+dialogue, and local edits.
 
 ## Author voice
 

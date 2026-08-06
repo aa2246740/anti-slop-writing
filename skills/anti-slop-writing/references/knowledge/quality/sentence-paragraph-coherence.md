@@ -68,8 +68,15 @@ Load this Concept for descriptions, explanations, and general technical prose,
 or whenever sentence flow, paragraph flow, repetition, or naturalness is a
 named defect.
 
-- For Write or a full Rewrite, map every output sentence or Chinese discourse
-  unit and every paragraph.
+- For Write or a whole-document or multi-section Rewrite outside the
+  `chinese-editorial` workflow, map
+  every output sentence or Chinese discourse unit and every paragraph.
+- For a Chinese editorial Write or whole-document or multi-section Rewrite, do
+  not pre-map future
+  sentences or paragraphs. Use the editorial ledger's rolling cursor while
+  drafting. After the complete prose-first draft exists, audit every paragraph
+  with the paragraph fields below and map sentence or discourse units only in
+  passages with a named reference, relation, load, or movement defect.
 - For a targeted Rewrite, map each changed sentence, its immediate neighbors,
   and every touched paragraph.
 - For Audit, map the full requested scope when coherence is under review.
@@ -136,9 +143,10 @@ entity, action, result, or question. Restore a subject or noun only when the
 intended referent is not uniquely recoverable. Use no universal English-word
 or Chinese-character limit.
 
-For Chinese or Chinese-dominant whole-document nonfiction, use
-[`signals/chinese-longform`](../signals/chinese-longform.md) for the fuller
-material, speaking-position, and live-question overlay.
+When the run has already selected the `chinese-editorial` workflow, use
+[`signals/chinese-longform`](../signals/chinese-longform.md) for its fuller
+material, speaking-position, and live-question behavior. Chinese language alone
+does not activate that workflow.
 
 ### Mixed prose
 

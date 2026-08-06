@@ -58,7 +58,9 @@ easier to scan, not merely because three items exist. Apply the sentence and
 paragraph map in
 [`quality/sentence-paragraph-coherence`](sentence-paragraph-coherence.md). For a
 whole or multi-section document, also apply the contribution map and deletion
-test in [`signals/discourse`](../signals/discourse.md). This gate passes only
+test in [`signals/discourse`](../signals/discourse.md). In the Chinese editorial
+workflow, apply these maps retrospectively after a prose-first draft; use the
+rolling cursor rather than a future section plan during drafting. This gate passes only
 when every retained unit has a distinct job or a named functional repeat, and
 terminal sections do not compete to close the same core question.
 

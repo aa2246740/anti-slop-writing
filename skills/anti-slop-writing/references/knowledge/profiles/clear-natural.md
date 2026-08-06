@@ -33,6 +33,16 @@ when the document benefits from wider syntactic range, expressive pacing, or a
 less standardized surface. Neither profile licenses invented detail or vague
 logic.
 
+Default Chinese or Chinese-dominant whole-document editorial nonfiction to
+`natural` and route it through `signals/chinese-longform`. The material-first
+editorial workflow controls its draft shape; this profile continues to protect
+meaning and local clarity.
+
+Do not infer editorial workflow merely from Chinese language plus the `natural`
+profile. Reference, specification, training, implementation, author-voice, and
+other retrieval-first work keeps its selected non-editorial workflow unless the
+user asks for an editorial reading experience.
+
 ## Target behavior
 
 - Preserve every protected claim, token, modality, and unknown.

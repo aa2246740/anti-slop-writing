@@ -146,7 +146,7 @@ The checker reports these codes before its English language gate:
 | Heading tree or empty leaf | `DOC-EMPTY-HEADING`, `DOC-HEADING-LEVEL-JUMP`, `DOC-EMPTY-SECTION` | Repair the hierarchy or disposition an intentional exception. |
 | Repeated label or surface text | `DOC-DUPLICATE-HEADING`, `DOC-EXACT-DUPLICATE-BLOCK`, `DOC-EXACT-DUPLICATE-SECTION`, `DOC-NEAR-SURFACE-SECTION` | Compare protected differences and run the deletion test; similarity is not semantic equivalence. |
 | Repeated sibling template | `DOC-REPEATED-SECTION-SHAPE` | Keep the symmetry only when it improves navigation or comparison. |
-| Competing explicit endings | `DOC-MULTIPLE-ENDING-CANDIDATES` | Identify each nucleus and retain one terminal close per nucleus. |
+| Competing ending candidates | `DOC-MULTIPLE-ENDING-CANDIDATES` | Identify each nucleus and retain one terminal close per nucleus. A single conventional ending heading is not a global defect. |
 
 False positives include intentionally parallel procedures, reference entries,
 release notes, repeated legal notices, and comparable product or experiment

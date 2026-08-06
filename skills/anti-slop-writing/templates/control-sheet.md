@@ -1,5 +1,9 @@
 # Control sheet
 
+Use this ledger for controlled documents, standard explanations, and audits.
+Use `editorial-ledger.md` for Chinese editorial Write or substantial Rewrite
+work; do not pre-build its section map.
+
 - Branch:
 - Document kind:
 - Language:

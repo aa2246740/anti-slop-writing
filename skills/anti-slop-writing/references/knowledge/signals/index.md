@@ -7,11 +7,12 @@
 - [`explanatory-flow`](explanatory-flow.md) — dependency-aware argument spine,
   reader-state transitions, evidence roles, and functional pacing for long
   explanations.
-- [`chinese-longform`](chinese-longform.md) — source-bounded speaking position,
-  material-to-scope fit, dominant movement, live reader questions, and native
-  Chinese information flow for long-form nonfiction.
+- [`chinese-longform`](chinese-longform.md) — primary material-first generation
+  engine for Chinese editorial nonfiction: speaking position, material gate,
+  prose-first rolling questions, and native Chinese information flow.
 - [`chinese-longform-review`](chinese-longform-review.md) — post-draft
-  material-to-section, swap-loss, recurrence, and first-ending review for that
-  Chinese long-form branch.
+  seven-pass review for anonymous voice, stalled movement, survey matrices,
+  performative Chinese, hard editorial constructions, facts, and surplus
+  endings.
 - [`cadence`](cadence.md) — clipped runs, repeated openings, repeated
   corrective frames, insight signposts, and forced symmetry; load post-draft.

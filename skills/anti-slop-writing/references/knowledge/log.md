@@ -1,5 +1,33 @@
 # Change log
 
+## 2026-08-06
+
+- Replaced pre-draft section binding and the generic argument spine for Chinese
+  editorial nonfiction with a material gate, source-bounded speaking position,
+  prose-first rolling questions, and a stop condition.
+- Added a dedicated lean editorial ledger; the full control sheet remains for
+  controlled documents, standard explanations, and audits.
+- Made multiple requested application domains coverage targets rather than an
+  automatic section matrix, and limited numbered steps to genuine tutorials,
+  checklists, or dependency-ordered methods.
+- Rebuilt Chinese post-draft review as seven ordered passes covering speaker,
+  movement, survey matrices, Chinese flow, hard editorial constructions,
+  reality boundaries, and the first sufficient ending.
+- Added an explicit `chinese-editorial` checker workflow for numbered surveys,
+  method-plus-application matrices, and terminal-section candidates. Combined
+  with the Chinese `natural` profile, it adds hard findings for stock correction
+  pivots, explanatory colons, em dashes, and performative lead-ins, plus warnings
+  for generic calls to action and selected jargon. Standard routes do not
+  inherit these genre-specific controls. A qualified author-voice editorial
+  route keeps the macro-shape review but protects the sample from generic
+  surface bans.
+- Defined proportional material-gate passes for compact, developed, and long
+  Chinese editorial work, and made retrieval intent, user-supplied structure,
+  and protected source organization explicit route-precedence rules.
+- Substantially adapted the MIT-licensed `human-writing` 1.1.0 workflow and
+  added its copyright and permission notice. No upstream samples, source files,
+  checker files, evaluation harness, or separate test skill are shipped.
+
 ## 2026-08-05
 
 - Added a progressive-disclosure Chinese long-form nonfiction overlay for

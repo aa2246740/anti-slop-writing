@@ -1,6 +1,6 @@
 ---
 name: anti-slop-writing
-description: "Fidelity-first writing and editing for clear English or Chinese technical and explanatory prose."
+description: "Fidelity-first writing and editing for English and Chinese technical or explanatory prose, including Chinese editorial nonfiction."
 disable-model-invocation: true
 ---
 
@@ -47,8 +47,10 @@ Choose one branch: `Write`, `Rewrite`, or `Audit`. Record:
 - audience, starting knowledge, and the understanding, decision, or action the
   text must enable;
 - source sufficiency and write boundary;
-- for Chinese long-form nonfiction, the source-bounded speaking position,
-  material units, and scope those units can justify;
+- workflow: `controlled-document`, `standard-explanation`, or
+  `chinese-editorial`;
+- for Chinese editorial nonfiction, the source-bounded speaking position,
+  material units, opening pressure, first local question, and stop condition;
 - protected facts, claims, relationships, terminology, tokens, formatting,
   author material, and unknowns.
 
@@ -58,11 +60,21 @@ when the kind, profile, language overlay, or scope is uncertain.
 
 Completion: one value is recorded for every field above; every missing
 load-bearing fact is an explicit unknown rather than an invitation to invent.
-When `signals/chinese-longform` is active, the access, owned judgment, limit,
-and justified scope are also recorded. Derive the reader outcome from the
-request and supplied genre. For an unqualified conceptual article, bind one
-precise understanding or judgment; do not silently expand it into a tutorial,
-exercise, self-test, or action plan.
+When `signals/chinese-longform` is active, use the `chinese-editorial`
+workflow and default to the `natural` profile unless the user requests a
+controlled document. Record its access, immediate reason to speak, owned
+judgment, limit, material base, justified scope, first question, and stop
+condition. Derive the reader outcome from the request and supplied genre. A
+request to make an idea usable authorizes clear transfer; it does not by itself
+authorize numbered steps, a worksheet, a self-test, a call to action, or one
+top-level section for every named domain.
+
+When a Chinese explanation could fit both long-form routes, use
+`controlled-document` or `standard-explanation` for retrieval-first artifacts
+whose sections must support lookup, stable reference, training, specification,
+or implementation. Use `chinese-editorial` when the requested value lies in a
+sustained reading path, interpretation, argument, or situated account. An
+explicit user structure and protected source structure take precedence.
 
 ### 2. Load one route
 
@@ -90,68 +102,91 @@ never omit a required Concept to satisfy an arbitrary count or token target.
 Completion: the full route is resolved, every planning pointer was followed,
 every loaded Concept is active or named as support, every post-draft Concept is
 queued for its stated phase, and no unrelated branch was loaded. For a whole or
-multi-section explanation, the route includes both `signals/discourse` and
-`signals/explanatory-flow`.
+multi-section explanation outside the `chinese-editorial` workflow, the route
+includes both `signals/discourse` and `signals/explanatory-flow`. The Chinese
+editorial workflow uses `signals/chinese-longform` as its planning engine and
+queues `signals/discourse`, `signals/chinese-longform-review`, and
+`signals/cadence` until a complete first draft exists.
 
 ### 3. Lock and map
 
-Use [`templates/control-sheet.md`](templates/control-sheet.md) as an internal
-ledger. Materialize it in the run trace or a private scratch artifact before
-drafting; a mental outline is not a completed ledger. A request to return only
-the article changes the handoff, not this internal gate.
+Use [`templates/control-sheet.md`](templates/control-sheet.md) for controlled
+documents, standard explanations, and audits. For a Chinese editorial Write or
+substantial Rewrite, use
+[`templates/editorial-ledger.md`](templates/editorial-ledger.md) instead.
+Materialize the selected ledger in the run trace or a private scratch artifact
+before drafting. A request to return only the article changes the handoff, not
+this internal gate.
 
 - For Rewrite and Audit, bind every protected item to its source location.
 - For Write, bind every material claim to supplied evidence or an explicit
   unknown.
 - Apply the sentence and paragraph map at the scale required by
   [`quality/sentence-paragraph-coherence`](references/knowledge/quality/sentence-paragraph-coherence.md)
-  whenever that Concept is active.
-- Complete the section contribution map for a whole document, multiple
-  sections, or an organization defect.
-- Complete the argument spine and evidence-role ledger when
+  whenever that Concept is active. For a Chinese editorial Write or substantial
+  Rewrite, use the rolling cursor during drafting and postpone the paragraph
+  audit and any sentence-level map until the prose-first draft exists. Here,
+  `substantial Rewrite` means a whole-document or multi-section rewrite; a
+  targeted passage edit remains a targeted Rewrite.
+- Outside the Chinese editorial workflow, complete the section contribution
+  map for a whole document, multiple sections, or an organization defect.
+- Outside the Chinese editorial workflow, complete the argument spine and
+  evidence-role ledger when
   [`signals/explanatory-flow`](references/knowledge/signals/explanatory-flow.md)
   is active.
-- When
-  [`signals/chinese-longform`](references/knowledge/signals/chinese-longform.md)
-  is active, add each material unit's epistemic status and reader job to that
-  ledger; record one dominant movement; add the reader's live question or
-  pressure to the argument spine; bind every planned top-level section to its
-  material IDs or one indispensable operation that unlocks named later
-  material. Collapse or narrow any planned section whose binding is blank.
+- For a Chinese editorial Write or substantial Rewrite, complete the editorial
+  ledger's material gate. Do not pre-bind a table of contents, choose from a
+  menu of essay shapes, or allocate one section to every noun in the request.
+  Record only the opening pressure, first local question, stop condition, and
+  traceable material available to answer the question that emerges next.
+- For a Chinese editorial Audit, keep the control sheet and audit report. Audit
+  the existing article's speaking position, material band and provenance,
+  macro-shape, and earliest sufficient ending retrospectively. A failed
+  material gate is a finding; it does not block the audit from starting.
 
-A defect ID, topic label, reader question, desired takeaway, or rhetorical job
-is not a material ID. Reusing a material ID in another section satisfies the
-gate only when the row names how that section tests, transfers, challenges, or
-sets a boundary on the material. Otherwise merge the proposed section into the
-material's primary section. Mark every planned row `bound` or `unbound`; do not
-draft while any row is unbound.
+A defect ID, topic label, application domain, reader question, desired
+takeaway, or rhetorical job is not a material ID. A clearly marked hypothetical
+can illuminate one relation but cannot multiply into several material units or
+justify parallel top-level sections.
 
-Completion: a concrete control-sheet record exists outside latent reasoning;
-every required row is present; each source unit has a
-keep/merge/move/split/rewrite/delete decision; all prerequisites, references,
-relations, unknowns, and deletion losses are visible before prose changes. A
-Chinese long-form draft cannot start with a blank dominant movement or an
-unbound planned section.
+Completion: a concrete route-appropriate ledger exists outside latent
+reasoning. Controlled and standard routes have every required map row. A
+Chinese editorial Write or substantial Rewrite has a passed material gate, an
+evidenced speaking position, an opening pressure, one first local question, and
+a stop condition; it has no speculative future section map. `Passed` means the
+editorial ledger records the scope band, required count, qualifying material
+IDs with provenance, and an explicit decision before prose begins. A Chinese
+editorial Audit records the same evidence retrospectively in its audit report
+and dispositions every failure.
 
 ### 4. Transform from spine to sentence
 
-Resolve organization before local polish: argument spine, sections, paragraphs,
-then sentences or Chinese discourse units.
+For controlled documents and standard explanations, resolve organization before
+local polish: argument spine, sections, paragraphs, then sentences or Chinese
+discourse units.
 
 - **Write:** draft only from the bound evidence and maps.
 - **Rewrite:** change the smallest span that resolves a named defect.
 - **Audit:** attach each finding to an active Concept or project-policy gate and
   show a safe correction when the evidence permits one.
 
-For Chinese long-form nonfiction, let the evidenced speaking position,
-material relationships, selected dominant movement, and live reader questions
-determine the article shape. Keep supporting modes subordinate to that one
-material path.
+For a Chinese editorial Write or substantial Rewrite, draft prose-first from
+the evidenced speaking position and opening material. After each
+material-bearing passage, record what new thing the reader now knows and the
+question that naturally follows. Use the next traceable material that answers
+or changes that question. Stop when the opening pressure has become an answer,
+choice, consequence, or honest unknown. Choose the title and any navigation
+headings only after the prose path exists.
 
 Keep deliberate asymmetry, repetition, long sentences, dialogue, questions,
 metaphor, humor, asides, and recap when their map records a reader function.
 Return an already-fit source unchanged. After a merge, split, move, or deletion,
 rerun the meaning lock for the affected span.
+
+Treat several application domains in the prompt as coverage targets rather
+than an article outline. Use one supported case or process as the anchor and
+transfer briefly to the other domains unless the user explicitly asks for an
+exhaustive comparison or separate modules.
 
 Let the last material-bearing section perform the rhetorical close by default.
 Create a separate closing section only for a terminal job already authorized by
@@ -184,30 +219,39 @@ that a Concept changed the work. Read events in the run trace provide loading
 evidence. The binding and verification fields in the control sheet provide
 separate evidence of use.
 
-Update the concrete control sheet with post-draft section decisions, Concept
-bindings, warning dispositions, and the earliest sufficient ending. If those
-rows are absent, the draft has not passed the post-draft phase even when its
-route receipt and checker are clean.
+Update the selected ledger, and the audit report for Audit, with post-draft
+passage or section decisions, Concept bindings, warning dispositions, and the
+earliest sufficient ending. In the Chinese editorial workflow, build this map
+retrospectively from the prose; do not reward the draft for matching an outline
+that existed before it. If these rows are absent, the draft has not passed the
+post-draft phase even when its route receipt and checker are clean.
 
 For a Markdown file, run:
 
 ```bash
 python3 scripts/check_text.py <file> --kind <document-kind> \
-  --profile <controlled|clear|natural|strict-ste> --language auto
+  --profile <controlled|clear|natural|strict-ste> --language auto \
+  --workflow <controlled-document|standard-explanation|chinese-editorial> \
+  [--author-voice]
 ```
 
-Use the `natural` checker profile for `author-voice`. English and Chinese have
-separate declared language scopes; mixed or unsupported languages retain the
-cross-script document layer and report any narrower status honestly. Treat all
-thresholds and pattern matches as review candidates.
+Use the `natural` checker profile plus `--author-voice` for a qualified
+`author-voice` run. If its requested genre also selects `chinese-editorial`,
+keep that workflow for the macro-shape review; the flag prevents generic
+editorial surface bans from overriding the qualified sample. English and
+Chinese have separate declared language scopes; mixed or unsupported languages
+retain the cross-script document layer and report any narrower status honestly.
+Treat all thresholds and pattern matches as review candidates. Pass `--workflow
+chinese-editorial` only when that route was selected.
 
 Completion: every post-draft pointer was followed; the receipt contains the
 exhaustive active Concept set; document and language statuses are recorded
 separately; every hard finding is resolved; every warning is corrected or
 dispositioned against the maps; no checker result is used as a truth, quality,
 conformance, or authorship verdict. When the Chinese long-form review is active,
-every section has material IDs or an indispensable operation, and the earliest
-sufficient ending is the final rhetorical close.
+each retained passage adds material, answers a live question, or performs an
+indispensable operation; the macro-template review is complete; and the
+earliest sufficient ending is the final rhetorical close.
 
 ### 6. Close both audits
 

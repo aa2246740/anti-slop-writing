@@ -4,11 +4,12 @@
 The document layer reports reproducible Markdown structure evidence across
 scripts. The language layer has declared English and Chinese scopes: English
 adds grammar, pattern, count, and cadence heuristics; Chinese adds conservative
-sentence-boundary and cadence candidates without importing English word limits
-or phrase catalogs. Neither layer certifies ASD-STE100 conformance, decides
-whether a statement is true, detects AI authorship, or judges semantic
-redundancy. Exit 4 means that the document layer ran but the language layer was
-not supported.
+sentence-boundary and cadence candidates. An explicit chinese-editorial
+workflow adds a small declared set of editorial shape and surface controls
+without importing English word limits or an authorship score. Neither layer
+certifies ASD-STE100 conformance, decides whether a statement is true, detects
+AI authorship, or judges semantic redundancy. Exit 4 means that the document
+layer ran but the language layer was not supported.
 """
 
 from __future__ import annotations
@@ -28,6 +29,12 @@ from typing import Iterable
 KINDS = ("procedure", "description", "explanation", "safety", "general-technical")
 PROFILES = ("auto", "controlled", "clear", "natural", "strict-ste")
 LANGUAGES = ("auto", "en", "zh")
+WORKFLOWS = (
+    "auto",
+    "controlled-document",
+    "standard-explanation",
+    "chinese-editorial",
+)
 AUTO_PROFILE = {
     "procedure": "controlled",
     "safety": "controlled",
@@ -141,6 +148,65 @@ CHINESE_INSIGHT_SIGNPOST_RE = re.compile(
     r"|更(?:关键|重要|实用)(?:的)?(?:是|理解)"
     r"|(?:简单说|换句话说|说到底|归根结底)"
 )
+CHINESE_EDITORIAL_PIVOT_RE = re.compile(
+    r"(?:并)?不是[^。！？\n]{0,90}(?:而是|而在于)"
+    r"|并非[^。！？\n]{0,90}而是"
+    r"|不在于[^。！？\n]{0,90}而在于"
+    r"|与其说[^。！？\n]{0,90}(?:不如|毋宁|倒不如)"
+)
+CHINESE_EDITORIAL_REVEAL_RE = re.compile(
+    r"(?:你|人们|大家|很多人)(?:一直|常常|往往|可能)?(?:以为|觉得)"
+    r"[^。！？\n]{1,80}(?:其实|实际上|后来才发现|回头才发现)"
+    r"|(?:看似|乍看|表面上?)[^。！？\n]{1,80}(?:其实|实则|实际上)"
+    r"|[^，。！？\n]{1,16}不重要，(?:重要|要紧)的是"
+)
+CHINESE_EDITORIAL_HARD_STOP_RE = re.compile(r"说白了|说穿了|先说结论")
+CHINESE_EDITORIAL_JARGON_RE = re.compile(
+    r"赋能|抓手|商业闭环|价值闭环|能力沉淀|拉通|底层逻辑|顶层设计"
+    r"|认知跃迁|价值释放|降本增效|内容矩阵|全链路|组合拳|打开想象空间"
+    r"|关键命题|深层逻辑|技术底座|认知增量|迭代闭环"
+)
+CHINESE_EDITORIAL_CTA_RE = re.compile(
+    r"(?:下次|从今天|今天就|现在就)[^。！？\n]{0,50}(?:试|开始|写下|拿出|行动)"
+    r"|(?:最后|请)?记住(?:一句|这句|一点)"
+)
+CHINESE_DIRECT_SPEECH_COLON_RE = re.compile(
+    r"((?:^|[，,。！？；;]\s*)"
+    r"(?:我|我们|你|你们|他|她|他们|她们|作者|记者|负责人|研究者|"
+    r"受访者|发言人|"
+    r"(?:[赵钱孙李周吴郑王冯陈蒋沈韩杨朱秦尤许何吕施张孔曹严华金"
+    r"魏陶姜戚谢邹喻柏水窦章云苏潘葛范彭郎鲁韦昌马苗凤花方俞任袁"
+    r"柳唐罗薛伍余米贝姚孟顾尹江钟蔡田胡凌霍虞万支柯管卢莫经房裘"
+    r"缪干解应宗丁宣邓郁单杭洪包诸左石崔吉龚程嵇邢裴陆荣翁荀羊甄"
+    r"曲封芮储靳汲邴糜松井段富巫乌焦巴弓牧隗山谷侯宓蓬全班仰秋仲"
+    r"伊宫宁仇栾暴甘厉戎祖武符刘景詹束龙叶幸司韶郜黎蓟薄印宿白怀"
+    r"蒲台从鄂索咸籍赖卓蔺屠蒙池乔阴胥能苍双闻莘党翟谭贡劳逄姬申"
+    r"扶堵冉宰郦雍郤璩桑桂濮牛寿通边扈燕冀浦尚农温别庄晏柴瞿阎充"
+    r"慕连茹习艾鱼容向古易慎戈庾终暨居衡步都耿满弘匡国文寇广禄阙"
+    r"东欧利师巩聂晁勾敖融冷訾辛阚那简饶空曾毋沙乜养鞠须丰巢关蒯"
+    r"相查后荆红游竺权逯盖益桓公][\u3400-\u4DBF\u4E00-\u9FFF]{1,2})|"
+    r"(?:欧阳|太史|端木|上官|司马|东方|独孤|南宫|万俟|闻人|夏侯|"
+    r"诸葛|尉迟|公羊|赫连|澹台|皇甫|宗政|濮阳|公冶|太叔|申屠|"
+    r"公孙|慕容|仲孙|钟离|长孙|宇文|司徒|鲜于|司空)[\u3400-\u4DBF\u4E00-\u9FFF]{1,2}|"
+    r"[^，,。！？；;：:\s]{1,12}(?:先生|女士|老师|教授|经理|主任)|"
+    r"[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\s*"
+    r"(?:说|问|回答|答道|写道|喊道|表示|补充道|解释道|提醒道)\s*)[：:]"
+)
+CHINESE_MACHINE_FIELD_RE = re.compile(
+    r"^\s*(?:[-*+]\s*)?(?:[A-Za-z_][A-Za-z0-9_.\-]{0,31}|"
+    r"状态|版本|标识|编号|代码|错误码|模式|类型|阶段|优先级|负责人|"
+    r"所有者)\s*[：:]\s*"
+    r"[A-Za-z0-9_\u3400-\u4DBF\u4E00-\u9FFF.\-/+ ]{1,64}"
+    r"\s*[。.!]?\s*$"
+)
+METHOD_HEADING_RE = re.compile(
+    r"方法|步法|步骤|框架|实操|如何|怎么做"
+)
+APPLICATION_HEADING_RE = re.compile(
+    r"^(?:(?:用在|应用于|迁移到|落到)(?:工作|学习|生活)"
+    r"(?:中|里|上|场景|实践|应用|[：:]|\s|$)|"
+    r"(?:工作|学习|生活)(?:中的|里的|场景|实践|应用|[：:]|\s|$))"
+)
 ING_ALLOWLIST = {
     "during",
     "lighting",
@@ -250,7 +316,7 @@ OUTLINE_PREFIX_RE = re.compile(
     r"^\s*(?:"
     r"第[一二三四五六七八九十百零〇两\d]+[章节部分篇]"
     r"|[一二三四五六七八九十百零〇两]+[、.．)]"
-    r"|\d+(?:\.\d+)*[、.．):：]?"
+    r"|\d{1,2}(?:\.\d+)*(?:[、.．):：]\s*|\s+(?=\S))"
     r")\s*"
 )
 ENDING_HEADING_PREFIXES = (
@@ -644,6 +710,7 @@ def is_ending_heading(heading: str) -> bool:
 
 def add_document_structure_findings(
     text: str,
+    workflow: str,
 ) -> tuple[list[Finding], dict[str, int]]:
     """Find structure evidence without claiming semantic or authorship judgment."""
     sections, stats = parse_document_structure(text)
@@ -732,6 +799,70 @@ def add_document_structure_findings(
                         excerpt(duplicate.heading),
                     )
                 )
+
+        numbered = [
+            section
+            for section in sibling_group
+            if OUTLINE_PREFIX_RE.match(unicodedata.normalize("NFKC", section.heading))
+        ]
+        if workflow == "chinese-editorial" and len(numbered) >= 4:
+            findings.append(
+                Finding(
+                    "warning",
+                    "DOC-NUMBERED-SURVEY",
+                    "signals/chinese-longform-review",
+                    numbered[0].line,
+                    (
+                        f"This sibling group contains {len(numbered)} numbered "
+                        "article sections. Confirm that the sequence comes from "
+                        "material dependencies rather than an introductory survey template."
+                    ),
+                    excerpt(" | ".join(section.heading for section in numbered[:6])),
+                )
+            )
+
+        method_sections = [
+            section
+            for section in sibling_group
+            if METHOD_HEADING_RE.search(heading_label(section.heading))
+        ]
+        application_sections = [
+            section
+            for section in sibling_group
+            if APPLICATION_HEADING_RE.search(heading_label(section.heading))
+        ]
+        matrix_candidate: tuple[DocumentSection, list[DocumentSection]] | None = None
+        if workflow == "chinese-editorial":
+            for method_section in method_sections:
+                following_applications = [
+                    section
+                    for section in application_sections
+                    if section.line > method_section.line
+                ]
+                if len(following_applications) >= 3:
+                    matrix_candidate = (method_section, following_applications)
+                    break
+        if matrix_candidate is not None:
+            method_section, following_applications = matrix_candidate
+            findings.append(
+                Finding(
+                    "warning",
+                    "DOC-TUTORIAL-APPLICATION-MATRIX",
+                    "signals/chinese-longform-review",
+                    method_section.line,
+                    (
+                        "A method heading is followed by three or more application-domain "
+                        "headings. Keep this matrix only for an explicitly requested modular "
+                        "guide with independent material in every domain."
+                    ),
+                    excerpt(
+                        " | ".join(
+                            section.heading
+                            for section in ([method_section] + following_applications[:4])
+                        )
+                    ),
+                )
+            )
 
         payloads = {
             section.index: surface_key(section_surface_text(section, sections))
@@ -836,6 +967,21 @@ def add_document_structure_findings(
                         "final section group: " + locations
                     ),
                     excerpt(" | ".join(section.heading for section in endings)),
+                )
+            )
+        elif workflow == "chinese-editorial" and len(endings) == 1:
+            findings.append(
+                Finding(
+                    "warning",
+                    "DOC-GENERIC-ENDING-CANDIDATE",
+                    "signals/chinese-longform-review",
+                    endings[0].line,
+                    (
+                        "This final sibling has an ending-like heading. Keep it only when "
+                        "it performs a distinct reader job that the last material-bearing "
+                        "section cannot complete."
+                    ),
+                    excerpt(endings[0].heading),
                 )
             )
 
@@ -988,6 +1134,8 @@ def resolve_profile(args: argparse.Namespace) -> str:
             raise ValueError("--strict cannot be combined with a non-strict --profile")
         return "strict-ste"
     if args.profile == "auto":
+        if args.workflow == "chinese-editorial":
+            return "natural"
         return AUTO_PROFILE[args.kind]
     return args.profile
 
@@ -1208,7 +1356,12 @@ def chinese_opening_key(text: str) -> str:
 
 
 def add_chinese_cadence_findings(
-    lines: list[tuple[int, str]], kind: str, profile: str
+    lines: list[tuple[int, str]],
+    kind: str,
+    profile: str,
+    workflow: str,
+    author_voice: bool,
+    heading_lines: list[tuple[int, str]] | None = None,
 ) -> list[Finding]:
     if kind not in {"description", "explanation", "general-technical"} or profile not in {
         "clear",
@@ -1255,6 +1408,139 @@ def add_chinese_cadence_findings(
                     )
                 )
             start = end
+
+        if (
+            profile == "natural"
+            and workflow == "chinese-editorial"
+            and not author_voice
+        ):
+            for sentence in sentences:
+                clauses = [
+                    clause.strip()
+                    for clause in re.split(r"[，、；,;]", sentence.text)
+                    if chinese_surface_length(clause) >= 3
+                ]
+                run = 1
+                for previous, current in zip(clauses, clauses[1:]):
+                    previous_key = chinese_opening_key(previous)
+                    current_key = chinese_opening_key(current)
+                    if previous_key and current_key and previous_key == current_key:
+                        run += 1
+                        if run >= 3:
+                            findings.append(
+                                Finding(
+                                    "warning",
+                                    "ZH-EDITORIAL-ISOMORPHIC-TRIAD",
+                                    "signals/chinese-longform-review",
+                                    sentence.line,
+                                    "Review this three-part isomorphic Chinese construction; keep it only for a real model or exhaustive set.",
+                                    excerpt(sentence.text),
+                                )
+                            )
+                            break
+                    else:
+                        run = 1
+
+    if (
+        profile == "natural"
+        and workflow == "chinese-editorial"
+        and not author_voice
+    ):
+        editorial_lines = list(lines)
+        if heading_lines:
+            editorial_lines.extend(heading_lines)
+        for line_no, line in sorted(editorial_lines):
+            if not line.strip():
+                continue
+            punctuation_line = line
+            punctuation_line = re.sub(r"(?<=\d)[：:](?=\d)", "", punctuation_line)
+            punctuation_line = CHINESE_DIRECT_SPEECH_COLON_RE.sub(
+                r"\1", punctuation_line
+            )
+            if CHINESE_MACHINE_FIELD_RE.fullmatch(punctuation_line):
+                punctuation_line = punctuation_line.replace("：", "").replace(":", "")
+            if "：" in punctuation_line or ":" in punctuation_line:
+                findings.append(
+                    Finding(
+                        "hard",
+                        "ZH-EDITORIAL-COLON",
+                        "signals/chinese-longform-review",
+                        line_no,
+                        "In Chinese editorial prose, reserve a colon for direct speech; rewrite this prompt-like or explanatory colon.",
+                        excerpt(line),
+                    )
+                )
+            if "—" in line or "–" in line:
+                findings.append(
+                    Finding(
+                        "hard",
+                        "ZH-EDITORIAL-DASH",
+                        "signals/chinese-longform-review",
+                        line_no,
+                        "Remove the editorial em dash or connection-mark dash and state the relation in ordinary syntax.",
+                        excerpt(line),
+                    )
+                )
+            pivot = CHINESE_EDITORIAL_PIVOT_RE.search(line)
+            if pivot:
+                findings.append(
+                    Finding(
+                        "hard",
+                        "ZH-EDITORIAL-STOCK-PIVOT",
+                        "signals/chinese-longform-review",
+                        line_no,
+                        "State the supported judgment directly; do not deliver a stock correction-and-reveal frame.",
+                        excerpt(pivot.group(0)),
+                    )
+                )
+            hard_stop = CHINESE_EDITORIAL_HARD_STOP_RE.search(line)
+            if hard_stop:
+                findings.append(
+                    Finding(
+                        "hard",
+                        "ZH-EDITORIAL-HARD-STOP",
+                        "signals/chinese-longform-review",
+                        line_no,
+                        "Remove the performative lead-in and give the fact or judgment directly.",
+                        excerpt(hard_stop.group(0)),
+                    )
+                )
+            reveal = CHINESE_EDITORIAL_REVEAL_RE.search(line)
+            if reveal:
+                findings.append(
+                    Finding(
+                        "warning",
+                        "ZH-EDITORIAL-REVEAL",
+                        "signals/chinese-longform-review",
+                        line_no,
+                        "Confirm that sourced material records a real change of belief; otherwise state the judgment without casting the reader as mistaken.",
+                        excerpt(reveal.group(0)),
+                    )
+                )
+            jargon = CHINESE_EDITORIAL_JARGON_RE.search(line)
+            if jargon:
+                findings.append(
+                    Finding(
+                        "warning",
+                        "ZH-EDITORIAL-JARGON",
+                        "signals/chinese-longform-review",
+                        line_no,
+                        "Replace report or model jargon with the actor, action, amount, condition, or consequence unless this is the required technical term.",
+                        excerpt(jargon.group(0)),
+                    )
+                )
+            cta = CHINESE_EDITORIAL_CTA_RE.search(line)
+            if cta:
+                findings.append(
+                    Finding(
+                        "warning",
+                        "ZH-EDITORIAL-GENERIC-CTA",
+                        "signals/chinese-longform-review",
+                        line_no,
+                        "Remove this generic invitation or maxim unless the user requested an action prompt as a separate terminal job.",
+                        excerpt(cta.group(0)),
+                    )
+                )
 
     prose = " ".join(value.strip() for _, value in lines if value.strip())
     family_matches = list(CHINESE_CORRECTIVE_FAMILY_RE.finditer(prose))
@@ -1386,10 +1672,22 @@ def add_english_structure_findings(
 
 
 def add_chinese_structure_findings(
-    lines: list[tuple[int, str]], kind: str, profile: str
+    lines: list[tuple[int, str]],
+    kind: str,
+    profile: str,
+    workflow: str,
+    author_voice: bool,
+    heading_lines: list[tuple[int, str]] | None = None,
 ) -> tuple[list[Finding], list[Sentence]]:
     sentences = split_chinese_sentences(lines)
-    findings = add_chinese_cadence_findings(lines, kind, profile)
+    findings = add_chinese_cadence_findings(
+        lines,
+        kind,
+        profile,
+        workflow,
+        author_voice,
+        heading_lines=heading_lines,
+    )
     return findings, sentences
 
 
@@ -1399,6 +1697,24 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--kind", choices=KINDS, required=True)
     parser.add_argument("--profile", choices=PROFILES, default="auto")
     parser.add_argument("--language", choices=LANGUAGES, default="auto")
+    parser.add_argument(
+        "--workflow",
+        choices=WORKFLOWS,
+        default="auto",
+        help=(
+            "Select route-specific checks. Auto keeps editorial-only controls "
+            "inactive; use chinese-editorial for that explicit workflow."
+        ),
+    )
+    parser.add_argument(
+        "--author-voice",
+        action="store_true",
+        help=(
+            "Preserve a qualified author sample's surface choices. Editorial "
+            "macro-shape checks remain active, but generic ZH-EDITORIAL surface "
+            "rules do not override the sample."
+        ),
+    )
     parser.add_argument(
         "--strict",
         action="store_true",
@@ -1423,7 +1739,9 @@ def emit(payload: dict[str, object], output_format: str) -> None:
     assert isinstance(language_analysis, dict)
     print(
         f"checked={payload['path']} kind={payload['kind']} "
-        f"profile={payload['profile']} language={payload['language']} "
+        f"profile={payload['profile']} workflow={payload['workflow']} "
+        f"author_voice={str(payload['author_voice']).lower()} "
+        f"language={payload['language']} "
         f"status={payload['analysis_status']} outcome={payload['outcome']} "
         f"structure={structure_analysis['status']} "
         f"language_checks={language_analysis['status']} "
@@ -1451,11 +1769,22 @@ def main(argv: list[str] | None = None) -> int:
     if args.kind == "safety" and profile in {"clear", "natural"}:
         print("error: safety text requires controlled or strict-ste profile", file=sys.stderr)
         return 2
+    if args.author_voice and profile != "natural":
+        print("error: --author-voice requires --profile natural", file=sys.stderr)
+        return 2
 
     text = args.path.read_text(encoding="utf-8")
     lines = visible_lines(text)
     detected_language = detect_language(lines)
     language = args.language if args.language != "auto" else detected_language
+    if args.workflow == "auto":
+        workflow = (
+            "controlled-document"
+            if args.kind in {"procedure", "safety"}
+            else "standard-explanation"
+        )
+    else:
+        workflow = args.workflow
     if profile == "strict-ste" and language not in {"en", "en-mixed", "unknown"}:
         print(
             "error: strict-ste is English-only; use controlled for Chinese or another language",
@@ -1463,7 +1792,6 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 2
 
-    document_findings, document_stats = add_document_structure_findings(text)
     if args.language == "en":
         language_family = "en"
     elif args.language == "zh":
@@ -1474,6 +1802,23 @@ def main(argv: list[str] | None = None) -> int:
         language_family = "zh"
     else:
         language_family = None
+    if workflow == "chinese-editorial":
+        if args.kind not in {"description", "explanation", "general-technical"}:
+            print(
+                "error: chinese-editorial workflow requires description, "
+                "explanation, or general-technical kind",
+                file=sys.stderr,
+            )
+            return 2
+        if language_family != "zh":
+            print(
+                "error: chinese-editorial workflow requires Chinese or "
+                "Chinese-dominant text",
+                file=sys.stderr,
+            )
+            return 2
+
+    document_findings, document_stats = add_document_structure_findings(text, workflow)
     language_supported = language_family is not None
     language_findings: list[Finding] = []
     sentences: list[Sentence] = []
@@ -1486,8 +1831,19 @@ def main(argv: list[str] | None = None) -> int:
         )
         language_findings.extend(english_structure_findings)
     elif language_family == "zh":
+        parsed_sections, _ = parse_document_structure(text)
+        heading_lines = [
+            (section.line, mask_protected_spans(section.heading))
+            for section in parsed_sections[1:]
+            if section.heading.strip()
+        ]
         chinese_structure_findings, sentences = add_chinese_structure_findings(
-            lines, args.kind, profile
+            lines,
+            args.kind,
+            profile,
+            workflow,
+            args.author_voice,
+            heading_lines=heading_lines,
         )
         language_findings.extend(chinese_structure_findings)
 
@@ -1529,7 +1885,9 @@ def main(argv: list[str] | None = None) -> int:
         "summary": {"hard": structure_hard, "warning": structure_warning},
         "scope": (
             "Markdown heading tree, empty sections, exact and near-surface "
-            "reuse, repeated block shape, and explicit ending-heading candidates"
+            "reuse, repeated block shape, and explicit competing endings; the "
+            "chinese-editorial workflow also checks numbered surveys, "
+            "tutorial/application matrices, and generic terminal sections"
         ),
     }
     language_analysis = {
@@ -1542,7 +1900,11 @@ def main(argv: list[str] | None = None) -> int:
             "English grammar, wording patterns, sentence counts, and cadence"
             if language_family == "en"
             else (
-                "Chinese sentence-boundary counts and conservative cadence or repeated-construction candidates; no English word limits or phrase catalog"
+                "Chinese sentence boundaries, cadence, and conservative "
+                "repeated-structure candidates; the explicit chinese-editorial "
+                "workflow adds declared hard constructions under the natural "
+                "profile unless a qualified --author-voice run protects the "
+                "sample; no English word limits or authorship score"
                 if language_family == "zh"
                 else "No supported English or Chinese language layer"
             )
@@ -1562,10 +1924,14 @@ def main(argv: list[str] | None = None) -> int:
         )
     elif language_family == "zh":
         note = (
-            "Chinese boundaries and cadence findings are conservative surface "
-            "candidates, not character limits or quality decisions. Proposition "
-            "relations, zero subjects, movement, and paragraph handoffs still "
-            "require model or manual review."
+            "Chinese structure and cadence warnings are conservative review "
+            "candidates. Only the explicit chinese-editorial workflow under the "
+            "natural profile enforces the declared editorial punctuation, "
+            "stock-pivot, and hard-stop rules as hard findings; --author-voice "
+            "keeps those generic surface rules inactive for a qualified sample. "
+            "Neither layer is "
+            "an authorship or quality score; proposition relations, movement, and "
+            "paragraph handoffs still require model or manual review."
         )
     else:
         note = (
@@ -1582,6 +1948,9 @@ def main(argv: list[str] | None = None) -> int:
         "strict": profile == "strict-ste",
         "language_requested": args.language,
         "language": language,
+        "workflow_requested": args.workflow,
+        "workflow": workflow,
+        "author_voice": args.author_voice,
         "language_family": language_family,
         "language_detection": "unicode-script-heuristic",
         "analysis_status": analysis_status,

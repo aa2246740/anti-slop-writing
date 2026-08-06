@@ -42,6 +42,18 @@ This is the default for descriptions, explanations, and general technical text. 
 meaning and terminology while allowing language-appropriate syntax,
 punctuation, sentence-length variation, and functional rhythm.
 
+For Chinese or Chinese-dominant whole-document editorial nonfiction, select
+the `chinese-editorial` workflow and default to the `natural` profile. Use the
+clear or controlled profile only when the user wants a standardized technical
+document, reference entry, procedure, or another retrieval-first artifact.
+
+For an ambiguous Chinese technology or educational article, route by the
+reader's use. Stable lookup, reference, training, specification, and
+implementation favor `controlled-document` or `standard-explanation`.
+Interpretation, argument, a situated account, or a sustained reading experience
+favor `chinese-editorial`. An explicit user outline or protected source
+structure wins over either default.
+
 ### Controlled
 
 This is the default for procedures and safety text. Load
@@ -51,10 +63,13 @@ strict conformance claim.
 
 ### Natural
 
-Use this when the user prioritizes conversational or explanatory flow. Use the
-`clear-natural` Concept with a looser deterministic checker profile. For a
-whole explanation, also load `signals/explanatory-flow`. Meaning lock,
-protected spans, and the no-change gate remain unchanged.
+Use this when the user prioritizes conversational, editorial, or explanatory
+flow. Use the `clear-natural` Concept with a looser deterministic checker
+profile. For a Chinese editorial whole-document explanation, load
+`signals/chinese-longform` as the planning engine and postpone structural
+review until a prose-first draft exists. For other whole explanations, also
+load `signals/explanatory-flow`. Meaning lock, protected spans, and the
+no-change gate remain unchanged.
 
 ### Author voice
 

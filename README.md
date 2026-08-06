@@ -13,15 +13,15 @@ The skill protects:
 - profile fit: controlled, clear, natural, author voice, or strict STE
 - sentence and paragraph movement: every retained unit advances the reader or
   performs a named function
-- a load-bearing argument spine: every retained section has distinct deletion
-  loss and a justified place
-- a Chinese long-form nonfiction overlay that matches scope to material,
-  establishes a source-bounded speaking position, selects one dominant
-  movement, and lets live reader questions shape the article
+- a load-bearing argument spine for controlled documents and standard
+  explanations
+- a Chinese editorial nonfiction engine that passes a concrete-material gate,
+  establishes a source-bounded speaking position, drafts prose-first along the
+  reader's next local question, and chooses headings only after the path exists
 - claims through evidence, no-change, and overcorrection checks
 
 It includes native English and Chinese semantic routes, a progressive knowledge
-tree, a control-sheet workflow, and a conservative surface-review tool.
+tree, route-specific internal ledgers, and a conservative surface-review tool.
 
 ## Install
 
@@ -50,17 +50,21 @@ Preserve all numbers, identifiers, and required terminology.
 ```
 
 The default profile is `controlled` for procedures and safety text, and `clear`
-for descriptions, explanations, and general technical text. Use `natural` for
-wider rhetorical range and `author-voice` only with a qualified same-author,
-same-language, comparable sample. English and Chinese share the fidelity,
-coherence, movement, and structure protocol, then use different surface
-overlays. Strict ASD-STE100 work is English-only and still requires the complete
-official source and the project's terminology set.
+for descriptions and standard technical explanations. Chinese or
+Chinese-dominant whole-document editorial nonfiction defaults to `natural`.
+Use `author-voice` only with a qualified same-author, same-language, comparable
+sample. English and Chinese share the fidelity and evidence boundary, then use
+different planning and surface routes. Strict ASD-STE100 work is English-only
+and still requires the complete official source and the project's terminology
+set.
 
-Chinese or Chinese-dominant whole-document nonfiction additionally loads a
-material-led long-form overlay. It stays inactive for English-only work,
-procedures, safety text, short local edits, fiction, and dialogue, so this
-branch does not turn the skill into a general creative-writing system.
+Chinese or Chinese-dominant editorial nonfiction loads a material-first engine
+instead of the pre-draft section map used by standard explanations. A long
+draft needs enough concrete, traceable material; the first version follows
+local reader questions without a complete table of contents, and structural
+review happens after prose exists. The engine stays inactive for English-only
+work, procedures, safety text, short local edits, fiction, and dialogue, so the
+scope does not become a general creative-writing system.
 
 ## Deterministic checks
 
@@ -68,7 +72,7 @@ Run the checker through the package:
 
 ```bash
 npx anti-slop-writing check docs/procedure.md \
-  --kind procedure --profile controlled
+  --kind procedure --profile controlled --workflow controlled-document
 ```
 
 Supported document kinds:
@@ -85,13 +89,16 @@ It has two deliberately separate layers:
 
 - a script-agnostic Markdown structure layer that always runs and reports the
   heading tree, empty sections, exact and near-surface reuse, repeated sibling
-  shapes, and explicit competing-ending candidates;
+  shapes, and competing ending candidates;
 - an English language layer for grammar, wording patterns, sentence counts, and
   cadence;
 - a Chinese language layer for conservative sentence-boundary, cadence, and
-  repeated correction/reveal and insight-signpost candidates, without English
-  word limits, translated phrase blacklists, or a universal Chinese-character
-  cap.
+  repeated correction/reveal and insight-signpost candidates. The explicit
+  `chinese-editorial` workflow additionally checks numbered surveys,
+  tutorial/application matrices, generic terminal sections, and, under the
+  `natural` profile, declared hard stops for stock pivots, explanatory colons,
+  and em dashes. It does not apply English word limits, a universal
+  Chinese-character cap, or an authorship score.
 
 Profiles change deterministic severity:
 
@@ -100,8 +107,20 @@ Profiles change deterministic severity:
 - `clear`: ordinary contractions, semicolons, passive voice, and `-ing` forms
   are allowed; longer sentences use a wider review threshold;
 - `natural`: disables mechanical STE style warnings, keeps the cross-script
-  structure layer, and applies the declared English or Chinese surface review;
-- `auto`: selects `controlled` for procedure/safety and `clear` otherwise.
+  structure layer, and applies the declared English or Chinese cadence review;
+  editorial-only hard stops remain inactive unless `--workflow
+  chinese-editorial` is also selected;
+- `auto`: selects `controlled` for procedure/safety, `natural` for an explicitly
+  selected `chinese-editorial` workflow, and `clear` otherwise.
+
+Checker workflows are `controlled-document`, `standard-explanation`, and
+`chinese-editorial`. `auto` deliberately keeps editorial-only findings inactive
+unless the caller selects that route explicitly. This prevents a natural
+technical explanation or qualified author-voice sample from inheriting a
+different genre's punctuation and shape rules. For a qualified author sample,
+pass `--profile natural --author-voice`; an editorial route still receives its
+macro-shape review, but generic editorial surface bans do not override the
+sample.
 
 The language layer masks code, frontmatter, tables, blockquotes, quoted spans,
 links, and citations. The structure layer still records their block shape while
@@ -116,11 +135,12 @@ and `analysis_status: partial`, then return exit 4. Structural findings remain
 visible; the result is not reported as a pass. A zero-finding result is a
 `no-change-candidate`, not a truth or quality certification.
 
-The structure layer is portable because it uses only Markdown boundaries,
-Unicode normalization, and character-level surface fingerprints. It does not
-pretend to detect paraphrases across languages or decide whether a recap is
-necessary. The skill supplies the semantic judgment through sentence/paragraph
-maps and, for long explanations, a dependency-aware argument spine. Every
+The structure layer is portable because it uses Markdown boundaries, Unicode
+normalization, character-level surface fingerprints, and conservative heading
+cues. It does not pretend to detect paraphrases across languages or decide
+whether a recap is necessary. Standard long explanations use a dependency-aware
+argument spine. Chinese editorial drafts use a short material-and-question
+ledger, then receive section and ending review after the prose exists. Every
 retained unit must add movement or perform a named reader job.
 
 ## Route receipts
@@ -141,9 +161,11 @@ forms of evidence.
 
 Routes have no arbitrary Concept-count ceiling. Progressive disclosure selects
 the smallest complete branch; mandatory Concepts are not dropped to satisfy a
-fixed count. Planning Concepts are read before drafting; construction catalogs
-and the Chinese anti-template audit are loaded only after a complete first
-draft, so revision cues do not become generation prompts.
+fixed count. Planning Concepts are read before drafting. Chinese editorial
+planning loads positive material, speaking-position, and rolling-question
+instructions; its structural defect catalog and hard editorial review load only
+after a complete first draft, so revision cues do not become the draft's
+template.
 
 You need Node.js 20 or newer and Python 3.10 or newer.
 
@@ -160,8 +182,10 @@ skills/anti-slop-writing/
 ```
 
 The package does not include the official ASD-STE100 PDF, dictionary, examples,
-or logos. It also does not ship upstream prose samples or checkers, a language
-model, embedding model, evaluation harness, or separate test skill.
+or logos. It also does not ship upstream prose samples or checker files, a
+language model, embedding model, evaluation harness, or separate test skill.
+Its Chinese editorial workflow and selected surface checks include attributed
+adaptations from the MIT-licensed `human-writing` project; see the notice.
 
 ## Important notice
 

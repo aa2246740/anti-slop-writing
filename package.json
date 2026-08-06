@@ -1,7 +1,7 @@
 {
   "name": "anti-slop-writing",
-  "version": "1.3.0",
-  "description": "Fidelity-first Agent Skill for clear English or Chinese technical and explanatory writing.",
+  "version": "1.4.0",
+  "description": "Fidelity-first Agent Skill for English and Chinese technical or explanatory prose, including Chinese editorial nonfiction.",
   "license": "MIT",
   "author": "aa2246740",
   "type": "module",
